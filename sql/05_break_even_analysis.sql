@@ -93,9 +93,24 @@ SELECT
     avg_cm_after_store_per_order_a,
     CASE
         WHEN avg_cm_before_store_per_order_a > 0.0
+        THEN fixed_cost_per_store_night / avg_cm_before_store_per_order_a
+        ELSE NULL
+    END AS break_even_orders_continuous,
+    CASE
+        WHEN avg_cm_before_store_per_order_a > 0.0 AND avg_orders_per_store_night > 0.0
+        THEN ((fixed_cost_per_store_night / avg_cm_before_store_per_order_a) - avg_orders_per_store_night) * 100.0 / avg_orders_per_store_night
+        ELSE NULL
+    END AS pct_volume_increase_continuous,
+    CASE
+        WHEN avg_cm_before_store_per_order_a > 0.0
         THEN CAST(CEIL(fixed_cost_per_store_night / avg_cm_before_store_per_order_a) AS BIGINT)
         ELSE NULL
     END AS break_even_orders_per_store_night,
+    CASE
+        WHEN avg_cm_before_store_per_order_a > 0.0 AND avg_orders_per_store_night > 0.0
+        THEN (CEIL(fixed_cost_per_store_night / avg_cm_before_store_per_order_a) - avg_orders_per_store_night) * 100.0 / avg_orders_per_store_night
+        ELSE NULL
+    END AS pct_volume_increase_rounded,
     CASE
         WHEN avg_cm_before_store_per_order_a > 0.0 THEN 'ATTAINABLE'
         ELSE 'UNATTAINABLE_NON_POSITIVE_CONTRIBUTION'

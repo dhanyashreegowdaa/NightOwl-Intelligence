@@ -1,0 +1,11 @@
+{
+  "evaluation_type": "LIVE_EXTERNAL_LLM",
+  "status": "NOT_TESTED",
+  "reason": "RESEARCH_API_KEY is not configured and .env does not exist in this environment.",
+  "provider_configured": "local",
+  "credentials_present": false,
+  "live_cases_executed": 0,
+  "live_cases_target": 15,
+  "cases": [],
+  "disclosure": "No live external LLM responses were fabricated or conflated with mocked/local evaluation results."
+}

@@ -1,0 +1,4305 @@
+{
+  "request_id": "DEC-8078BAAF",
+  "generated_at": "2026-12-23T11:16:33+00:00",
+  "data_cutoff": "2026-11-22 IST",
+  "status": "CONDITIONAL_APPROVAL",
+  "status_label": "Conditional Approval — Pilot Required Before Scale",
+  "recommended_strategy_id": "fixed_cost_reduction",
+  "recommended_strategy_label": "Fixed-Cost Reduction",
+  "recommendation_headline": "Recommend Fixed-Cost Reduction (status: Conditional Approval — Pilot Required Before Scale) under 'CFO — Capital Preservation & Profitability' preferences; human executive approval required before execution.",
+  "human_approval_required": true,
+  "scope_meta": {
+    "scope_level": "overall",
+    "entity_id": "ALL_NIGHT_STORES",
+    "label": "All 4 Markets (16 Night-Enabled Stores)",
+    "baseline_mode": "historical",
+    "refund_scenario": "A",
+    "historical_orders": 29343.0,
+    "historical_store_nights": 896,
+    "historical_cm_post_a": -631513.4295999999,
+    "is_forecast_baseline": false
+  },
+  "objective_meta": {
+    "id": "achieve_break_even",
+    "label": "Achieve Break-Even",
+    "optimizer_objective": "break_even",
+    "recommended_profile": "balanced",
+    "description": "Find the smallest feasible combination of levers that brings post-fixed CM to >= ₹0."
+  },
+  "profile_meta": {
+    "id": "cfo",
+    "label": "CFO — Capital Preservation & Profitability",
+    "description": "Prioritizes eliminating operating losses, protecting downside stress outcomes, and limiting refund exposure.",
+    "weights": {
+      "base_cm_after": 0.3,
+      "downside_worst_case_cm": 0.25,
+      "intervention_feasibility": 0.1,
+      "stress_survival": 0.15,
+      "geographic_coverage": 0.05,
+      "refund_resilience": 0.15
+    }
+  },
+  "weights_used": {
+    "base_cm_after": 0.3,
+    "downside_worst_case_cm": 0.25,
+    "intervention_feasibility": 0.1,
+    "stress_survival": 0.15,
+    "geographic_coverage": 0.05,
+    "refund_resilience": 0.15
+  },
+  "hard_constraints_applied": {
+    "require_break_even": false,
+    "max_loss_inr": null,
+    "max_intervention_pct_rms": null,
+    "min_cities_covered": null,
+    "min_stress_viable_count": null,
+    "max_downside_refund_exposure_inr": null,
+    "lock_orders_per_store_night": false
+  },
+  "baseline_financials": {
+    "total_orders": 29343.0,
+    "gross_gmv": 13940154.26,
+    "refund_gmv": 378998.28,
+    "net_gmv": 13561155.98,
+    "discounts": 318078.94,
+    "delivery_fees": 339725.0,
+    "net_revenue_pre_refund": 3336581.5704,
+    "refund_deduction": 0.0,
+    "net_revenue": 3336581.5704,
+    "rider_costs": 1701894.0,
+    "packaging_costs": 205401.0,
+    "variable_costs": 1907295.0,
+    "fixed_costs": 2060800.0,
+    "cm_before_store": 1429286.5704,
+    "cm_after_store": -631513.4296,
+    "cm_before_per_order": 48.7096,
+    "cm_after_per_order": -21.5218,
+    "cm_pct_net_rev": -18.927,
+    "break_even_orders_continuous": 47.2186,
+    "break_even_orders_rounded": 48,
+    "break_even_status": "ATTAINABLE",
+    "required_basket_gmv": 572.9022,
+    "is_profitable": false,
+    "cm_after_a": -631513.43,
+    "cm_after_b": -714893.05,
+    "cm_after_c": -1010511.71,
+    "refund_exposure_gap_inr": 378998.28
+  },
+  "explanation": {
+    "what_happened": "Under Scenario A (All 4 Markets (16 Night-Enabled Stores)), night delivery generated ₹-631,513.43 post-fixed contribution (₹-21.52/order) on 29,343 orders across 896 store-nights.",
+    "why_it_happened": "Although unit variable contribution is positive (₹48.71/order), fixed night dark-store costs (₹2,060,800 total) are only absorbed at 32.75 orders/sn versus 47.22 continuous break-even (48 integer target).",
+    "why_not_alternatives": "2 alternative(s) excluded by hard constraints (Delivery-Fee Restoration, Rider-Cost Efficiency). Status quo sustains a ₹631,513.43 deficit; single-lever fee or rider cuts alone hit illustrative bounds before closing the deficit, while aggressive single-lever demand (+44.2%) carries higher execution risk.",
+    "what_must_be_true": [
+      "Recommended option (Fixed-Cost Reduction) achieves ₹0.00 CM at ~30.64% RMS normalized change — real customer retention must be pilot-verified.",
+      "Actual net refund reversal rate must be confirmed by Finance (Scenario A–C span ₹378,998.28).",
+      "Any store-hour pause assumes verified avoidable fixed-cost savings (not the illustrative 70% placeholder)."
+    ],
+    "what_could_go_wrong": [
+      "Unobserved fee elasticity could reduce night volume and worsen fixed-cost absorption.",
+      "Last-mile rider cost surge (+15%) or festive/weather demand shocks not captured in the 56-night dataset.",
+      "Nonconvex local solver (FEASIBLE_LOCAL) does not prove mathematical global optimality."
+    ],
+    "what_would_change_decision": [
+      "Verified refund losses > 40% of refunded GMV or rider cost > ₹63/order sustained.",
+      "Controlled 3-arm pilot demonstrating positive variable CM/user vs. control at Bonferroni α=0.025.",
+      "Executive committee changing priority weights (e.g., shifting strongly toward geographic coverage vs. capital preservation)."
+    ],
+    "what_to_do_next": [
+      "Approve stopping unconditional free night delivery promotions (Days 0–7).",
+      "Complete Finance refund-accounting & store fixed-cost avoidability audits (Days 0–7).",
+      "Pre-register and execute the CFO Memo v1.1 proposed 3-arm pricing/MOV pilot before network rollout (Days 8–60)."
+    ]
+  },
+  "decision_matrix": [
+    {
+      "strategy_id": "fixed_cost_reduction",
+      "label": "Fixed-Cost Reduction",
+      "description": "Tests dark-store night operating cost reduction alone (avoidability unverified).",
+      "strategy_type": "Optimizer Archetype",
+      "optimizer_feasible": true,
+      "infeasibility_reason": null,
+      "base_cm_after": 0.0,
+      "cm_per_order": 0.0,
+      "intervention_pct_rms": 30.64,
+      "downside_refund_exposure_inr": 378998.28,
+      "cities_covered": 4,
+      "cities_total": 4,
+      "order_coverage_pct": 100.0,
+      "values": {
+        "orders_per_store_night": 32.74888392857143,
+        "avg_basket_gmv": 475.07597246361996,
+        "avg_delivery_fee": 11.577718706335412,
+        "avg_discount_per_order": 10.840027945336196,
+        "rider_cost_per_order": 58.0,
+        "packaging_cost_per_order": 7.0,
+        "fixed_cost_per_store_night": 1595.185904464343,
+        "operating_store_nights": 896.0,
+        "refund_rate_pct": 2.718752410706824
+      },
+      "binding_constraints": [
+        {
+          "variable": "cm_after_store",
+          "label": "Contribution Floor Target",
+          "type": "TARGET_FLOOR",
+          "value": -0.0,
+          "limit": 0.0
+        }
+      ],
+      "scenarios": {
+        "A": -5.122274160385132e-8,
+        "B": -83379.62160005141,
+        "C": -378998.280000051
+      },
+      "stress_viable_count": 2,
+      "stress_total": 10,
+      "worst_case_cm_inr": -505396.22,
+      "worst_case_label": "Combined Downside (−10% vol, +10% rider, −5% basket, Scen B)",
+      "max_regret_inr": 0.0,
+      "mean_regret_inr": 0.0,
+      "stress_classification": "BASE_CASE_FEASIBLE",
+      "eligible": true,
+      "composite_score": 87.44,
+      "violations": [],
+      "criterion_breakdown": {
+        "base_cm_after": {
+          "label": "Post-Fixed Contribution (Base)",
+          "raw_value": 0.0,
+          "normalized_score": 1.0,
+          "weight": 0.3,
+          "weighted_contribution": 0.3,
+          "note": "min-max"
+        },
+        "downside_worst_case_cm": {
+          "label": "Worst-Case Stress CM",
+          "raw_value": -505396.22,
+          "normalized_score": 1.0,
+          "weight": 0.25,
+          "weighted_contribution": 0.25,
+          "note": "min-max"
+        },
+        "intervention_feasibility": {
+          "label": "Operational Simplicity (Low Intervention)",
+          "raw_value": -30.64,
+          "normalized_score": 0.3065,
+          "weight": 0.1,
+          "weighted_contribution": 0.0306,
+          "note": "min-max"
+        },
+        "stress_survival": {
+          "label": "Stress-Test Survival Count",
+          "raw_value": 2.0,
+          "normalized_score": 1.0,
+          "weight": 0.15,
+          "weighted_contribution": 0.15,
+          "note": "min-max"
+        },
+        "geographic_coverage": {
+          "label": "Geographic / Order Coverage",
+          "raw_value": 1.0,
+          "normalized_score": 1.0,
+          "weight": 0.05,
+          "weighted_contribution": 0.05,
+          "note": "min-max"
+        },
+        "refund_resilience": {
+          "label": "Refund Downside Resilience",
+          "raw_value": -378998.28,
+          "normalized_score": 0.6253,
+          "weight": 0.15,
+          "weighted_contribution": 0.0938,
+          "note": "min-max"
+        }
+      },
+      "rank": 1
+    },
+    {
+      "strategy_id": "balanced_multi_lever",
+      "label": "Balanced Multi-Lever",
+      "description": "Uses all currently unlocked variables weighted by management intervention preferences.",
+      "strategy_type": "Optimizer Archetype",
+      "optimizer_feasible": true,
+      "infeasibility_reason": null,
+      "base_cm_after": 0.0,
+      "cm_per_order": 0.0,
+      "intervention_pct_rms": 5.59,
+      "downside_refund_exposure_inr": 444806.18,
+      "cities_covered": 4,
+      "cities_total": 4,
+      "order_coverage_pct": 100.0,
+      "values": {
+        "orders_per_store_night": 34.733377768206125,
+        "avg_basket_gmv": 525.7098558666657,
+        "avg_delivery_fee": 12.10883776578148,
+        "avg_discount_per_order": 10.813664816820806,
+        "rider_cost_per_order": 55.36121275055615,
+        "packaging_cost_per_order": 7.0,
+        "fixed_cost_per_store_night": 2189.063737242411,
+        "operating_store_nights": 896.0,
+        "refund_rate_pct": 2.718752410706824
+      },
+      "binding_constraints": [
+        {
+          "variable": "cm_after_store",
+          "label": "Contribution Floor Target",
+          "type": "TARGET_FLOOR",
+          "value": -0.0,
+          "limit": 0.0
+        }
+      ],
+      "scenarios": {
+        "A": -5.651731044054031e-6,
+        "B": -97857.35858089523,
+        "C": -444806.1753476672
+      },
+      "stress_viable_count": 2,
+      "stress_total": 10,
+      "worst_case_cm_inr": -596840.01,
+      "worst_case_label": "Combined Downside (−10% vol, +10% rider, −5% basket, Scen B)",
+      "max_regret_inr": 133028.64,
+      "mean_regret_inr": 52079.51,
+      "stress_classification": "BASE_CASE_FEASIBLE",
+      "eligible": true,
+      "composite_score": 85.81,
+      "violations": [],
+      "criterion_breakdown": {
+        "base_cm_after": {
+          "label": "Post-Fixed Contribution (Base)",
+          "raw_value": 0.0,
+          "normalized_score": 1.0,
+          "weight": 0.3,
+          "weighted_contribution": 0.3,
+          "note": "min-max"
+        },
+        "downside_worst_case_cm": {
+          "label": "Worst-Case Stress CM",
+          "raw_value": -596840.01,
+          "normalized_score": 0.8552,
+          "weight": 0.25,
+          "weighted_contribution": 0.2138,
+          "note": "min-max"
+        },
+        "intervention_feasibility": {
+          "label": "Operational Simplicity (Low Intervention)",
+          "raw_value": -5.59,
+          "normalized_score": 0.8735,
+          "weight": 0.1,
+          "weighted_contribution": 0.0873,
+          "note": "min-max"
+        },
+        "stress_survival": {
+          "label": "Stress-Test Survival Count",
+          "raw_value": 2.0,
+          "normalized_score": 1.0,
+          "weight": 0.15,
+          "weighted_contribution": 0.15,
+          "note": "min-max"
+        },
+        "geographic_coverage": {
+          "label": "Geographic / Order Coverage",
+          "raw_value": 1.0,
+          "normalized_score": 1.0,
+          "weight": 0.05,
+          "weighted_contribution": 0.05,
+          "note": "min-max"
+        },
+        "refund_resilience": {
+          "label": "Refund Downside Resilience",
+          "raw_value": -444806.18,
+          "normalized_score": 0.3795,
+          "weight": 0.15,
+          "weighted_contribution": 0.0569,
+          "note": "min-max"
+        }
+      },
+      "rank": 2
+    },
+    {
+      "strategy_id": "basket_led",
+      "label": "Basket-Value Improvement",
+      "description": "Holds order volume and pricing constant; tests gross basket expansion alone.",
+      "strategy_type": "Optimizer Archetype",
+      "optimizer_feasible": true,
+      "infeasibility_reason": null,
+      "base_cm_after": 0.0,
+      "cm_per_order": 0.0,
+      "intervention_pct_rms": 20.59,
+      "downside_refund_exposure_inr": 457040.49,
+      "cities_covered": 4,
+      "cities_total": 4,
+      "order_coverage_pct": 100.0,
+      "values": {
+        "orders_per_store_night": 32.74888392857143,
+        "avg_basket_gmv": 572.9022195848843,
+        "avg_delivery_fee": 11.577718706335412,
+        "avg_discount_per_order": 10.840027945336196,
+        "rider_cost_per_order": 58.0,
+        "packaging_cost_per_order": 7.0,
+        "fixed_cost_per_store_night": 2300.0,
+        "operating_store_nights": 896.0,
+        "refund_rate_pct": 2.718752410706824
+      },
+      "binding_constraints": [
+        {
+          "variable": "cm_after_store",
+          "label": "Contribution Floor Target",
+          "type": "TARGET_FLOOR",
+          "value": -0.0,
+          "limit": 0.0
+        }
+      ],
+      "scenarios": {
+        "A": -0.004358563106507063,
+        "B": -100548.91243125172,
+        "C": -457040.49559805775
+      },
+      "stress_viable_count": 2,
+      "stress_total": 10,
+      "worst_case_cm_inr": -611645.41,
+      "worst_case_label": "Combined Downside (−10% vol, +10% rider, −5% basket, Scen B)",
+      "max_regret_inr": 157878.36,
+      "mean_regret_inr": 61194.44,
+      "stress_classification": "BASE_CASE_FEASIBLE",
+      "eligible": true,
+      "composite_score": 81.14,
+      "violations": [],
+      "criterion_breakdown": {
+        "base_cm_after": {
+          "label": "Post-Fixed Contribution (Base)",
+          "raw_value": 0.0,
+          "normalized_score": 1.0,
+          "weight": 0.3,
+          "weighted_contribution": 0.3,
+          "note": "min-max"
+        },
+        "downside_worst_case_cm": {
+          "label": "Worst-Case Stress CM",
+          "raw_value": -611645.41,
+          "normalized_score": 0.8318,
+          "weight": 0.25,
+          "weighted_contribution": 0.2079,
+          "note": "min-max"
+        },
+        "intervention_feasibility": {
+          "label": "Operational Simplicity (Low Intervention)",
+          "raw_value": -20.59,
+          "normalized_score": 0.534,
+          "weight": 0.1,
+          "weighted_contribution": 0.0534,
+          "note": "min-max"
+        },
+        "stress_survival": {
+          "label": "Stress-Test Survival Count",
+          "raw_value": 2.0,
+          "normalized_score": 1.0,
+          "weight": 0.15,
+          "weighted_contribution": 0.15,
+          "note": "min-max"
+        },
+        "geographic_coverage": {
+          "label": "Geographic / Order Coverage",
+          "raw_value": 1.0,
+          "normalized_score": 1.0,
+          "weight": 0.05,
+          "weighted_contribution": 0.05,
+          "note": "min-max"
+        },
+        "refund_resilience": {
+          "label": "Refund Downside Resilience",
+          "raw_value": -457040.49,
+          "normalized_score": 0.3339,
+          "weight": 0.15,
+          "weighted_contribution": 0.0501,
+          "note": "min-max"
+        }
+      },
+      "rank": 3
+    },
+    {
+      "strategy_id": "demand_led",
+      "label": "Demand-Led Improvement",
+      "description": "Holds pricing and unit costs constant; tests order density required alone.",
+      "strategy_type": "Optimizer Archetype",
+      "optimizer_feasible": true,
+      "infeasibility_reason": null,
+      "base_cm_after": 0.0,
+      "cm_per_order": 0.0,
+      "intervention_pct_rms": 44.18,
+      "downside_refund_exposure_inr": 546454.2,
+      "cities_covered": 4,
+      "cities_total": 4,
+      "order_coverage_pct": 100.0,
+      "values": {
+        "orders_per_store_night": 47.218592406638535,
+        "avg_basket_gmv": 475.07597246361996,
+        "avg_delivery_fee": 11.577718706335412,
+        "avg_discount_per_order": 10.840027945336196,
+        "rider_cost_per_order": 58.0,
+        "packaging_cost_per_order": 7.0,
+        "fixed_cost_per_store_night": 2300.0,
+        "operating_store_nights": 896.0,
+        "refund_rate_pct": 2.718752410706824
+      },
+      "binding_constraints": [
+        {
+          "variable": "cm_after_store",
+          "label": "Contribution Floor Target",
+          "type": "TARGET_FLOOR",
+          "value": -0.0,
+          "limit": 0.0
+        }
+      ],
+      "scenarios": {
+        "A": -4.190951585769653e-9,
+        "B": -120219.92492744,
+        "C": -546454.2042156202
+      },
+      "stress_viable_count": 2,
+      "stress_total": 10,
+      "worst_case_cm_inr": -728699.59,
+      "worst_case_label": "Combined Downside (−10% vol, +10% rider, −5% basket, Scen B)",
+      "max_regret_inr": 223303.37,
+      "mean_regret_inr": 102323.07,
+      "stress_classification": "BASE_CASE_FEASIBLE",
+      "eligible": true,
+      "composite_score": 66.16,
+      "violations": [],
+      "criterion_breakdown": {
+        "base_cm_after": {
+          "label": "Post-Fixed Contribution (Base)",
+          "raw_value": 0.0,
+          "normalized_score": 1.0,
+          "weight": 0.3,
+          "weighted_contribution": 0.3,
+          "note": "min-max"
+        },
+        "downside_worst_case_cm": {
+          "label": "Worst-Case Stress CM",
+          "raw_value": -728699.59,
+          "normalized_score": 0.6464,
+          "weight": 0.25,
+          "weighted_contribution": 0.1616,
+          "note": "min-max"
+        },
+        "intervention_feasibility": {
+          "label": "Operational Simplicity (Low Intervention)",
+          "raw_value": -44.18,
+          "normalized_score": 0.0,
+          "weight": 0.1,
+          "weighted_contribution": 0.0,
+          "note": "min-max"
+        },
+        "stress_survival": {
+          "label": "Stress-Test Survival Count",
+          "raw_value": 2.0,
+          "normalized_score": 1.0,
+          "weight": 0.15,
+          "weighted_contribution": 0.15,
+          "note": "min-max"
+        },
+        "geographic_coverage": {
+          "label": "Geographic / Order Coverage",
+          "raw_value": 1.0,
+          "normalized_score": 1.0,
+          "weight": 0.05,
+          "weighted_contribution": 0.05,
+          "note": "min-max"
+        },
+        "refund_resilience": {
+          "label": "Refund Downside Resilience",
+          "raw_value": -546454.2,
+          "normalized_score": 0.0,
+          "weight": 0.15,
+          "weighted_contribution": 0.0,
+          "note": "min-max"
+        }
+      },
+      "rank": 4
+    },
+    {
+      "strategy_id": "selective_10_hubs",
+      "label": "Selective 10 Hubs (70% Avoidable Fixed)",
+      "description": "Retain 10 core hubs across 4 cities under illustrative 70% avoidable fixed cost & 0% transfer assumptions.",
+      "strategy_type": "Portfolio Option",
+      "optimizer_feasible": true,
+      "infeasibility_reason": null,
+      "base_cm_after": -469307.43,
+      "cm_per_order": -21.76,
+      "intervention_pct_rms": 37.5,
+      "downside_refund_exposure_inr": 278639.54,
+      "cities_covered": 4,
+      "cities_total": 4,
+      "order_coverage_pct": 73.52,
+      "values": {
+        "orders_per_store_night": 38.5214,
+        "avg_basket_gmv": 475.07597246361996,
+        "avg_delivery_fee": 11.577718706335412,
+        "avg_discount_per_order": 10.840027945336196,
+        "rider_cost_per_order": 58.0,
+        "packaging_cost_per_order": 7.0,
+        "fixed_cost_per_store_night": 2714.0,
+        "operating_store_nights": 560.0,
+        "refund_rate_pct": 2.718752410706824
+      },
+      "stress_viable_count": 0,
+      "stress_total": 10,
+      "worst_case_cm_inr": -840626.97,
+      "worst_case_label": "Combined Downside (−10% vol, +10% rider, −5% basket, Scen B)",
+      "max_regret_inr": 482659.73,
+      "mean_regret_inr": 414781.37,
+      "stress_classification": "INFEASIBLE",
+      "eligible": true,
+      "composite_score": 35.95,
+      "violations": [],
+      "criterion_breakdown": {
+        "base_cm_after": {
+          "label": "Post-Fixed Contribution (Base)",
+          "raw_value": -469307.43,
+          "normalized_score": 0.2569,
+          "weight": 0.3,
+          "weighted_contribution": 0.0771,
+          "note": "min-max"
+        },
+        "downside_worst_case_cm": {
+          "label": "Worst-Case Stress CM",
+          "raw_value": -840626.97,
+          "normalized_score": 0.4692,
+          "weight": 0.25,
+          "weighted_contribution": 0.1173,
+          "note": "min-max"
+        },
+        "intervention_feasibility": {
+          "label": "Operational Simplicity (Low Intervention)",
+          "raw_value": -37.5,
+          "normalized_score": 0.1512,
+          "weight": 0.1,
+          "weighted_contribution": 0.0151,
+          "note": "min-max"
+        },
+        "stress_survival": {
+          "label": "Stress-Test Survival Count",
+          "raw_value": 0.0,
+          "normalized_score": 0.0,
+          "weight": 0.15,
+          "weighted_contribution": 0.0,
+          "note": "min-max"
+        },
+        "geographic_coverage": {
+          "label": "Geographic / Order Coverage",
+          "raw_value": 0.8941,
+          "normalized_score": 0.0,
+          "weight": 0.05,
+          "weighted_contribution": 0.0,
+          "note": "min-max"
+        },
+        "refund_resilience": {
+          "label": "Refund Downside Resilience",
+          "raw_value": -278639.54,
+          "normalized_score": 1.0,
+          "weight": 0.15,
+          "weighted_contribution": 0.15,
+          "note": "min-max"
+        }
+      },
+      "rank": 5
+    },
+    {
+      "strategy_id": "status_quo",
+      "label": "Status Quo (Unchanged Operations)",
+      "description": "Continue current operations at baseline volume, pricing, discounts, and cost structure.",
+      "strategy_type": "Baseline",
+      "optimizer_feasible": true,
+      "infeasibility_reason": null,
+      "base_cm_after": -631513.43,
+      "cm_per_order": -21.52,
+      "intervention_pct_rms": 0.0,
+      "downside_refund_exposure_inr": 378998.28,
+      "cities_covered": 4,
+      "cities_total": 4,
+      "order_coverage_pct": 100.0,
+      "values": {
+        "orders_per_store_night": 32.74888392857143,
+        "avg_basket_gmv": 475.07597246361996,
+        "avg_delivery_fee": 11.577718706335412,
+        "avg_discount_per_order": 10.840027945336196,
+        "rider_cost_per_order": 58.0,
+        "packaging_cost_per_order": 7.0,
+        "fixed_cost_per_store_night": 2300.0,
+        "operating_store_nights": 896.0,
+        "refund_rate_pct": 2.718752410706824
+      },
+      "stress_viable_count": 0,
+      "stress_total": 10,
+      "worst_case_cm_inr": -1136909.65,
+      "worst_case_label": "Combined Downside (−10% vol, +10% rider, −5% basket, Scen B)",
+      "max_regret_inr": 726240.44,
+      "mean_regret_inr": 640986.13,
+      "stress_classification": "INFEASIBLE",
+      "eligible": true,
+      "composite_score": 24.38,
+      "violations": [],
+      "criterion_breakdown": {
+        "base_cm_after": {
+          "label": "Post-Fixed Contribution (Base)",
+          "raw_value": -631513.43,
+          "normalized_score": 0.0,
+          "weight": 0.3,
+          "weighted_contribution": 0.0,
+          "note": "min-max"
+        },
+        "downside_worst_case_cm": {
+          "label": "Worst-Case Stress CM",
+          "raw_value": -1136909.65,
+          "normalized_score": 0.0,
+          "weight": 0.25,
+          "weighted_contribution": 0.0,
+          "note": "min-max"
+        },
+        "intervention_feasibility": {
+          "label": "Operational Simplicity (Low Intervention)",
+          "raw_value": -0.0,
+          "normalized_score": 1.0,
+          "weight": 0.1,
+          "weighted_contribution": 0.1,
+          "note": "min-max"
+        },
+        "stress_survival": {
+          "label": "Stress-Test Survival Count",
+          "raw_value": 0.0,
+          "normalized_score": 0.0,
+          "weight": 0.15,
+          "weighted_contribution": 0.0,
+          "note": "min-max"
+        },
+        "geographic_coverage": {
+          "label": "Geographic / Order Coverage",
+          "raw_value": 1.0,
+          "normalized_score": 1.0,
+          "weight": 0.05,
+          "weighted_contribution": 0.05,
+          "note": "min-max"
+        },
+        "refund_resilience": {
+          "label": "Refund Downside Resilience",
+          "raw_value": -378998.28,
+          "normalized_score": 0.6253,
+          "weight": 0.15,
+          "weighted_contribution": 0.0938,
+          "note": "min-max"
+        }
+      },
+      "rank": 6
+    }
+  ],
+  "excluded_alternatives": [
+    {
+      "strategy_id": "fee_restoration",
+      "label": "Delivery-Fee Restoration",
+      "description": "Tests fee increase within bound assuming constant volume (unverified demand elasticity!).",
+      "strategy_type": "Optimizer Archetype",
+      "optimizer_feasible": false,
+      "infeasibility_reason": "Target contribution of INR 0.00 is unreachable within the active bounds. Maximum achievable contribution inside bounds is INR -90,948.43 (shortfall of INR 90,948.43). Widen upper demand/fee/basket bounds, lower cost bounds, or unlock additional levers.",
+      "base_cm_after": -90948.43,
+      "cm_per_order": -3.1,
+      "intervention_pct_rms": 73.69,
+      "downside_refund_exposure_inr": 378998.28,
+      "cities_covered": 4,
+      "cities_total": 4,
+      "order_coverage_pct": 100.0,
+      "values": {
+        "orders_per_store_night": 32.74888392857143,
+        "avg_basket_gmv": 475.07597246361996,
+        "avg_delivery_fee": 30.0,
+        "avg_discount_per_order": 10.840027945336196,
+        "rider_cost_per_order": 58.0,
+        "packaging_cost_per_order": 7.0,
+        "fixed_cost_per_store_night": 2300.0,
+        "operating_store_nights": 896.0,
+        "refund_rate_pct": 2.718752410706824
+      },
+      "binding_constraints": [
+        {
+          "variable": "avg_delivery_fee",
+          "label": "Average Delivery Fee",
+          "type": "UPPER_BOUND",
+          "value": 30.0,
+          "limit": 30.0
+        }
+      ],
+      "scenarios": {
+        "A": -90948.42959999992,
+        "B": -174328.0512000001,
+        "C": -469946.7095999997
+      },
+      "stress_viable_count": 0,
+      "stress_total": 10,
+      "worst_case_cm_inr": -650401.15,
+      "worst_case_label": "Combined Downside (−10% vol, +10% rider, −5% basket, Scen B)",
+      "max_regret_inr": 226089.68,
+      "mean_regret_inr": 127449.38,
+      "stress_classification": "INFEASIBLE",
+      "eligible": false,
+      "rank": null,
+      "composite_score": null,
+      "violations": [
+        "Solver infeasibility: Target contribution of INR 0.00 is unreachable within the active bounds. Maximum achievable contribution inside bounds is INR -90,948.43 (shortfall of INR 90,948.43). Widen upper demand/fee/basket bounds, lower cost bounds, or unlock additional levers."
+      ],
+      "criterion_breakdown": {}
+    },
+    {
+      "strategy_id": "rider_efficiency",
+      "label": "Rider-Cost Efficiency",
+      "description": "Holds demand and pricing constant; tests last-mile rider cost reduction alone.",
+      "strategy_type": "Optimizer Archetype",
+      "optimizer_feasible": false,
+      "infeasibility_reason": "Target contribution of INR 0.00 is unreachable within the active bounds. Maximum achievable contribution inside bounds is INR -206,039.93 (shortfall of INR 206,039.93). Widen upper demand/fee/basket bounds, lower cost bounds, or unlock additional levers.",
+      "base_cm_after": -206039.93,
+      "cm_per_order": -7.02,
+      "intervention_pct_rms": 25.0,
+      "downside_refund_exposure_inr": 378998.28,
+      "cities_covered": 4,
+      "cities_total": 4,
+      "order_coverage_pct": 100.0,
+      "values": {
+        "orders_per_store_night": 32.74888392857143,
+        "avg_basket_gmv": 475.07597246361996,
+        "avg_delivery_fee": 11.577718706335412,
+        "avg_discount_per_order": 10.840027945336196,
+        "rider_cost_per_order": 43.5,
+        "packaging_cost_per_order": 7.0,
+        "fixed_cost_per_store_night": 2300.0,
+        "operating_store_nights": 896.0,
+        "refund_rate_pct": 2.718752410706824
+      },
+      "binding_constraints": [
+        {
+          "variable": "rider_cost_per_order",
+          "label": "Rider Cost per Order",
+          "type": "LOWER_BOUND",
+          "value": 43.5,
+          "limit": 43.5
+        }
+      ],
+      "scenarios": {
+        "A": -206039.92959999992,
+        "B": -289419.5512000001,
+        "C": -585038.2095999997
+      },
+      "stress_viable_count": 0,
+      "stress_total": 10,
+      "worst_case_cm_inr": -715690.89,
+      "worst_case_label": "Combined Downside (−10% vol, +10% rider, −5% basket, Scen B)",
+      "max_regret_inr": 312408.31,
+      "mean_regret_inr": 226574.94,
+      "stress_classification": "INFEASIBLE",
+      "eligible": false,
+      "rank": null,
+      "composite_score": null,
+      "violations": [
+        "Solver infeasibility: Target contribution of INR 0.00 is unreachable within the active bounds. Maximum achievable contribution inside bounds is INR -206,039.93 (shortfall of INR 206,039.93). Widen upper demand/fee/basket bounds, lower cost bounds, or unlock additional levers."
+      ],
+      "criterion_breakdown": {}
+    }
+  ],
+  "regret_analysis": {
+    "method": "Fixed-strategy minimax & mean regret over 10 deterministic shocks",
+    "disclaimer": "Stress survival counts (X/10) and regret figures are deterministic shock comparisons — NOT statistical probabilities or expected-value distributions.",
+    "best_by_scenario_cm_inr": {
+      "base_case": 0.0,
+      "refund_a": 0.0,
+      "refund_b": -83379.62,
+      "refund_c": -378998.28,
+      "demand_down_15": -214392.99,
+      "demand_down_25": -357321.64,
+      "rider_up_15": -255284.1,
+      "basket_down_10": -306683.39,
+      "fixed_up_15": -214392.99,
+      "combined_downside": -505396.22
+    },
+    "scenarios": [
+      {
+        "id": "base_case",
+        "label": "Base Case (Selected Scenario)",
+        "is_core": true
+      },
+      {
+        "id": "refund_a",
+        "label": "Refund Scenario A (0% reversal)",
+        "is_core": false
+      },
+      {
+        "id": "refund_b",
+        "label": "Refund Scenario B (22% reversal)",
+        "is_core": true
+      },
+      {
+        "id": "refund_c",
+        "label": "Refund Scenario C (100% stress)",
+        "is_core": false
+      },
+      {
+        "id": "demand_down_15",
+        "label": "Demand Downside (−15% orders/sn)",
+        "is_core": true
+      },
+      {
+        "id": "demand_down_25",
+        "label": "Severe Demand Shock (−25% orders/sn)",
+        "is_core": false
+      },
+      {
+        "id": "rider_up_15",
+        "label": "Rider Cost Pressure (+15%)",
+        "is_core": true
+      },
+      {
+        "id": "basket_down_10",
+        "label": "Basket Compression (−10%)",
+        "is_core": true
+      },
+      {
+        "id": "fixed_up_15",
+        "label": "Fixed-Cost Inflation (+15%)",
+        "is_core": true
+      },
+      {
+        "id": "combined_downside",
+        "label": "Combined Downside (−10% vol, +10% rider, −5% basket, Scen B)",
+        "is_core": true
+      }
+    ],
+    "strategies": [
+      {
+        "strategy_id": "fixed_cost_reduction",
+        "label": "Fixed-Cost Reduction",
+        "classification": "BASE_CASE_FEASIBLE",
+        "scenarios_viable_count": 2,
+        "scenarios_total": 10,
+        "worst_case_cm_inr": -505396.22,
+        "worst_case_label": "Combined Downside (−10% vol, +10% rider, −5% basket, Scen B)",
+        "max_regret_inr": 0.0,
+        "max_regret_scenario": "Base Case (Selected Scenario)",
+        "mean_regret_inr": 0.0,
+        "regret_by_scenario": {
+          "base_case": 0.0,
+          "refund_a": 0.0,
+          "refund_b": 0.0,
+          "refund_c": 0.0,
+          "demand_down_15": 0.0,
+          "demand_down_25": 0.0,
+          "rider_up_15": 0.0,
+          "basket_down_10": 0.0,
+          "fixed_up_15": 0.0,
+          "combined_downside": 0.0
+        },
+        "stress_results": [
+          {
+            "stress_id": "base_case",
+            "label": "Base Case (Selected Scenario)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 29343.0,
+            "cm_after_store": 0.0,
+            "cm_per_order": 0.0,
+            "viable": true
+          },
+          {
+            "stress_id": "refund_a",
+            "label": "Refund Scenario A (0% reversal)",
+            "is_core": false,
+            "refund_scenario": "A",
+            "orders_total": 29343.0,
+            "cm_after_store": 0.0,
+            "cm_per_order": 0.0,
+            "viable": true
+          },
+          {
+            "stress_id": "refund_b",
+            "label": "Refund Scenario B (22% reversal)",
+            "is_core": true,
+            "refund_scenario": "B",
+            "orders_total": 29343.0,
+            "cm_after_store": -83379.62,
+            "cm_per_order": -2.84,
+            "viable": false
+          },
+          {
+            "stress_id": "refund_c",
+            "label": "Refund Scenario C (100% stress)",
+            "is_core": false,
+            "refund_scenario": "C",
+            "orders_total": 29343.0,
+            "cm_after_store": -378998.28,
+            "cm_per_order": -12.92,
+            "viable": false
+          },
+          {
+            "stress_id": "demand_down_15",
+            "label": "Demand Downside (−15% orders/sn)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 24941.6,
+            "cm_after_store": -214392.99,
+            "cm_per_order": -8.6,
+            "viable": false
+          },
+          {
+            "stress_id": "demand_down_25",
+            "label": "Severe Demand Shock (−25% orders/sn)",
+            "is_core": false,
+            "refund_scenario": "A",
+            "orders_total": 22007.2,
+            "cm_after_store": -357321.64,
+            "cm_per_order": -16.24,
+            "viable": false
+          },
+          {
+            "stress_id": "rider_up_15",
+            "label": "Rider Cost Pressure (+15%)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 29343.0,
+            "cm_after_store": -255284.1,
+            "cm_per_order": -8.7,
+            "viable": false
+          },
+          {
+            "stress_id": "basket_down_10",
+            "label": "Basket Compression (−10%)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 29343.0,
+            "cm_after_store": -306683.39,
+            "cm_per_order": -10.45,
+            "viable": false
+          },
+          {
+            "stress_id": "fixed_up_15",
+            "label": "Fixed-Cost Inflation (+15%)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 29343.0,
+            "cm_after_store": -214392.99,
+            "cm_per_order": -7.31,
+            "viable": false
+          },
+          {
+            "stress_id": "combined_downside",
+            "label": "Combined Downside (−10% vol, +10% rider, −5% basket, Scen B)",
+            "is_core": true,
+            "refund_scenario": "B",
+            "orders_total": 26408.7,
+            "cm_after_store": -505396.22,
+            "cm_per_order": -19.14,
+            "viable": false
+          }
+        ]
+      },
+      {
+        "strategy_id": "balanced_multi_lever",
+        "label": "Balanced Multi-Lever",
+        "classification": "BASE_CASE_FEASIBLE",
+        "scenarios_viable_count": 2,
+        "scenarios_total": 10,
+        "worst_case_cm_inr": -596840.01,
+        "worst_case_label": "Combined Downside (−10% vol, +10% rider, −5% basket, Scen B)",
+        "max_regret_inr": 133028.64,
+        "max_regret_scenario": "Severe Demand Shock (−25% orders/sn)",
+        "mean_regret_inr": 52079.51,
+        "regret_by_scenario": {
+          "base_case": 0.0,
+          "refund_a": 0.0,
+          "refund_b": 14477.74,
+          "refund_c": 65807.9,
+          "demand_down_15": 79817.18,
+          "demand_down_25": 133028.64,
+          "rider_up_15": 3151.23,
+          "basket_down_10": 53251.4,
+          "fixed_up_15": 79817.18,
+          "combined_downside": 91443.79
+        },
+        "stress_results": [
+          {
+            "stress_id": "base_case",
+            "label": "Base Case (Selected Scenario)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 31121.1,
+            "cm_after_store": 0.0,
+            "cm_per_order": 0.0,
+            "viable": true
+          },
+          {
+            "stress_id": "refund_a",
+            "label": "Refund Scenario A (0% reversal)",
+            "is_core": false,
+            "refund_scenario": "A",
+            "orders_total": 31121.1,
+            "cm_after_store": 0.0,
+            "cm_per_order": 0.0,
+            "viable": true
+          },
+          {
+            "stress_id": "refund_b",
+            "label": "Refund Scenario B (22% reversal)",
+            "is_core": true,
+            "refund_scenario": "B",
+            "orders_total": 31121.1,
+            "cm_after_store": -97857.36,
+            "cm_per_order": -3.14,
+            "viable": false
+          },
+          {
+            "stress_id": "refund_c",
+            "label": "Refund Scenario C (100% stress)",
+            "is_core": false,
+            "refund_scenario": "C",
+            "orders_total": 31121.1,
+            "cm_after_store": -444806.18,
+            "cm_per_order": -14.29,
+            "viable": false
+          },
+          {
+            "stress_id": "demand_down_15",
+            "label": "Demand Downside (−15% orders/sn)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 26452.9,
+            "cm_after_store": -294210.17,
+            "cm_per_order": -11.12,
+            "viable": false
+          },
+          {
+            "stress_id": "demand_down_25",
+            "label": "Severe Demand Shock (−25% orders/sn)",
+            "is_core": false,
+            "refund_scenario": "A",
+            "orders_total": 23340.8,
+            "cm_after_store": -490350.28,
+            "cm_per_order": -21.01,
+            "viable": false
+          },
+          {
+            "stress_id": "rider_up_15",
+            "label": "Rider Cost Pressure (+15%)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 31121.1,
+            "cm_after_store": -258435.33,
+            "cm_per_order": -8.3,
+            "viable": false
+          },
+          {
+            "stress_id": "basket_down_10",
+            "label": "Basket Compression (−10%)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 31121.1,
+            "cm_after_store": -359934.79,
+            "cm_per_order": -11.57,
+            "viable": false
+          },
+          {
+            "stress_id": "fixed_up_15",
+            "label": "Fixed-Cost Inflation (+15%)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 31121.1,
+            "cm_after_store": -294210.17,
+            "cm_per_order": -9.45,
+            "viable": false
+          },
+          {
+            "stress_id": "combined_downside",
+            "label": "Combined Downside (−10% vol, +10% rider, −5% basket, Scen B)",
+            "is_core": true,
+            "refund_scenario": "B",
+            "orders_total": 28009.0,
+            "cm_after_store": -596840.01,
+            "cm_per_order": -21.31,
+            "viable": false
+          }
+        ]
+      },
+      {
+        "strategy_id": "basket_led",
+        "label": "Basket-Value Improvement",
+        "classification": "BASE_CASE_FEASIBLE",
+        "scenarios_viable_count": 2,
+        "scenarios_total": 10,
+        "worst_case_cm_inr": -611645.41,
+        "worst_case_label": "Combined Downside (−10% vol, +10% rider, −5% basket, Scen B)",
+        "max_regret_inr": 157878.36,
+        "max_regret_scenario": "Severe Demand Shock (−25% orders/sn)",
+        "mean_regret_inr": 61194.44,
+        "regret_by_scenario": {
+          "base_case": 0.0,
+          "refund_a": 0.0,
+          "refund_b": 17169.29,
+          "refund_c": 78042.22,
+          "demand_down_15": 94727.01,
+          "demand_down_25": 157878.36,
+          "rider_up_15": 0.0,
+          "basket_down_10": 63151.35,
+          "fixed_up_15": 94727.01,
+          "combined_downside": 106249.19
+        },
+        "stress_results": [
+          {
+            "stress_id": "base_case",
+            "label": "Base Case (Selected Scenario)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 29343.0,
+            "cm_after_store": 0.0,
+            "cm_per_order": 0.0,
+            "viable": true
+          },
+          {
+            "stress_id": "refund_a",
+            "label": "Refund Scenario A (0% reversal)",
+            "is_core": false,
+            "refund_scenario": "A",
+            "orders_total": 29343.0,
+            "cm_after_store": 0.0,
+            "cm_per_order": 0.0,
+            "viable": true
+          },
+          {
+            "stress_id": "refund_b",
+            "label": "Refund Scenario B (22% reversal)",
+            "is_core": true,
+            "refund_scenario": "B",
+            "orders_total": 29343.0,
+            "cm_after_store": -100548.91,
+            "cm_per_order": -3.43,
+            "viable": false
+          },
+          {
+            "stress_id": "refund_c",
+            "label": "Refund Scenario C (100% stress)",
+            "is_core": false,
+            "refund_scenario": "C",
+            "orders_total": 29343.0,
+            "cm_after_store": -457040.5,
+            "cm_per_order": -15.58,
+            "viable": false
+          },
+          {
+            "stress_id": "demand_down_15",
+            "label": "Demand Downside (−15% orders/sn)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 24941.6,
+            "cm_after_store": -309120.0,
+            "cm_per_order": -12.39,
+            "viable": false
+          },
+          {
+            "stress_id": "demand_down_25",
+            "label": "Severe Demand Shock (−25% orders/sn)",
+            "is_core": false,
+            "refund_scenario": "A",
+            "orders_total": 22007.2,
+            "cm_after_store": -515200.0,
+            "cm_per_order": -23.41,
+            "viable": false
+          },
+          {
+            "stress_id": "rider_up_15",
+            "label": "Rider Cost Pressure (+15%)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 29343.0,
+            "cm_after_store": -255284.1,
+            "cm_per_order": -8.7,
+            "viable": false
+          },
+          {
+            "stress_id": "basket_down_10",
+            "label": "Basket Compression (−10%)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 29343.0,
+            "cm_after_store": -369834.74,
+            "cm_per_order": -12.6,
+            "viable": false
+          },
+          {
+            "stress_id": "fixed_up_15",
+            "label": "Fixed-Cost Inflation (+15%)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 29343.0,
+            "cm_after_store": -309120.0,
+            "cm_per_order": -10.53,
+            "viable": false
+          },
+          {
+            "stress_id": "combined_downside",
+            "label": "Combined Downside (−10% vol, +10% rider, −5% basket, Scen B)",
+            "is_core": true,
+            "refund_scenario": "B",
+            "orders_total": 26408.7,
+            "cm_after_store": -611645.41,
+            "cm_per_order": -23.16,
+            "viable": false
+          }
+        ]
+      },
+      {
+        "strategy_id": "demand_led",
+        "label": "Demand-Led Improvement",
+        "classification": "BASE_CASE_FEASIBLE",
+        "scenarios_viable_count": 2,
+        "scenarios_total": 10,
+        "worst_case_cm_inr": -728699.59,
+        "worst_case_label": "Combined Downside (−10% vol, +10% rider, −5% basket, Scen B)",
+        "max_regret_inr": 223303.37,
+        "max_regret_scenario": "Combined Downside (−10% vol, +10% rider, −5% basket, Scen B)",
+        "mean_regret_inr": 102323.07,
+        "regret_by_scenario": {
+          "base_case": 0.0,
+          "refund_a": 0.0,
+          "refund_b": 36840.3,
+          "refund_c": 167455.92,
+          "demand_down_15": 94727.01,
+          "demand_down_25": 157878.36,
+          "rider_up_15": 112794.27,
+          "basket_down_10": 135504.45,
+          "fixed_up_15": 94727.01,
+          "combined_downside": 223303.37
+        },
+        "stress_results": [
+          {
+            "stress_id": "base_case",
+            "label": "Base Case (Selected Scenario)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 42307.9,
+            "cm_after_store": 0.0,
+            "cm_per_order": 0.0,
+            "viable": true
+          },
+          {
+            "stress_id": "refund_a",
+            "label": "Refund Scenario A (0% reversal)",
+            "is_core": false,
+            "refund_scenario": "A",
+            "orders_total": 42307.9,
+            "cm_after_store": 0.0,
+            "cm_per_order": 0.0,
+            "viable": true
+          },
+          {
+            "stress_id": "refund_b",
+            "label": "Refund Scenario B (22% reversal)",
+            "is_core": true,
+            "refund_scenario": "B",
+            "orders_total": 42307.9,
+            "cm_after_store": -120219.92,
+            "cm_per_order": -2.84,
+            "viable": false
+          },
+          {
+            "stress_id": "refund_c",
+            "label": "Refund Scenario C (100% stress)",
+            "is_core": false,
+            "refund_scenario": "C",
+            "orders_total": 42307.9,
+            "cm_after_store": -546454.2,
+            "cm_per_order": -12.92,
+            "viable": false
+          },
+          {
+            "stress_id": "demand_down_15",
+            "label": "Demand Downside (−15% orders/sn)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 35961.7,
+            "cm_after_store": -309120.0,
+            "cm_per_order": -8.6,
+            "viable": false
+          },
+          {
+            "stress_id": "demand_down_25",
+            "label": "Severe Demand Shock (−25% orders/sn)",
+            "is_core": false,
+            "refund_scenario": "A",
+            "orders_total": 31730.9,
+            "cm_after_store": -515200.0,
+            "cm_per_order": -16.24,
+            "viable": false
+          },
+          {
+            "stress_id": "rider_up_15",
+            "label": "Rider Cost Pressure (+15%)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 42307.9,
+            "cm_after_store": -368078.37,
+            "cm_per_order": -8.7,
+            "viable": false
+          },
+          {
+            "stress_id": "basket_down_10",
+            "label": "Basket Compression (−10%)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 42307.9,
+            "cm_after_store": -442187.84,
+            "cm_per_order": -10.45,
+            "viable": false
+          },
+          {
+            "stress_id": "fixed_up_15",
+            "label": "Fixed-Cost Inflation (+15%)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 42307.9,
+            "cm_after_store": -309120.0,
+            "cm_per_order": -7.31,
+            "viable": false
+          },
+          {
+            "stress_id": "combined_downside",
+            "label": "Combined Downside (−10% vol, +10% rider, −5% basket, Scen B)",
+            "is_core": true,
+            "refund_scenario": "B",
+            "orders_total": 38077.1,
+            "cm_after_store": -728699.59,
+            "cm_per_order": -19.14,
+            "viable": false
+          }
+        ]
+      },
+      {
+        "strategy_id": "fee_restoration",
+        "label": "Delivery-Fee Restoration",
+        "classification": "INFEASIBLE",
+        "scenarios_viable_count": 0,
+        "scenarios_total": 10,
+        "worst_case_cm_inr": -650401.15,
+        "worst_case_label": "Combined Downside (−10% vol, +10% rider, −5% basket, Scen B)",
+        "max_regret_inr": 226089.68,
+        "max_regret_scenario": "Severe Demand Shock (−25% orders/sn)",
+        "mean_regret_inr": 127449.38,
+        "regret_by_scenario": {
+          "base_case": 90948.43,
+          "refund_a": 90948.43,
+          "refund_b": 90948.43,
+          "refund_c": 90948.43,
+          "demand_down_15": 172033.18,
+          "demand_down_25": 226089.68,
+          "rider_up_15": 90948.43,
+          "basket_down_10": 90948.43,
+          "fixed_up_15": 185675.44,
+          "combined_downside": 145004.93
+        },
+        "stress_results": [
+          {
+            "stress_id": "base_case",
+            "label": "Base Case (Selected Scenario)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 29343.0,
+            "cm_after_store": -90948.43,
+            "cm_per_order": -3.1,
+            "viable": false
+          },
+          {
+            "stress_id": "refund_a",
+            "label": "Refund Scenario A (0% reversal)",
+            "is_core": false,
+            "refund_scenario": "A",
+            "orders_total": 29343.0,
+            "cm_after_store": -90948.43,
+            "cm_per_order": -3.1,
+            "viable": false
+          },
+          {
+            "stress_id": "refund_b",
+            "label": "Refund Scenario B (22% reversal)",
+            "is_core": true,
+            "refund_scenario": "B",
+            "orders_total": 29343.0,
+            "cm_after_store": -174328.05,
+            "cm_per_order": -5.94,
+            "viable": false
+          },
+          {
+            "stress_id": "refund_c",
+            "label": "Refund Scenario C (100% stress)",
+            "is_core": false,
+            "refund_scenario": "C",
+            "orders_total": 29343.0,
+            "cm_after_store": -469946.71,
+            "cm_per_order": -16.02,
+            "viable": false
+          },
+          {
+            "stress_id": "demand_down_15",
+            "label": "Demand Downside (−15% orders/sn)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 24941.6,
+            "cm_after_store": -386426.17,
+            "cm_per_order": -15.49,
+            "viable": false
+          },
+          {
+            "stress_id": "demand_down_25",
+            "label": "Severe Demand Shock (−25% orders/sn)",
+            "is_core": false,
+            "refund_scenario": "A",
+            "orders_total": 22007.2,
+            "cm_after_store": -583411.32,
+            "cm_per_order": -26.51,
+            "viable": false
+          },
+          {
+            "stress_id": "rider_up_15",
+            "label": "Rider Cost Pressure (+15%)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 29343.0,
+            "cm_after_store": -346232.53,
+            "cm_per_order": -11.8,
+            "viable": false
+          },
+          {
+            "stress_id": "basket_down_10",
+            "label": "Basket Compression (−10%)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 29343.0,
+            "cm_after_store": -397631.82,
+            "cm_per_order": -13.55,
+            "viable": false
+          },
+          {
+            "stress_id": "fixed_up_15",
+            "label": "Fixed-Cost Inflation (+15%)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 29343.0,
+            "cm_after_store": -400068.43,
+            "cm_per_order": -13.63,
+            "viable": false
+          },
+          {
+            "stress_id": "combined_downside",
+            "label": "Combined Downside (−10% vol, +10% rider, −5% basket, Scen B)",
+            "is_core": true,
+            "refund_scenario": "B",
+            "orders_total": 26408.7,
+            "cm_after_store": -650401.15,
+            "cm_per_order": -24.63,
+            "viable": false
+          }
+        ]
+      },
+      {
+        "strategy_id": "rider_efficiency",
+        "label": "Rider-Cost Efficiency",
+        "classification": "INFEASIBLE",
+        "scenarios_viable_count": 0,
+        "scenarios_total": 10,
+        "worst_case_cm_inr": -715690.89,
+        "worst_case_label": "Combined Downside (−10% vol, +10% rider, −5% basket, Scen B)",
+        "max_regret_inr": 312408.31,
+        "max_regret_scenario": "Severe Demand Shock (−25% orders/sn)",
+        "mean_regret_inr": 226574.94,
+        "regret_by_scenario": {
+          "base_case": 206039.93,
+          "refund_a": 206039.93,
+          "refund_b": 206039.93,
+          "refund_c": 206039.93,
+          "demand_down_15": 269860.95,
+          "demand_down_25": 312408.31,
+          "rider_up_15": 142218.9,
+          "basket_down_10": 206039.93,
+          "fixed_up_15": 300766.94,
+          "combined_downside": 210294.67
+        },
+        "stress_results": [
+          {
+            "stress_id": "base_case",
+            "label": "Base Case (Selected Scenario)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 29343.0,
+            "cm_after_store": -206039.93,
+            "cm_per_order": -7.02,
+            "viable": false
+          },
+          {
+            "stress_id": "refund_a",
+            "label": "Refund Scenario A (0% reversal)",
+            "is_core": false,
+            "refund_scenario": "A",
+            "orders_total": 29343.0,
+            "cm_after_store": -206039.93,
+            "cm_per_order": -7.02,
+            "viable": false
+          },
+          {
+            "stress_id": "refund_b",
+            "label": "Refund Scenario B (22% reversal)",
+            "is_core": true,
+            "refund_scenario": "B",
+            "orders_total": 29343.0,
+            "cm_after_store": -289419.55,
+            "cm_per_order": -9.86,
+            "viable": false
+          },
+          {
+            "stress_id": "refund_c",
+            "label": "Refund Scenario C (100% stress)",
+            "is_core": false,
+            "refund_scenario": "C",
+            "orders_total": 29343.0,
+            "cm_after_store": -585038.21,
+            "cm_per_order": -19.94,
+            "viable": false
+          },
+          {
+            "stress_id": "demand_down_15",
+            "label": "Demand Downside (−15% orders/sn)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 24941.6,
+            "cm_after_store": -484253.94,
+            "cm_per_order": -19.42,
+            "viable": false
+          },
+          {
+            "stress_id": "demand_down_25",
+            "label": "Severe Demand Shock (−25% orders/sn)",
+            "is_core": false,
+            "refund_scenario": "A",
+            "orders_total": 22007.2,
+            "cm_after_store": -669729.95,
+            "cm_per_order": -30.43,
+            "viable": false
+          },
+          {
+            "stress_id": "rider_up_15",
+            "label": "Rider Cost Pressure (+15%)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 29343.0,
+            "cm_after_store": -397503.0,
+            "cm_per_order": -13.55,
+            "viable": false
+          },
+          {
+            "stress_id": "basket_down_10",
+            "label": "Basket Compression (−10%)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 29343.0,
+            "cm_after_store": -512723.32,
+            "cm_per_order": -17.47,
+            "viable": false
+          },
+          {
+            "stress_id": "fixed_up_15",
+            "label": "Fixed-Cost Inflation (+15%)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 29343.0,
+            "cm_after_store": -515159.93,
+            "cm_per_order": -17.56,
+            "viable": false
+          },
+          {
+            "stress_id": "combined_downside",
+            "label": "Combined Downside (−10% vol, +10% rider, −5% basket, Scen B)",
+            "is_core": true,
+            "refund_scenario": "B",
+            "orders_total": 26408.7,
+            "cm_after_store": -715690.89,
+            "cm_per_order": -27.1,
+            "viable": false
+          }
+        ]
+      },
+      {
+        "strategy_id": "selective_10_hubs",
+        "label": "Selective 10 Hubs (70% Avoidable Fixed)",
+        "classification": "INFEASIBLE",
+        "scenarios_viable_count": 0,
+        "scenarios_total": 10,
+        "worst_case_cm_inr": -840626.97,
+        "worst_case_label": "Combined Downside (−10% vol, +10% rider, −5% basket, Scen B)",
+        "max_regret_inr": 482659.73,
+        "max_regret_scenario": "Fixed-Cost Inflation (+15%)",
+        "mean_regret_inr": 414781.37,
+        "regret_by_scenario": {
+          "base_case": 469076.72,
+          "refund_a": 469076.72,
+          "refund_b": 446994.98,
+          "refund_c": 368705.19,
+          "demand_down_15": 412298.22,
+          "demand_down_25": 374445.9,
+          "rider_up_15": 401468.88,
+          "basket_down_10": 387856.61,
+          "fixed_up_15": 482659.73,
+          "combined_downside": 335230.75
+        },
+        "stress_results": [
+          {
+            "stress_id": "base_case",
+            "label": "Base Case (Selected Scenario)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 21572.0,
+            "cm_after_store": -469076.72,
+            "cm_per_order": -21.74,
+            "viable": false
+          },
+          {
+            "stress_id": "refund_a",
+            "label": "Refund Scenario A (0% reversal)",
+            "is_core": false,
+            "refund_scenario": "A",
+            "orders_total": 21572.0,
+            "cm_after_store": -469076.72,
+            "cm_per_order": -21.74,
+            "viable": false
+          },
+          {
+            "stress_id": "refund_b",
+            "label": "Refund Scenario B (22% reversal)",
+            "is_core": true,
+            "refund_scenario": "B",
+            "orders_total": 21572.0,
+            "cm_after_store": -530374.6,
+            "cm_per_order": -24.59,
+            "viable": false
+          },
+          {
+            "stress_id": "refund_c",
+            "label": "Refund Scenario C (100% stress)",
+            "is_core": false,
+            "refund_scenario": "C",
+            "orders_total": 21572.0,
+            "cm_after_store": -747703.47,
+            "cm_per_order": -34.66,
+            "viable": false
+          },
+          {
+            "stress_id": "demand_down_15",
+            "label": "Demand Downside (−15% orders/sn)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 18336.2,
+            "cm_after_store": -626691.21,
+            "cm_per_order": -34.18,
+            "viable": false
+          },
+          {
+            "stress_id": "demand_down_25",
+            "label": "Severe Demand Shock (−25% orders/sn)",
+            "is_core": false,
+            "refund_scenario": "A",
+            "orders_total": 16179.0,
+            "cm_after_store": -731767.54,
+            "cm_per_order": -45.23,
+            "viable": false
+          },
+          {
+            "stress_id": "rider_up_15",
+            "label": "Rider Cost Pressure (+15%)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 21572.0,
+            "cm_after_store": -656752.98,
+            "cm_per_order": -30.44,
+            "viable": false
+          },
+          {
+            "stress_id": "basket_down_10",
+            "label": "Basket Compression (−10%)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 21572.0,
+            "cm_after_store": -694540.0,
+            "cm_per_order": -32.2,
+            "viable": false
+          },
+          {
+            "stress_id": "fixed_up_15",
+            "label": "Fixed-Cost Inflation (+15%)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 21572.0,
+            "cm_after_store": -697052.72,
+            "cm_per_order": -32.31,
+            "viable": false
+          },
+          {
+            "stress_id": "combined_downside",
+            "label": "Combined Downside (−10% vol, +10% rider, −5% basket, Scen B)",
+            "is_core": true,
+            "refund_scenario": "B",
+            "orders_total": 19414.8,
+            "cm_after_store": -840626.97,
+            "cm_per_order": -43.3,
+            "viable": false
+          }
+        ]
+      },
+      {
+        "strategy_id": "status_quo",
+        "label": "Status Quo (Unchanged Operations)",
+        "classification": "INFEASIBLE",
+        "scenarios_viable_count": 0,
+        "scenarios_total": 10,
+        "worst_case_cm_inr": -1136909.65,
+        "worst_case_label": "Combined Downside (−10% vol, +10% rider, −5% basket, Scen B)",
+        "max_regret_inr": 726240.44,
+        "max_regret_scenario": "Fixed-Cost Inflation (+15%)",
+        "mean_regret_inr": 640986.13,
+        "regret_by_scenario": {
+          "base_case": 631513.43,
+          "refund_a": 631513.43,
+          "refund_b": 631513.43,
+          "refund_c": 631513.43,
+          "demand_down_15": 631513.43,
+          "demand_down_25": 631513.43,
+          "rider_up_15": 631513.43,
+          "basket_down_10": 631513.43,
+          "fixed_up_15": 726240.44,
+          "combined_downside": 631513.43
+        },
+        "stress_results": [
+          {
+            "stress_id": "base_case",
+            "label": "Base Case (Selected Scenario)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 29343.0,
+            "cm_after_store": -631513.43,
+            "cm_per_order": -21.52,
+            "viable": false
+          },
+          {
+            "stress_id": "refund_a",
+            "label": "Refund Scenario A (0% reversal)",
+            "is_core": false,
+            "refund_scenario": "A",
+            "orders_total": 29343.0,
+            "cm_after_store": -631513.43,
+            "cm_per_order": -21.52,
+            "viable": false
+          },
+          {
+            "stress_id": "refund_b",
+            "label": "Refund Scenario B (22% reversal)",
+            "is_core": true,
+            "refund_scenario": "B",
+            "orders_total": 29343.0,
+            "cm_after_store": -714893.05,
+            "cm_per_order": -24.36,
+            "viable": false
+          },
+          {
+            "stress_id": "refund_c",
+            "label": "Refund Scenario C (100% stress)",
+            "is_core": false,
+            "refund_scenario": "C",
+            "orders_total": 29343.0,
+            "cm_after_store": -1010511.71,
+            "cm_per_order": -34.44,
+            "viable": false
+          },
+          {
+            "stress_id": "demand_down_15",
+            "label": "Demand Downside (−15% orders/sn)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 24941.6,
+            "cm_after_store": -845906.42,
+            "cm_per_order": -33.92,
+            "viable": false
+          },
+          {
+            "stress_id": "demand_down_25",
+            "label": "Severe Demand Shock (−25% orders/sn)",
+            "is_core": false,
+            "refund_scenario": "A",
+            "orders_total": 22007.2,
+            "cm_after_store": -988835.07,
+            "cm_per_order": -44.93,
+            "viable": false
+          },
+          {
+            "stress_id": "rider_up_15",
+            "label": "Rider Cost Pressure (+15%)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 29343.0,
+            "cm_after_store": -886797.53,
+            "cm_per_order": -30.22,
+            "viable": false
+          },
+          {
+            "stress_id": "basket_down_10",
+            "label": "Basket Compression (−10%)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 29343.0,
+            "cm_after_store": -938196.82,
+            "cm_per_order": -31.97,
+            "viable": false
+          },
+          {
+            "stress_id": "fixed_up_15",
+            "label": "Fixed-Cost Inflation (+15%)",
+            "is_core": true,
+            "refund_scenario": "A",
+            "orders_total": 29343.0,
+            "cm_after_store": -940633.43,
+            "cm_per_order": -32.06,
+            "viable": false
+          },
+          {
+            "stress_id": "combined_downside",
+            "label": "Combined Downside (−10% vol, +10% rider, −5% basket, Scen B)",
+            "is_core": true,
+            "refund_scenario": "B",
+            "orders_total": 26408.7,
+            "cm_after_store": -1136909.65,
+            "cm_per_order": -43.05,
+            "viable": false
+          }
+        ]
+      }
+    ],
+    "minimax_regret_strategy_id": "fixed_cost_reduction",
+    "minimax_regret_strategy_label": "Fixed-Cost Reduction"
+  },
+  "driver_analysis": {
+    "waterfall": [
+      {
+        "id": "goods_margin_gross",
+        "label": "Gross Goods Margin (22% × GMV)",
+        "amount": 3066833.94,
+        "kind": "base"
+      },
+      {
+        "id": "discount_drag",
+        "label": "Discount Margin Drag (22% × Disc.)",
+        "amount": -69977.37,
+        "kind": "delta"
+      },
+      {
+        "id": "delivery_fees",
+        "label": "Delivery Fee Revenue",
+        "amount": 339725.0,
+        "kind": "delta"
+      },
+      {
+        "id": "refund_reversal",
+        "label": "Refund Assumption (Scen A)",
+        "amount": -0.0,
+        "kind": "delta"
+      },
+      {
+        "id": "net_revenue",
+        "label": "Net Revenue",
+        "amount": 3336581.57,
+        "kind": "subtotal"
+      },
+      {
+        "id": "rider_costs",
+        "label": "Last-Mile Rider Costs",
+        "amount": -1701894.0,
+        "kind": "delta"
+      },
+      {
+        "id": "packaging_costs",
+        "label": "Packaging Costs (₹7/ord)",
+        "amount": -205401.0,
+        "kind": "delta"
+      },
+      {
+        "id": "cm_before_store",
+        "label": "Contribution Before Fixed Costs",
+        "amount": 1429286.57,
+        "kind": "subtotal"
+      },
+      {
+        "id": "fixed_costs",
+        "label": "Night Store Fixed Costs",
+        "amount": -2060800.0,
+        "kind": "delta"
+      },
+      {
+        "id": "cm_after_store",
+        "label": "Contribution After Fixed Costs",
+        "amount": -631513.43,
+        "kind": "total"
+      }
+    ],
+    "fixed_cost_absorption": {
+      "status": "PARTIAL_ABSORPTION",
+      "actual_orders_per_sn": 32.7489,
+      "var_cm_per_order_inr": 48.7096,
+      "fixed_cost_per_sn_inr": 2300.0,
+      "fixed_cost_per_order_inr": 70.23,
+      "fixed_cost_absorption_pct": 69.36,
+      "unabsorbed_fixed_cost_inr": 631513.43,
+      "break_even_orders_continuous": 47.2186,
+      "break_even_orders_integer": 48,
+      "density_gap_orders_per_sn": -14.4697,
+      "required_volume_lift_continuous_pct": 44.18,
+      "required_volume_lift_integer_pct": 46.57
+    },
+    "local_sensitivities": [
+      {
+        "driver": "avg_basket_gmv",
+        "label": "Average Basket GMV",
+        "baseline_value": 475.076,
+        "cm_delta_plus_10pct_inr": 306683.39,
+        "cm_delta_minus_10pct_inr": -306683.39,
+        "unit_step_label": "+₹10/order",
+        "cm_delta_unit_step_inr": 64554.6,
+        "abs_10pct_leverage_inr": 306683.39
+      },
+      {
+        "driver": "fixed_cost_per_store_night",
+        "label": "Fixed Store Cost / sn",
+        "baseline_value": 2300.0,
+        "cm_delta_plus_10pct_inr": -206080.0,
+        "cm_delta_minus_10pct_inr": 206080.0,
+        "unit_step_label": "+₹100/sn",
+        "cm_delta_unit_step_inr": -89600.0,
+        "abs_10pct_leverage_inr": 206080.0
+      },
+      {
+        "driver": "rider_cost_per_order",
+        "label": "Rider Cost per Order",
+        "baseline_value": 58.0,
+        "cm_delta_plus_10pct_inr": -170189.4,
+        "cm_delta_minus_10pct_inr": 170189.4,
+        "unit_step_label": "+₹5/order",
+        "cm_delta_unit_step_inr": -146715.0,
+        "abs_10pct_leverage_inr": 170189.4
+      },
+      {
+        "driver": "orders_per_store_night",
+        "label": "Order Density (orders/sn)",
+        "baseline_value": 32.7489,
+        "cm_delta_plus_10pct_inr": 142928.66,
+        "cm_delta_minus_10pct_inr": -142928.66,
+        "unit_step_label": "+1 order/sn",
+        "cm_delta_unit_step_inr": 43643.83,
+        "abs_10pct_leverage_inr": 142928.66
+      },
+      {
+        "driver": "avg_delivery_fee",
+        "label": "Delivery Fee",
+        "baseline_value": 11.5777,
+        "cm_delta_plus_10pct_inr": 33972.5,
+        "cm_delta_minus_10pct_inr": -33972.5,
+        "unit_step_label": "+₹5/order",
+        "cm_delta_unit_step_inr": 146715.0,
+        "abs_10pct_leverage_inr": 33972.5
+      },
+      {
+        "driver": "avg_discount_per_order",
+        "label": "Discount per Order",
+        "baseline_value": 10.84,
+        "cm_delta_plus_10pct_inr": -6997.74,
+        "cm_delta_minus_10pct_inr": 6997.74,
+        "unit_step_label": "+₹5/order",
+        "cm_delta_unit_step_inr": -32277.3,
+        "abs_10pct_leverage_inr": 6997.74
+      }
+    ],
+    "shapley_financial_bridge": {
+      "method": "Exact Shapley-value financial decomposition (64 coalitions over compute_scenario)",
+      "is_ml_shap": false,
+      "disclaimer": "Deterministic accounting decomposition of the financial formula — NOT machine-learning SHAP and NOT causal attribution of customer behavior.",
+      "baseline_cm_inr": -631513.43,
+      "target_cm_inr": -0.0,
+      "total_delta_cm_inr": 631513.43,
+      "reconciliation_error_inr": 0.0,
+      "components": [
+        {
+          "lever": "orders_per_store_night",
+          "label": "Order Density",
+          "baseline": 32.7489,
+          "target": 32.7489,
+          "contribution_inr": 0.0,
+          "share_of_delta_pct": 0.0
+        },
+        {
+          "lever": "avg_basket_gmv",
+          "label": "Average Basket GMV",
+          "baseline": 475.076,
+          "target": 475.076,
+          "contribution_inr": 0.0,
+          "share_of_delta_pct": 0.0
+        },
+        {
+          "lever": "avg_delivery_fee",
+          "label": "Delivery Fee",
+          "baseline": 11.5777,
+          "target": 11.5777,
+          "contribution_inr": 0.0,
+          "share_of_delta_pct": 0.0
+        },
+        {
+          "lever": "avg_discount_per_order",
+          "label": "Discount per Order",
+          "baseline": 10.84,
+          "target": 10.84,
+          "contribution_inr": 0.0,
+          "share_of_delta_pct": 0.0
+        },
+        {
+          "lever": "rider_cost_per_order",
+          "label": "Rider Cost / Order",
+          "baseline": 58.0,
+          "target": 58.0,
+          "contribution_inr": 0.0,
+          "share_of_delta_pct": 0.0
+        },
+        {
+          "lever": "fixed_cost_per_store_night",
+          "label": "Fixed Cost / Store-Night",
+          "baseline": 2300.0,
+          "target": 1595.1859,
+          "contribution_inr": 631513.43,
+          "share_of_delta_pct": 100.0
+        }
+      ]
+    },
+    "sequential_bridge": {
+      "method": "Sequential lever-by-lever financial bridge",
+      "order_dependent": true,
+      "disclaimer": "Because volume multiplies basket, fees, discounts, and rider costs, sequential deltas depend on lever order. Use the exact Shapley decomposition for order-independent attribution.",
+      "steps": [
+        {
+          "lever": "orders_per_store_night",
+          "label": "Order Density",
+          "delta_inr": 0.0,
+          "running_cm_inr": -631513.43
+        },
+        {
+          "lever": "avg_basket_gmv",
+          "label": "Average Basket GMV",
+          "delta_inr": 0.0,
+          "running_cm_inr": -631513.43
+        },
+        {
+          "lever": "avg_delivery_fee",
+          "label": "Delivery Fee",
+          "delta_inr": 0.0,
+          "running_cm_inr": -631513.43
+        },
+        {
+          "lever": "avg_discount_per_order",
+          "label": "Discount per Order",
+          "delta_inr": 0.0,
+          "running_cm_inr": -631513.43
+        },
+        {
+          "lever": "rider_cost_per_order",
+          "label": "Rider Cost / Order",
+          "delta_inr": 0.0,
+          "running_cm_inr": -631513.43
+        },
+        {
+          "lever": "fixed_cost_per_store_night",
+          "label": "Fixed Cost / Store-Night",
+          "delta_inr": 631513.43,
+          "running_cm_inr": -0.0
+        }
+      ]
+    },
+    "forecast_permutation_importance": {
+      "status": "COMPUTED",
+      "model": "gbr_pooled (in-memory refit on pre-holdout)",
+      "evaluation_window": "2026-11-09 to 2026-11-22 IST (14-night holdout, 224 store-nights)",
+      "method": "Permutation importance (15 repeats, ΔMAE scoring)",
+      "disclaimer": "Measures predictive sensitivity inside the fitted 1-step pooled GBR model — NOT causal effects.",
+      "features": [
+        {
+          "feature": "roll_mean_7",
+          "mae_increase_mean": 6.5795,
+          "mae_increase_std": 0.6113
+        },
+        {
+          "feature": "city",
+          "mae_increase_mean": 0.1567,
+          "mae_increase_std": 0.0866
+        },
+        {
+          "feature": "lag_1",
+          "mae_increase_mean": 0.0609,
+          "mae_increase_std": 0.0358
+        },
+        {
+          "feature": "lag_7",
+          "mae_increase_mean": 0.0502,
+          "mae_increase_std": 0.0403
+        },
+        {
+          "feature": "roll_std_7",
+          "mae_increase_mean": 0.0227,
+          "mae_increase_std": 0.0349
+        },
+        {
+          "feature": "dow",
+          "mae_increase_mean": 0.0077,
+          "mae_increase_std": 0.0317
+        },
+        {
+          "feature": "is_weekend",
+          "mae_increase_mean": 0.0,
+          "mae_increase_std": 0.0
+        },
+        {
+          "feature": "day_index",
+          "mae_increase_mean": 0.0,
+          "mae_increase_std": 0.0
+        },
+        {
+          "feature": "store_id",
+          "mae_increase_mean": -0.0035,
+          "mae_increase_std": 0.046
+        }
+      ]
+    }
+  },
+  "counterfactuals": {
+    "single_lever_break_even": [
+      {
+        "lever": "orders_per_store_night",
+        "label": "Order Density Alone",
+        "unit": "orders/sn",
+        "baseline_value": 32.7489,
+        "required_value": 47.2186,
+        "abs_change": 14.4697,
+        "pct_change": 44.18,
+        "verified_cm_after_inr": 0.0,
+        "status": "COMPUTED",
+        "feasibility_note": "Requires substantial organic demand lift if pricing & costs stay unchanged.",
+        "assumption_disclosure": "Holds basket, fee, discount, rider cost, and fixed cost constant."
+      },
+      {
+        "lever": "avg_basket_gmv",
+        "label": "Average Basket GMV Alone",
+        "unit": "INR/order",
+        "baseline_value": 475.076,
+        "required_value": 572.9022,
+        "abs_change": 97.8262,
+        "pct_change": 20.59,
+        "verified_cm_after_inr": 0.0,
+        "status": "COMPUTED",
+        "feasibility_note": "Tests minimum order value / bundling lever without losing order count.",
+        "assumption_disclosure": "Assumes zero order-count drop when basket rises (unverified)."
+      },
+      {
+        "lever": "avg_delivery_fee",
+        "label": "Delivery Fee Alone",
+        "unit": "INR/order",
+        "baseline_value": 11.5777,
+        "required_value": 33.0995,
+        "abs_change": 21.5218,
+        "pct_change": 185.89,
+        "verified_cm_after_inr": 0.0,
+        "status": "COMPUTED",
+        "feasibility_note": "Illustrative fee restoration; actual retention response is NOT observed above ₹25.",
+        "assumption_disclosure": "Assumes 100% demand retention (unrealistic upper bound — see retention grid below)."
+      },
+      {
+        "lever": "rider_cost_per_order",
+        "label": "Rider Cost Alone",
+        "unit": "INR/order",
+        "baseline_value": 58.0,
+        "required_value": 36.4782,
+        "abs_change": -21.5218,
+        "pct_change": -37.11,
+        "verified_cm_after_inr": 0.0,
+        "status": "COMPUTED",
+        "feasibility_note": "Requires batching / dispatch efficiency without hurting night SLA.",
+        "assumption_disclosure": "Assumes rider SLA and delivery times remain unchanged."
+      },
+      {
+        "lever": "fixed_cost_per_store_night",
+        "label": "Fixed Store Cost Alone",
+        "unit": "INR/sn",
+        "baseline_value": 2300.0,
+        "required_value": 1595.1859,
+        "abs_change": -704.8141,
+        "pct_change": -30.64,
+        "verified_cm_after_inr": 0.0,
+        "status": "COMPUTED",
+        "feasibility_note": "Tests dark-store night cost rationalization; contractual avoidability unverified.",
+        "assumption_disclosure": "Assumes zero service degradation or capacity loss."
+      }
+    ],
+    "locked_volume_break_even": {
+      "status": "FEASIBLE_LOCAL",
+      "volume_locked_at_orders_per_sn": 32.7489,
+      "target_cm_inr": 0.0,
+      "cm_after_store_inr": -0.0,
+      "intervention_pct_rms": 6.69,
+      "values": {
+        "orders_per_store_night": 32.7489,
+        "avg_basket_gmv": 535.9279,
+        "avg_delivery_fee": 12.216,
+        "avg_discount_per_order": 10.8083,
+        "rider_cost_per_order": 54.8287,
+        "packaging_cost_per_order": 7.0,
+        "fixed_cost_per_store_night": 2158.5976,
+        "operating_store_nights": 896.0,
+        "refund_rate_pct": 2.7188
+      },
+      "changes": {
+        "orders_per_store_night": {
+          "label": "Orders per Store-Night",
+          "unit": "orders/sn",
+          "baseline": 32.7489,
+          "value": 32.7489,
+          "abs_change": 0.0,
+          "pct_change": 0.0,
+          "normalized_change": 0.0,
+          "locked": true,
+          "weight": 1.0
+        },
+        "avg_basket_gmv": {
+          "label": "Average Basket GMV",
+          "unit": "INR/order",
+          "baseline": 475.076,
+          "value": 535.9279,
+          "abs_change": 60.8519,
+          "pct_change": 12.81,
+          "normalized_change": 0.1281,
+          "locked": false,
+          "weight": 1.0
+        },
+        "avg_delivery_fee": {
+          "label": "Average Delivery Fee",
+          "unit": "INR/order",
+          "baseline": 11.5777,
+          "value": 12.216,
+          "abs_change": 0.6383,
+          "pct_change": 5.51,
+          "normalized_change": 0.0255,
+          "locked": false,
+          "weight": 1.2
+        },
+        "avg_discount_per_order": {
+          "label": "Average Discount",
+          "unit": "INR/order",
+          "baseline": 10.84,
+          "value": 10.8083,
+          "abs_change": -0.0317,
+          "pct_change": -0.29,
+          "normalized_change": -0.0029,
+          "locked": false,
+          "weight": 1.0
+        },
+        "rider_cost_per_order": {
+          "label": "Rider Cost per Order",
+          "unit": "INR/order",
+          "baseline": 58.0,
+          "value": 54.8287,
+          "abs_change": -3.1713,
+          "pct_change": -5.47,
+          "normalized_change": -0.0547,
+          "locked": false,
+          "weight": 1.3
+        },
+        "packaging_cost_per_order": {
+          "label": "Packaging Cost per Order",
+          "unit": "INR/order",
+          "baseline": 7.0,
+          "value": 7.0,
+          "abs_change": 0.0,
+          "pct_change": 0.0,
+          "normalized_change": 0.0,
+          "locked": true,
+          "weight": 1.5
+        },
+        "fixed_cost_per_store_night": {
+          "label": "Fixed Cost per Store-Night",
+          "unit": "INR/sn",
+          "baseline": 2300.0,
+          "value": 2158.5976,
+          "abs_change": -141.4024,
+          "pct_change": -6.15,
+          "normalized_change": -0.0615,
+          "locked": false,
+          "weight": 1.4
+        },
+        "operating_store_nights": {
+          "label": "Operating Store-Nights",
+          "unit": "store-nights",
+          "baseline": 896.0,
+          "value": 896.0,
+          "abs_change": 0.0,
+          "pct_change": 0.0,
+          "normalized_change": 0.0,
+          "locked": true,
+          "weight": 2.0
+        },
+        "refund_rate_pct": {
+          "label": "Refund Rate (% of Gross GMV)",
+          "unit": "%",
+          "baseline": 2.7188,
+          "value": 2.7188,
+          "abs_change": 0.0,
+          "pct_change": 0.0,
+          "normalized_change": 0.0,
+          "locked": true,
+          "weight": 1.5
+        }
+      },
+      "infeasibility_reason": null,
+      "optimality_note": "Local nonlinear optimization (multi-start SLSQP) over bilinear/trilinear revenue-cost products. Global optimality is NOT mathematically guaranteed for nonconvex formulations unless checked against exhaustive enumeration."
+    },
+    "fee_retention_grid": {
+      "rows": [
+        {
+          "delivery_fee_inr": 11.58,
+          "retention_pct": 100.0,
+          "orders_total": 29343.0,
+          "orders_per_store_night": 32.75,
+          "cm_after_store_inr": -631446.49,
+          "delta_vs_baseline_inr": 66.94,
+          "is_profitable": false
+        },
+        {
+          "delivery_fee_inr": 11.58,
+          "retention_pct": 95.0,
+          "orders_total": 27875.9,
+          "orders_per_store_night": 31.11,
+          "cm_after_store_inr": -702914.17,
+          "delta_vs_baseline_inr": -71400.74,
+          "is_profitable": false
+        },
+        {
+          "delivery_fee_inr": 11.58,
+          "retention_pct": 90.0,
+          "orders_total": 26408.7,
+          "orders_per_store_night": 29.47,
+          "cm_after_store_inr": -774381.84,
+          "delta_vs_baseline_inr": -142868.41,
+          "is_profitable": false
+        },
+        {
+          "delivery_fee_inr": 11.58,
+          "retention_pct": 80.0,
+          "orders_total": 23474.4,
+          "orders_per_store_night": 26.2,
+          "cm_after_store_inr": -917317.19,
+          "delta_vs_baseline_inr": -285803.76,
+          "is_profitable": false
+        },
+        {
+          "delivery_fee_inr": 15.0,
+          "retention_pct": 100.0,
+          "orders_total": 29343.0,
+          "orders_per_store_night": 32.75,
+          "cm_after_store_inr": -531093.43,
+          "delta_vs_baseline_inr": 100420.0,
+          "is_profitable": false
+        },
+        {
+          "delivery_fee_inr": 15.0,
+          "retention_pct": 95.0,
+          "orders_total": 27875.9,
+          "orders_per_store_night": 31.11,
+          "cm_after_store_inr": -607578.76,
+          "delta_vs_baseline_inr": 23934.67,
+          "is_profitable": false
+        },
+        {
+          "delivery_fee_inr": 15.0,
+          "retention_pct": 90.0,
+          "orders_total": 26408.7,
+          "orders_per_store_night": 29.47,
+          "cm_after_store_inr": -684064.09,
+          "delta_vs_baseline_inr": -52550.66,
+          "is_profitable": false
+        },
+        {
+          "delivery_fee_inr": 15.0,
+          "retention_pct": 80.0,
+          "orders_total": 23474.4,
+          "orders_per_store_night": 26.2,
+          "cm_after_store_inr": -837034.74,
+          "delta_vs_baseline_inr": -205521.31,
+          "is_profitable": false
+        },
+        {
+          "delivery_fee_inr": 20.0,
+          "retention_pct": 100.0,
+          "orders_total": 29343.0,
+          "orders_per_store_night": 32.75,
+          "cm_after_store_inr": -384378.43,
+          "delta_vs_baseline_inr": 247135.0,
+          "is_profitable": false
+        },
+        {
+          "delivery_fee_inr": 20.0,
+          "retention_pct": 95.0,
+          "orders_total": 27875.9,
+          "orders_per_store_night": 31.11,
+          "cm_after_store_inr": -468199.51,
+          "delta_vs_baseline_inr": 163313.92,
+          "is_profitable": false
+        },
+        {
+          "delivery_fee_inr": 20.0,
+          "retention_pct": 90.0,
+          "orders_total": 26408.7,
+          "orders_per_store_night": 29.47,
+          "cm_after_store_inr": -552020.59,
+          "delta_vs_baseline_inr": 79492.84,
+          "is_profitable": false
+        },
+        {
+          "delivery_fee_inr": 20.0,
+          "retention_pct": 80.0,
+          "orders_total": 23474.4,
+          "orders_per_store_night": 26.2,
+          "cm_after_store_inr": -719662.74,
+          "delta_vs_baseline_inr": -88149.31,
+          "is_profitable": false
+        },
+        {
+          "delivery_fee_inr": 25.0,
+          "retention_pct": 100.0,
+          "orders_total": 29343.0,
+          "orders_per_store_night": 32.75,
+          "cm_after_store_inr": -237663.43,
+          "delta_vs_baseline_inr": 393850.0,
+          "is_profitable": false
+        },
+        {
+          "delivery_fee_inr": 25.0,
+          "retention_pct": 95.0,
+          "orders_total": 27875.9,
+          "orders_per_store_night": 31.11,
+          "cm_after_store_inr": -328820.26,
+          "delta_vs_baseline_inr": 302693.17,
+          "is_profitable": false
+        },
+        {
+          "delivery_fee_inr": 25.0,
+          "retention_pct": 90.0,
+          "orders_total": 26408.7,
+          "orders_per_store_night": 29.47,
+          "cm_after_store_inr": -419977.09,
+          "delta_vs_baseline_inr": 211536.34,
+          "is_profitable": false
+        },
+        {
+          "delivery_fee_inr": 25.0,
+          "retention_pct": 80.0,
+          "orders_total": 23474.4,
+          "orders_per_store_night": 26.2,
+          "cm_after_store_inr": -602290.74,
+          "delta_vs_baseline_inr": 29222.69,
+          "is_profitable": false
+        },
+        {
+          "delivery_fee_inr": 30.0,
+          "retention_pct": 100.0,
+          "orders_total": 29343.0,
+          "orders_per_store_night": 32.75,
+          "cm_after_store_inr": -90948.43,
+          "delta_vs_baseline_inr": 540565.0,
+          "is_profitable": false
+        },
+        {
+          "delivery_fee_inr": 30.0,
+          "retention_pct": 95.0,
+          "orders_total": 27875.9,
+          "orders_per_store_night": 31.11,
+          "cm_after_store_inr": -189441.01,
+          "delta_vs_baseline_inr": 442072.42,
+          "is_profitable": false
+        },
+        {
+          "delivery_fee_inr": 30.0,
+          "retention_pct": 90.0,
+          "orders_total": 26408.7,
+          "orders_per_store_night": 29.47,
+          "cm_after_store_inr": -287933.59,
+          "delta_vs_baseline_inr": 343579.84,
+          "is_profitable": false
+        },
+        {
+          "delivery_fee_inr": 30.0,
+          "retention_pct": 80.0,
+          "orders_total": 23474.4,
+          "orders_per_store_night": 26.2,
+          "cm_after_store_inr": -484918.74,
+          "delta_vs_baseline_inr": 146594.69,
+          "is_profitable": false
+        }
+      ],
+      "fee_levels": [
+        11.58,
+        15.0,
+        20.0,
+        25.0,
+        30.0
+      ],
+      "retention_pcts": [
+        100.0,
+        95.0,
+        90.0,
+        80.0
+      ],
+      "disclaimer": "Retention percentages (100% / 95% / 90% / 80%) are ILLUSTRATIVE management stress assumptions — NOT empirical price elasticities or probabilities. Validate via a controlled pricing experiment before rollout."
+    }
+  },
+  "risk_summary": {
+    "register": [
+      {
+        "risk_id": "RSK-01",
+        "title": "Refund Accounting Ambiguity (Scenarios A vs. B vs. C)",
+        "category": "Financial",
+        "severity": "CRITICAL",
+        "evidence_basis": "Official cost_sheet.json leaves refund reversal unspecified; Scen A/B/C span ₹3.79L exposure.",
+        "exposure_estimate": "₹378,998.28 swing (Scen A ₹-631,513 → Scen C ₹-1,010,512)",
+        "likelihood_note": "Accounting policy risk (not probabilistic): depends on supplier/platform recovery terms.",
+        "mitigation": "Confirm actual net refund loss rate with Finance before approving any expansion capital.",
+        "owner_role": "CFO / Financial Controller",
+        "reversal_trigger": "Verified net refund reversal > 40% of refunded GMV pushes even top cities deeper negative."
+      },
+      {
+        "risk_id": "RSK-02",
+        "title": "Unobserved Fee Elasticity & Churn on Fee Restoration",
+        "category": "Experiment",
+        "severity": "CRITICAL",
+        "evidence_basis": "Free-delivery experiment lifted orders +14.85% while cutting var CM by ₹12.48/user.",
+        "exposure_estimate": "If 20% volume drops under ₹25 fee without basket lift, fixed-cost absorption deteriorates sharply.",
+        "likelihood_note": "Behavioral risk: zero-price vs positive-fee effects are non-linear; ₹25+ untested.",
+        "mitigation": "Run CFO Memo v1.1 proposed 3-arm pricing/MOV pilot (n=7,415/arm Bonferroni) before network rollout.",
+        "owner_role": "Head of Growth & Pricing",
+        "reversal_trigger": "Pilot retention falls below predefined margin-neutrality guardrail vs. control."
+      },
+      {
+        "risk_id": "RSK-03",
+        "title": "Undocumented Experiment Randomization Mechanism",
+        "category": "Experiment",
+        "severity": "HIGH",
+        "evidence_basis": "ITT assignment table contains 42,000 customers; assignment script/stratification log not included.",
+        "exposure_estimate": "Potential hidden confounding in causal estimates despite balanced observed checks.",
+        "likelihood_note": "Methodological caveat: SRM pass does not prove valid randomization.",
+        "mitigation": "Require engineering audit of assignment code and deterministic hashing in future experiments.",
+        "owner_role": "Data Engineering / Analytics Lead",
+        "reversal_trigger": "Audit reveals non-random targeting or treatment leakage across customer cohorts."
+      },
+      {
+        "risk_id": "RSK-04",
+        "title": "Fixed Dark-Store Cost Avoidability Overestimation",
+        "category": "Financial",
+        "severity": "HIGH",
+        "evidence_basis": "₹2,300/store-night may include semi-fixed leases, security, and minimum staffing commitments.",
+        "exposure_estimate": "Portfolio benefit flips significantly between 50%, 70%, and 100% avoidable fixed-cost assumptions.",
+        "likelihood_note": "Contractual risk: varies by dark store and city lease structure.",
+        "mitigation": "Audit store-level labor rosters, utility meters, and lease terms before pausing any hub.",
+        "owner_role": "COO / Real Estate & Ops",
+        "reversal_trigger": "Avoidable fixed cost verified < 40%, making selective pausing worse than continuing."
+      },
+      {
+        "risk_id": "RSK-05",
+        "title": "Short 56-Night Forecast Horizon & Seasonality Blindness",
+        "category": "Forecast",
+        "severity": "MEDIUM",
+        "evidence_basis": "Phase 8A gbr_pooled trained on 8 weeks (holdout 7d WAPE 14.53%, 80% cov 83.9%).",
+        "exposure_estimate": "Cannot detect annual festive, weather, exam-season, or competitor-promo regime shifts.",
+        "likelihood_note": "Data-horizon limitation; residual intervals are empirical/exploratory only.",
+        "mitigation": "Retrain rolling window weekly and trigger manual override during known festive/weather events.",
+        "owner_role": "ML / Forecasting Lead",
+        "reversal_trigger": "Rolling 14-day WAPE exceeds 22% or empirical 80% interval coverage drops below 65%."
+      },
+      {
+        "risk_id": "RSK-06",
+        "title": "Last-Mile Night Rider Cost Inflation",
+        "category": "Operational",
+        "severity": "HIGH",
+        "evidence_basis": "Baseline rider cost is ₹58.00/order (89.2% of variable cost, far above ₹7 packaging).",
+        "exposure_estimate": "+15% rider surge (+₹8.70/order) adds ~₹2.55L deficit over 56 nights at current volume.",
+        "likelihood_note": "Labor-supply sensitivity during 00:00–04:00 IST hours.",
+        "mitigation": "Test multi-order batching and zone-based rider incentives without breaching SLA guardrails.",
+        "owner_role": "COO / Fleet Operations",
+        "reversal_trigger": "Sustained night rider cost > ₹63/order without compensating fee/basket gain."
+      },
+      {
+        "risk_id": "RSK-07",
+        "title": "Regional Concentration & Uneven Store Performance",
+        "category": "Operational",
+        "severity": "HIGH",
+        "evidence_basis": "Worst total loss: Gurugram; worst per-order loss: Hyderabad; only 1/16 stores positive.",
+        "exposure_estimate": "Loss-making outer hubs drag aggregate viability even when Bengaluru approaches break-even.",
+        "likelihood_note": "Observed historical dispersion across 16 night-enabled stores.",
+        "mitigation": "Differentiate city playbooks (pilot growth in Bengaluru/Mumbai; diagnostic review in Gurugram/Hyderabad).",
+        "owner_role": "City Ops Leads",
+        "reversal_trigger": "Same-city demand transfer falls to 0% or cannibalizes daytime loyalty."
+      },
+      {
+        "risk_id": "RSK-08",
+        "title": "Basket Compression & Low-MOV Subsidization",
+        "category": "Financial",
+        "severity": "MEDIUM",
+        "evidence_basis": "Night AOV (₹475.08) trails Day AOV (₹575.30) by ₹100.22; small orders fail to cover ₹65 variable cost.",
+        "exposure_estimate": "13.6% of night orders currently generate negative variable contribution even before fixed costs.",
+        "likelihood_note": "Observed product-mix behavior during late-night convenience missions.",
+        "mitigation": "Test ₹550–₹700 MOV threshold hypotheses for waived fees (label as untested hypotheses).",
+        "owner_role": "Category & Pricing Lead",
+        "reversal_trigger": "MOV threshold reduces total night net contribution due to basket abandonment."
+      },
+      {
+        "risk_id": "RSK-09",
+        "title": "Cross-Channel Daytime Retention / Cannibalization Risk",
+        "category": "Experiment",
+        "severity": "MEDIUM",
+        "evidence_basis": "Experiment showed no statistically significant daytime cannibalization (does not prove zero effect).",
+        "exposure_estimate": "Unobserved indirect churn if night-service pauses disappoint high-LTV daytime customers.",
+        "likelihood_note": "Long-term cohort effect outside 8-week observation window.",
+        "mitigation": "Track 30-day daytime order frequency and retention for cohorts affected by any pilot.",
+        "owner_role": "Head of Growth & CRM",
+        "reversal_trigger": "Affected-cohort daytime orders drop > 3% vs. matched control hubs."
+      },
+      {
+        "risk_id": "RSK-10",
+        "title": "Nonconvex Local Optimization Limitation",
+        "category": "Optimization",
+        "severity": "MEDIUM",
+        "evidence_basis": "Phase 8B multi-start SLSQP solves bilinear/trilinear revenue-cost formulas locally (FEASIBLE_LOCAL).",
+        "exposure_estimate": "Global optimality is not mathematically guaranteed for arbitrary bound configurations.",
+        "likelihood_note": "Numerical optimization property (mitigated via 8 multi-starts + corner check).",
+        "mitigation": "Inspect binding constraints and cross-check critical recommendations with exhaustive grid / sensitivity.",
+        "owner_role": "Quantitative Strategy Lead",
+        "reversal_trigger": "Solver reports INFEASIBLE or binding constraints conflict with operational reality."
+      },
+      {
+        "risk_id": "RSK-11",
+        "title": "Missing Operational Covariates (Distances, Leases, Stockouts)",
+        "category": "Data & Governance",
+        "severity": "MEDIUM",
+        "evidence_basis": "Dataset omits store catchments, kitchen capacity, stockout logs, and corporate overhead.",
+        "exposure_estimate": "Contribution margin overstates company-wide net profit; transfer assumptions unverified.",
+        "likelihood_note": "Structural dataset limitation.",
+        "mitigation": "Collect store-level P&L, catchment maps, and capacity telemetry prior to structural footprint changes.",
+        "owner_role": "Finance & Data Engineering",
+        "reversal_trigger": "Allocated corporate overhead eliminates projected hub-level break-even margin."
+      },
+      {
+        "risk_id": "RSK-12",
+        "title": "Data Cutoff Staleness (Static 2026-11-22 IST Snapshot)",
+        "category": "Data & Governance",
+        "severity": "LOW",
+        "evidence_basis": "All analytical tables end 2026-11-22 IST; no live production feed is connected.",
+        "exposure_estimate": "Post-cutoff demand shifts or pricing changes are outside this evaluation.",
+        "likelihood_note": "Known hackathon dataset boundary.",
+        "mitigation": "Refresh DuckDB warehouse pipeline and rerun validation suite before real-world capital decisions.",
+        "owner_role": "Data Platform Lead",
+        "reversal_trigger": "Fresh live-data refresh materially shifts baseline density or refund rate."
+      }
+    ],
+    "counts_by_severity": {
+      "CRITICAL": 2,
+      "HIGH": 4,
+      "MEDIUM": 5,
+      "LOW": 1
+    },
+    "minimax_regret_strategy_id": "fixed_cost_reduction",
+    "minimax_regret_strategy_label": "Fixed-Cost Reduction"
+  },
+  "ranking_sensitivity": {
+    "status": "COMPUTED",
+    "baseline_winner_id": "fixed_cost_reduction",
+    "baseline_winner_label": "Fixed-Cost Reduction",
+    "stability_pct": 73.3,
+    "is_rank_robust": false,
+    "perturbations_tested": 30,
+    "reversals_detected": 8,
+    "reversal_events": [
+      {
+        "criterion": "downside_worst_case_cm",
+        "criterion_label": "Worst-Case Stress CM",
+        "base_weight_pct": 25.0,
+        "tested_weight_pct": 0.0,
+        "winner_id": "balanced_multi_lever",
+        "winner_label": "Balanced Multi-Lever",
+        "winner_score": 85.9,
+        "rank_changed": true
+      },
+      {
+        "criterion": "intervention_feasibility",
+        "criterion_label": "Operational Simplicity (Low Intervention)",
+        "base_weight_pct": 10.0,
+        "tested_weight_pct": 15.0,
+        "winner_id": "balanced_multi_lever",
+        "winner_label": "Balanced Multi-Lever",
+        "winner_score": 85.89,
+        "rank_changed": true
+      },
+      {
+        "criterion": "refund_resilience",
+        "criterion_label": "Refund Downside Resilience",
+        "base_weight_pct": 15.0,
+        "tested_weight_pct": 0.0,
+        "winner_id": "balanced_multi_lever",
+        "winner_label": "Balanced Multi-Lever",
+        "winner_score": 94.25,
+        "rank_changed": true
+      }
+    ],
+    "rows": [
+      {
+        "criterion": "base_cm_after",
+        "criterion_label": "Post-Fixed Contribution (Base)",
+        "base_weight_pct": 30.0,
+        "tested_weight_pct": 0.0,
+        "winner_id": "fixed_cost_reduction",
+        "winner_label": "Fixed-Cost Reduction",
+        "winner_score": 82.06,
+        "rank_changed": false
+      },
+      {
+        "criterion": "base_cm_after",
+        "criterion_label": "Post-Fixed Contribution (Base)",
+        "base_weight_pct": 30.0,
+        "tested_weight_pct": 15.0,
+        "winner_id": "fixed_cost_reduction",
+        "winner_label": "Fixed-Cost Reduction",
+        "winner_score": 84.75,
+        "rank_changed": false
+      },
+      {
+        "criterion": "base_cm_after",
+        "criterion_label": "Post-Fixed Contribution (Base)",
+        "base_weight_pct": 30.0,
+        "tested_weight_pct": 30.0,
+        "winner_id": "fixed_cost_reduction",
+        "winner_label": "Fixed-Cost Reduction",
+        "winner_score": 87.44,
+        "rank_changed": false
+      },
+      {
+        "criterion": "base_cm_after",
+        "criterion_label": "Post-Fixed Contribution (Base)",
+        "base_weight_pct": 30.0,
+        "tested_weight_pct": 50.0,
+        "winner_id": "fixed_cost_reduction",
+        "winner_label": "Fixed-Cost Reduction",
+        "winner_score": 91.03,
+        "rank_changed": false
+      },
+      {
+        "criterion": "base_cm_after",
+        "criterion_label": "Post-Fixed Contribution (Base)",
+        "base_weight_pct": 30.0,
+        "tested_weight_pct": 70.0,
+        "winner_id": "fixed_cost_reduction",
+        "winner_label": "Fixed-Cost Reduction",
+        "winner_score": 94.62,
+        "rank_changed": false
+      },
+      {
+        "criterion": "downside_worst_case_cm",
+        "criterion_label": "Worst-Case Stress CM",
+        "base_weight_pct": 25.0,
+        "tested_weight_pct": 0.0,
+        "winner_id": "balanced_multi_lever",
+        "winner_label": "Balanced Multi-Lever",
+        "winner_score": 85.9,
+        "rank_changed": true
+      },
+      {
+        "criterion": "downside_worst_case_cm",
+        "criterion_label": "Worst-Case Stress CM",
+        "base_weight_pct": 25.0,
+        "tested_weight_pct": 15.0,
+        "winner_id": "balanced_multi_lever",
+        "winner_label": "Balanced Multi-Lever",
+        "winner_score": 85.85,
+        "rank_changed": true
+      },
+      {
+        "criterion": "downside_worst_case_cm",
+        "criterion_label": "Worst-Case Stress CM",
+        "base_weight_pct": 25.0,
+        "tested_weight_pct": 30.0,
+        "winner_id": "fixed_cost_reduction",
+        "winner_label": "Fixed-Cost Reduction",
+        "winner_score": 88.28,
+        "rank_changed": false
+      },
+      {
+        "criterion": "downside_worst_case_cm",
+        "criterion_label": "Worst-Case Stress CM",
+        "base_weight_pct": 25.0,
+        "tested_weight_pct": 50.0,
+        "winner_id": "fixed_cost_reduction",
+        "winner_label": "Fixed-Cost Reduction",
+        "winner_score": 91.63,
+        "rank_changed": false
+      },
+      {
+        "criterion": "downside_worst_case_cm",
+        "criterion_label": "Worst-Case Stress CM",
+        "base_weight_pct": 25.0,
+        "tested_weight_pct": 70.0,
+        "winner_id": "fixed_cost_reduction",
+        "winner_label": "Fixed-Cost Reduction",
+        "winner_score": 94.98,
+        "rank_changed": false
+      },
+      {
+        "criterion": "intervention_feasibility",
+        "criterion_label": "Operational Simplicity (Low Intervention)",
+        "base_weight_pct": 10.0,
+        "tested_weight_pct": 0.0,
+        "winner_id": "fixed_cost_reduction",
+        "winner_label": "Fixed-Cost Reduction",
+        "winner_score": 93.75,
+        "rank_changed": false
+      },
+      {
+        "criterion": "intervention_feasibility",
+        "criterion_label": "Operational Simplicity (Low Intervention)",
+        "base_weight_pct": 10.0,
+        "tested_weight_pct": 15.0,
+        "winner_id": "balanced_multi_lever",
+        "winner_label": "Balanced Multi-Lever",
+        "winner_score": 85.89,
+        "rank_changed": true
+      },
+      {
+        "criterion": "intervention_feasibility",
+        "criterion_label": "Operational Simplicity (Low Intervention)",
+        "base_weight_pct": 10.0,
+        "tested_weight_pct": 30.0,
+        "winner_id": "balanced_multi_lever",
+        "winner_label": "Balanced Multi-Lever",
+        "winner_score": 86.15,
+        "rank_changed": true
+      },
+      {
+        "criterion": "intervention_feasibility",
+        "criterion_label": "Operational Simplicity (Low Intervention)",
+        "base_weight_pct": 10.0,
+        "tested_weight_pct": 50.0,
+        "winner_id": "balanced_multi_lever",
+        "winner_label": "Balanced Multi-Lever",
+        "winner_score": 86.49,
+        "rank_changed": true
+      },
+      {
+        "criterion": "intervention_feasibility",
+        "criterion_label": "Operational Simplicity (Low Intervention)",
+        "base_weight_pct": 10.0,
+        "tested_weight_pct": 70.0,
+        "winner_id": "balanced_multi_lever",
+        "winner_label": "Balanced Multi-Lever",
+        "winner_score": 86.83,
+        "rank_changed": true
+      },
+      {
+        "criterion": "stress_survival",
+        "criterion_label": "Stress-Test Survival Count",
+        "base_weight_pct": 15.0,
+        "tested_weight_pct": 0.0,
+        "winner_id": "fixed_cost_reduction",
+        "winner_label": "Fixed-Cost Reduction",
+        "winner_score": 85.23,
+        "rank_changed": false
+      },
+      {
+        "criterion": "stress_survival",
+        "criterion_label": "Stress-Test Survival Count",
+        "base_weight_pct": 15.0,
+        "tested_weight_pct": 15.0,
+        "winner_id": "fixed_cost_reduction",
+        "winner_label": "Fixed-Cost Reduction",
+        "winner_score": 87.44,
+        "rank_changed": false
+      },
+      {
+        "criterion": "stress_survival",
+        "criterion_label": "Stress-Test Survival Count",
+        "base_weight_pct": 15.0,
+        "tested_weight_pct": 30.0,
+        "winner_id": "fixed_cost_reduction",
+        "winner_label": "Fixed-Cost Reduction",
+        "winner_score": 89.66,
+        "rank_changed": false
+      },
+      {
+        "criterion": "stress_survival",
+        "criterion_label": "Stress-Test Survival Count",
+        "base_weight_pct": 15.0,
+        "tested_weight_pct": 50.0,
+        "winner_id": "fixed_cost_reduction",
+        "winner_label": "Fixed-Cost Reduction",
+        "winner_score": 92.61,
+        "rank_changed": false
+      },
+      {
+        "criterion": "stress_survival",
+        "criterion_label": "Stress-Test Survival Count",
+        "base_weight_pct": 15.0,
+        "tested_weight_pct": 70.0,
+        "winner_id": "fixed_cost_reduction",
+        "winner_label": "Fixed-Cost Reduction",
+        "winner_score": 95.57,
+        "rank_changed": false
+      },
+      {
+        "criterion": "geographic_coverage",
+        "criterion_label": "Geographic / Order Coverage",
+        "base_weight_pct": 5.0,
+        "tested_weight_pct": 0.0,
+        "winner_id": "fixed_cost_reduction",
+        "winner_label": "Fixed-Cost Reduction",
+        "winner_score": 86.78,
+        "rank_changed": false
+      },
+      {
+        "criterion": "geographic_coverage",
+        "criterion_label": "Geographic / Order Coverage",
+        "base_weight_pct": 5.0,
+        "tested_weight_pct": 15.0,
+        "winner_id": "fixed_cost_reduction",
+        "winner_label": "Fixed-Cost Reduction",
+        "winner_score": 88.77,
+        "rank_changed": false
+      },
+      {
+        "criterion": "geographic_coverage",
+        "criterion_label": "Geographic / Order Coverage",
+        "base_weight_pct": 5.0,
+        "tested_weight_pct": 30.0,
+        "winner_id": "fixed_cost_reduction",
+        "winner_label": "Fixed-Cost Reduction",
+        "winner_score": 90.75,
+        "rank_changed": false
+      },
+      {
+        "criterion": "geographic_coverage",
+        "criterion_label": "Geographic / Order Coverage",
+        "base_weight_pct": 5.0,
+        "tested_weight_pct": 50.0,
+        "winner_id": "fixed_cost_reduction",
+        "winner_label": "Fixed-Cost Reduction",
+        "winner_score": 93.39,
+        "rank_changed": false
+      },
+      {
+        "criterion": "geographic_coverage",
+        "criterion_label": "Geographic / Order Coverage",
+        "base_weight_pct": 5.0,
+        "tested_weight_pct": 70.0,
+        "winner_id": "fixed_cost_reduction",
+        "winner_label": "Fixed-Cost Reduction",
+        "winner_score": 96.03,
+        "rank_changed": false
+      },
+      {
+        "criterion": "refund_resilience",
+        "criterion_label": "Refund Downside Resilience",
+        "base_weight_pct": 15.0,
+        "tested_weight_pct": 0.0,
+        "winner_id": "balanced_multi_lever",
+        "winner_label": "Balanced Multi-Lever",
+        "winner_score": 94.25,
+        "rank_changed": true
+      },
+      {
+        "criterion": "refund_resilience",
+        "criterion_label": "Refund Downside Resilience",
+        "base_weight_pct": 15.0,
+        "tested_weight_pct": 15.0,
+        "winner_id": "fixed_cost_reduction",
+        "winner_label": "Fixed-Cost Reduction",
+        "winner_score": 87.44,
+        "rank_changed": false
+      },
+      {
+        "criterion": "refund_resilience",
+        "criterion_label": "Refund Downside Resilience",
+        "base_weight_pct": 15.0,
+        "tested_weight_pct": 30.0,
+        "winner_id": "fixed_cost_reduction",
+        "winner_label": "Fixed-Cost Reduction",
+        "winner_score": 83.05,
+        "rank_changed": false
+      },
+      {
+        "criterion": "refund_resilience",
+        "criterion_label": "Refund Downside Resilience",
+        "base_weight_pct": 15.0,
+        "tested_weight_pct": 50.0,
+        "winner_id": "fixed_cost_reduction",
+        "winner_label": "Fixed-Cost Reduction",
+        "winner_score": 77.18,
+        "rank_changed": false
+      },
+      {
+        "criterion": "refund_resilience",
+        "criterion_label": "Refund Downside Resilience",
+        "base_weight_pct": 15.0,
+        "tested_weight_pct": 70.0,
+        "winner_id": "selective_10_hubs",
+        "winner_label": "Selective 10 Hubs (70% Avoidable Fixed)",
+        "winner_score": 77.39,
+        "rank_changed": true
+      }
+    ],
+    "disclosure": "One-at-a-time weight perturbations assess preference sensitivity — they do NOT measure statistical uncertainty."
+  },
+  "market_actions": {
+    "refund_scenario": "A",
+    "avoidable_fixed_cost_pct": 70.0,
+    "demand_transfer_pct": 0.0,
+    "worst_city_by_total_loss": "Gurugram",
+    "worst_city_by_cm_per_order": "Hyderabad",
+    "profitable_stores_count": 1,
+    "total_stores_count": 16,
+    "city_actions": [
+      {
+        "city": "Gurugram",
+        "stores": 4,
+        "store_nights": 224,
+        "orders": 5239,
+        "density_per_sn": 23.39,
+        "aov_inr": 471.39,
+        "var_cm_per_order_inr": 47.68,
+        "fixed_cost_inr": 515200.0,
+        "cm_before_inr": 249820.05,
+        "cm_after_inr": -265379.95,
+        "cm_per_order_inr": -50.65,
+        "profitable_nights": 0,
+        "profitable_night_pct": 0.0,
+        "be_orders_continuous": 48.23,
+        "absorption_pct": 48.49,
+        "recommended_action": "DIAGNOSTIC_AND_SELECTIVE_REVIEW",
+        "rationale": "Severe per-order deficit; audit fixed-cost avoidability, catchment overlap, and night operating hours pending human approval.",
+        "approval_required": true
+      },
+      {
+        "city": "Hyderabad",
+        "stores": 4,
+        "store_nights": 224,
+        "orders": 5061,
+        "density_per_sn": 22.59,
+        "aov_inr": 478.21,
+        "var_cm_per_order_inr": 49.65,
+        "fixed_cost_inr": 515200.0,
+        "cm_before_inr": 251303.83,
+        "cm_after_inr": -263896.17,
+        "cm_per_order_inr": -52.14,
+        "profitable_nights": 1,
+        "profitable_night_pct": 0.45,
+        "be_orders_continuous": 46.32,
+        "absorption_pct": 48.78,
+        "recommended_action": "DIAGNOSTIC_AND_SELECTIVE_REVIEW",
+        "rationale": "Severe per-order deficit; audit fixed-cost avoidability, catchment overlap, and night operating hours pending human approval.",
+        "approval_required": true
+      },
+      {
+        "city": "Mumbai",
+        "stores": 4,
+        "store_nights": 224,
+        "orders": 8973,
+        "density_per_sn": 40.06,
+        "aov_inr": 472.94,
+        "var_cm_per_order_inr": 48.01,
+        "fixed_cost_inr": 515200.0,
+        "cm_before_inr": 430778.42,
+        "cm_after_inr": -84421.58,
+        "cm_per_order_inr": -9.41,
+        "profitable_nights": 42,
+        "profitable_night_pct": 18.75,
+        "be_orders_continuous": 47.91,
+        "absorption_pct": 83.61,
+        "recommended_action": "RESTRUCTURE_ECONOMICS",
+        "rationale": "Moderate per-order deficit; combine fee/MOV tests, rider efficiency, and store-level cost audit.",
+        "approval_required": true
+      },
+      {
+        "city": "Bengaluru",
+        "stores": 4,
+        "store_nights": 224,
+        "orders": 10070,
+        "density_per_sn": 44.96,
+        "aov_inr": 477.32,
+        "var_cm_per_order_inr": 49.39,
+        "fixed_cost_inr": 515200.0,
+        "cm_before_inr": 497384.28,
+        "cm_after_inr": -17815.72,
+        "cm_per_order_inr": -1.77,
+        "profitable_nights": 98,
+        "profitable_night_pct": 43.75,
+        "be_orders_continuous": 46.57,
+        "absorption_pct": 96.54,
+        "recommended_action": "PILOT_PRICING_AND_DENSITY",
+        "rationale": "Near break-even per order; prioritize controlled pricing/MOV pilot and rider batching before footprint cuts.",
+        "approval_required": true
+      }
+    ],
+    "store_actions": [
+      {
+        "store_id": "SHYD00",
+        "city": "Hyderabad",
+        "stores": 1,
+        "store_nights": 56,
+        "orders": 1260,
+        "density_per_sn": 22.5,
+        "aov_inr": 469.46,
+        "var_cm_per_order_inr": 48.4,
+        "fixed_cost_inr": 128800.0,
+        "cm_before_inr": 60986.51,
+        "cm_after_inr": -67813.49,
+        "cm_per_order_inr": -53.82,
+        "profitable_nights": 0,
+        "profitable_night_pct": 0.0,
+        "be_orders_continuous": 47.52,
+        "absorption_pct": 47.35,
+        "recommended_action": "CANDIDATE_FOR_HUMAN_REVIEW",
+        "rationale": "Deep post-fixed deficit; evaluate fixed-cost avoidability and same-city transfer before any pause decision.",
+        "approval_required": true
+      },
+      {
+        "store_id": "SGUR01",
+        "city": "Gurugram",
+        "stores": 1,
+        "store_nights": 56,
+        "orders": 1340,
+        "density_per_sn": 23.93,
+        "aov_inr": 464.15,
+        "var_cm_per_order_inr": 45.79,
+        "fixed_cost_inr": 128800.0,
+        "cm_before_inr": 61363.18,
+        "cm_after_inr": -67436.82,
+        "cm_per_order_inr": -50.33,
+        "profitable_nights": 0,
+        "profitable_night_pct": 0.0,
+        "be_orders_continuous": 50.23,
+        "absorption_pct": 47.64,
+        "recommended_action": "CANDIDATE_FOR_HUMAN_REVIEW",
+        "rationale": "Deep post-fixed deficit; evaluate fixed-cost avoidability and same-city transfer before any pause decision.",
+        "approval_required": true
+      },
+      {
+        "store_id": "SGUR00",
+        "city": "Gurugram",
+        "stores": 1,
+        "store_nights": 56,
+        "orders": 1269,
+        "density_per_sn": 22.66,
+        "aov_inr": 473.84,
+        "var_cm_per_order_inr": 48.37,
+        "fixed_cost_inr": 128800.0,
+        "cm_before_inr": 61383.37,
+        "cm_after_inr": -67416.63,
+        "cm_per_order_inr": -53.13,
+        "profitable_nights": 0,
+        "profitable_night_pct": 0.0,
+        "be_orders_continuous": 47.55,
+        "absorption_pct": 47.66,
+        "recommended_action": "CANDIDATE_FOR_HUMAN_REVIEW",
+        "rationale": "Deep post-fixed deficit; evaluate fixed-cost avoidability and same-city transfer before any pause decision.",
+        "approval_required": true
+      },
+      {
+        "store_id": "SHYD02",
+        "city": "Hyderabad",
+        "stores": 1,
+        "store_nights": 56,
+        "orders": 1240,
+        "density_per_sn": 22.14,
+        "aov_inr": 479.11,
+        "var_cm_per_order_inr": 49.82,
+        "fixed_cost_inr": 128800.0,
+        "cm_before_inr": 61779.42,
+        "cm_after_inr": -67020.58,
+        "cm_per_order_inr": -54.05,
+        "profitable_nights": 1,
+        "profitable_night_pct": 1.79,
+        "be_orders_continuous": 46.16,
+        "absorption_pct": 47.97,
+        "recommended_action": "CANDIDATE_FOR_HUMAN_REVIEW",
+        "rationale": "Deep post-fixed deficit; evaluate fixed-cost avoidability and same-city transfer before any pause decision.",
+        "approval_required": true
+      },
+      {
+        "store_id": "SGUR03",
+        "city": "Gurugram",
+        "stores": 1,
+        "store_nights": 56,
+        "orders": 1322,
+        "density_per_sn": 23.61,
+        "aov_inr": 469.89,
+        "var_cm_per_order_inr": 47.28,
+        "fixed_cost_inr": 128800.0,
+        "cm_before_inr": 62508.34,
+        "cm_after_inr": -66291.66,
+        "cm_per_order_inr": -50.14,
+        "profitable_nights": 0,
+        "profitable_night_pct": 0.0,
+        "be_orders_continuous": 48.64,
+        "absorption_pct": 48.53,
+        "recommended_action": "CANDIDATE_FOR_HUMAN_REVIEW",
+        "rationale": "Deep post-fixed deficit; evaluate fixed-cost avoidability and same-city transfer before any pause decision.",
+        "approval_required": true
+      },
+      {
+        "store_id": "SHYD01",
+        "city": "Hyderabad",
+        "stores": 1,
+        "store_nights": 56,
+        "orders": 1263,
+        "density_per_sn": 22.55,
+        "aov_inr": 477.93,
+        "var_cm_per_order_inr": 49.67,
+        "fixed_cost_inr": 128800.0,
+        "cm_before_inr": 62729.85,
+        "cm_after_inr": -66070.15,
+        "cm_per_order_inr": -52.31,
+        "profitable_nights": 0,
+        "profitable_night_pct": 0.0,
+        "be_orders_continuous": 46.31,
+        "absorption_pct": 48.7,
+        "recommended_action": "CANDIDATE_FOR_HUMAN_REVIEW",
+        "rationale": "Deep post-fixed deficit; evaluate fixed-cost avoidability and same-city transfer before any pause decision.",
+        "approval_required": true
+      },
+      {
+        "store_id": "SGUR02",
+        "city": "Gurugram",
+        "stores": 1,
+        "store_nights": 56,
+        "orders": 1308,
+        "density_per_sn": 23.36,
+        "aov_inr": 477.96,
+        "var_cm_per_order_inr": 49.36,
+        "fixed_cost_inr": 128800.0,
+        "cm_before_inr": 64565.16,
+        "cm_after_inr": -64234.84,
+        "cm_per_order_inr": -49.11,
+        "profitable_nights": 0,
+        "profitable_night_pct": 0.0,
+        "be_orders_continuous": 46.59,
+        "absorption_pct": 50.13,
+        "recommended_action": "CANDIDATE_FOR_HUMAN_REVIEW",
+        "rationale": "Deep post-fixed deficit; evaluate fixed-cost avoidability and same-city transfer before any pause decision.",
+        "approval_required": true
+      },
+      {
+        "store_id": "SHYD03",
+        "city": "Hyderabad",
+        "stores": 1,
+        "store_nights": 56,
+        "orders": 1298,
+        "density_per_sn": 23.18,
+        "aov_inr": 486.12,
+        "var_cm_per_order_inr": 50.7,
+        "fixed_cost_inr": 128800.0,
+        "cm_before_inr": 65808.05,
+        "cm_after_inr": -62991.95,
+        "cm_per_order_inr": -48.53,
+        "profitable_nights": 0,
+        "profitable_night_pct": 0.0,
+        "be_orders_continuous": 45.37,
+        "absorption_pct": 51.09,
+        "recommended_action": "CANDIDATE_FOR_HUMAN_REVIEW",
+        "rationale": "Deep post-fixed deficit; evaluate fixed-cost avoidability and same-city transfer before any pause decision.",
+        "approval_required": true
+      },
+      {
+        "store_id": "SMUM03",
+        "city": "Mumbai",
+        "stores": 1,
+        "store_nights": 56,
+        "orders": 2245,
+        "density_per_sn": 40.09,
+        "aov_inr": 462.4,
+        "var_cm_per_order_inr": 45.76,
+        "fixed_cost_inr": 128800.0,
+        "cm_before_inr": 102739.1,
+        "cm_after_inr": -26060.9,
+        "cm_per_order_inr": -11.61,
+        "profitable_nights": 6,
+        "profitable_night_pct": 10.71,
+        "be_orders_continuous": 50.26,
+        "absorption_pct": 79.77,
+        "recommended_action": "FIX_COST_AND_DENSITY_REVIEW",
+        "rationale": "Covers variable cost but under-absorbs ₹2,300/night fixed cost; review night staffing & density.",
+        "approval_required": true
+      },
+      {
+        "store_id": "SMUM01",
+        "city": "Mumbai",
+        "stores": 1,
+        "store_nights": 56,
+        "orders": 2248,
+        "density_per_sn": 40.14,
+        "aov_inr": 469.55,
+        "var_cm_per_order_inr": 47.51,
+        "fixed_cost_inr": 128800.0,
+        "cm_before_inr": 106810.26,
+        "cm_after_inr": -21989.74,
+        "cm_per_order_inr": -9.78,
+        "profitable_nights": 11,
+        "profitable_night_pct": 19.64,
+        "be_orders_continuous": 48.41,
+        "absorption_pct": 82.93,
+        "recommended_action": "OPTIMIZE_AND_PILOT",
+        "rationale": "Close to break-even; test MOV/fee pilot and batching efficiency.",
+        "approval_required": true
+      },
+      {
+        "store_id": "SMUM00",
+        "city": "Mumbai",
+        "stores": 1,
+        "store_nights": 56,
+        "orders": 2169,
+        "density_per_sn": 38.73,
+        "aov_inr": 479.48,
+        "var_cm_per_order_inr": 49.32,
+        "fixed_cost_inr": 128800.0,
+        "cm_before_inr": 106967.3,
+        "cm_after_inr": -21832.7,
+        "cm_per_order_inr": -10.07,
+        "profitable_nights": 9,
+        "profitable_night_pct": 16.07,
+        "be_orders_continuous": 46.64,
+        "absorption_pct": 83.05,
+        "recommended_action": "FIX_COST_AND_DENSITY_REVIEW",
+        "rationale": "Covers variable cost but under-absorbs ₹2,300/night fixed cost; review night staffing & density.",
+        "approval_required": true
+      },
+      {
+        "store_id": "SMUM02",
+        "city": "Mumbai",
+        "stores": 1,
+        "store_nights": 56,
+        "orders": 2311,
+        "density_per_sn": 41.27,
+        "aov_inr": 480.34,
+        "var_cm_per_order_inr": 49.44,
+        "fixed_cost_inr": 128800.0,
+        "cm_before_inr": 114261.75,
+        "cm_after_inr": -14538.25,
+        "cm_per_order_inr": -6.29,
+        "profitable_nights": 16,
+        "profitable_night_pct": 28.57,
+        "be_orders_continuous": 46.52,
+        "absorption_pct": 88.71,
+        "recommended_action": "OPTIMIZE_AND_PILOT",
+        "rationale": "Close to break-even; test MOV/fee pilot and batching efficiency.",
+        "approval_required": true
+      },
+      {
+        "store_id": "SBEN02",
+        "city": "Bengaluru",
+        "stores": 1,
+        "store_nights": 56,
+        "orders": 2494,
+        "density_per_sn": 44.54,
+        "aov_inr": 475.77,
+        "var_cm_per_order_inr": 48.9,
+        "fixed_cost_inr": 128800.0,
+        "cm_before_inr": 121944.4,
+        "cm_after_inr": -6855.6,
+        "cm_per_order_inr": -2.75,
+        "profitable_nights": 21,
+        "profitable_night_pct": 37.5,
+        "be_orders_continuous": 47.04,
+        "absorption_pct": 94.68,
+        "recommended_action": "OPTIMIZE_AND_PILOT",
+        "rationale": "Close to break-even; test MOV/fee pilot and batching efficiency.",
+        "approval_required": true
+      },
+      {
+        "store_id": "SBEN00",
+        "city": "Bengaluru",
+        "stores": 1,
+        "store_nights": 56,
+        "orders": 2517,
+        "density_per_sn": 44.95,
+        "aov_inr": 472.9,
+        "var_cm_per_order_inr": 48.81,
+        "fixed_cost_inr": 128800.0,
+        "cm_before_inr": 122847.38,
+        "cm_after_inr": -5952.62,
+        "cm_per_order_inr": -2.36,
+        "profitable_nights": 23,
+        "profitable_night_pct": 41.07,
+        "be_orders_continuous": 47.12,
+        "absorption_pct": 95.38,
+        "recommended_action": "OPTIMIZE_AND_PILOT",
+        "rationale": "Close to break-even; test MOV/fee pilot and batching efficiency.",
+        "approval_required": true
+      },
+      {
+        "store_id": "SBEN03",
+        "city": "Bengaluru",
+        "stores": 1,
+        "store_nights": 56,
+        "orders": 2471,
+        "density_per_sn": 44.12,
+        "aov_inr": 478.32,
+        "var_cm_per_order_inr": 49.84,
+        "fixed_cost_inr": 128800.0,
+        "cm_before_inr": 123155.88,
+        "cm_after_inr": -5644.12,
+        "cm_per_order_inr": -2.28,
+        "profitable_nights": 25,
+        "profitable_night_pct": 44.64,
+        "be_orders_continuous": 46.15,
+        "absorption_pct": 95.62,
+        "recommended_action": "OPTIMIZE_AND_PILOT",
+        "rationale": "Close to break-even; test MOV/fee pilot and batching efficiency.",
+        "approval_required": true
+      },
+      {
+        "store_id": "SBEN01",
+        "city": "Bengaluru",
+        "stores": 1,
+        "store_nights": 56,
+        "orders": 2588,
+        "density_per_sn": 46.21,
+        "aov_inr": 482.17,
+        "var_cm_per_order_inr": 50.01,
+        "fixed_cost_inr": 128800.0,
+        "cm_before_inr": 129436.62,
+        "cm_after_inr": 636.62,
+        "cm_per_order_inr": 0.25,
+        "profitable_nights": 29,
+        "profitable_night_pct": 51.79,
+        "be_orders_continuous": 45.99,
+        "absorption_pct": 100.49,
+        "recommended_action": "ANCHOR_RETAIN_AND_BENCHMARK",
+        "rationale": "Contribution-positive store; document operational practices as benchmark for peer hubs.",
+        "approval_required": true
+      }
+    ],
+    "portfolio_presets": [
+      {
+        "config_name": "All 16 Night-Enabled Stores (Status Quo)",
+        "refund_scenario": "A",
+        "active_stores_count": 16,
+        "paused_stores_count": 0,
+        "active_store_ids": [
+          "SBEN00",
+          "SBEN01",
+          "SBEN02",
+          "SBEN03",
+          "SGUR00",
+          "SGUR01",
+          "SGUR02",
+          "SGUR03",
+          "SHYD00",
+          "SHYD01",
+          "SHYD02",
+          "SHYD03",
+          "SMUM00",
+          "SMUM01",
+          "SMUM02",
+          "SMUM03"
+        ],
+        "paused_store_ids": [],
+        "avoidable_fixed_cost_pct": 70.0,
+        "demand_transfer_pct": 0.0,
+        "max_orders_per_store_night_capacity": null,
+        "baseline_cm_after_inr": -631513.43,
+        "retained_orders": 29343.0,
+        "paused_orders_original": 0.0,
+        "transferred_orders": 0.0,
+        "capacity_clipped_orders": 0.0,
+        "lost_orders": 0.0,
+        "avoided_fixed_cost_inr": 0.0,
+        "unavoidable_paused_fixed_inr": 0.0,
+        "retained_fixed_cost_inr": 2060800.0,
+        "lost_variable_cm_inr": 0.0,
+        "portfolio_cm_before_inr": 1429286.57,
+        "portfolio_cm_after_inr": -631513.43,
+        "delta_cm_vs_all16_inr": 0.0,
+        "cities_covered": 4,
+        "cities_total": 4,
+        "order_coverage_pct": 100.0,
+        "limitations": [
+          "Avoidable fixed-cost % and same-city demand transfer % are illustrative management assumptions, not verified contractual or customer-behavior estimates.",
+          "Inter-store geographic distances, catchment overlaps, and kitchen/rider capacity limits are unavailable in the dataset.",
+          "Conditional scenario analysis only — NOT an automatic store-closure directive."
+        ]
+      },
+      {
+        "config_name": "Selective Hubs (All Ben + Mum + 1 Gur + 1 Hyd = 10)",
+        "refund_scenario": "A",
+        "active_stores_count": 10,
+        "paused_stores_count": 6,
+        "active_store_ids": [
+          "SBEN00",
+          "SBEN01",
+          "SBEN02",
+          "SBEN03",
+          "SGUR00",
+          "SHYD00",
+          "SMUM00",
+          "SMUM01",
+          "SMUM02",
+          "SMUM03"
+        ],
+        "paused_store_ids": [
+          "SGUR01",
+          "SGUR02",
+          "SGUR03",
+          "SHYD01",
+          "SHYD02",
+          "SHYD03"
+        ],
+        "avoidable_fixed_cost_pct": 70.0,
+        "demand_transfer_pct": 0.0,
+        "max_orders_per_store_night_capacity": null,
+        "baseline_cm_after_inr": -631513.43,
+        "retained_orders": 21572.0,
+        "paused_orders_original": 7771.0,
+        "transferred_orders": 0.0,
+        "capacity_clipped_orders": 0.0,
+        "lost_orders": 7771.0,
+        "avoided_fixed_cost_inr": 540960.0,
+        "unavoidable_paused_fixed_inr": 231840.0,
+        "retained_fixed_cost_inr": 1519840.0,
+        "lost_variable_cm_inr": 378754.0,
+        "portfolio_cm_before_inr": 1050532.57,
+        "portfolio_cm_after_inr": -469307.43,
+        "delta_cm_vs_all16_inr": 162206.0,
+        "cities_covered": 4,
+        "cities_total": 4,
+        "order_coverage_pct": 73.52,
+        "limitations": [
+          "Avoidable fixed-cost % and same-city demand transfer % are illustrative management assumptions, not verified contractual or customer-behavior estimates.",
+          "Inter-store geographic distances, catchment overlaps, and kitchen/rider capacity limits are unavailable in the dataset.",
+          "Conditional scenario analysis only — NOT an automatic store-closure directive."
+        ]
+      },
+      {
+        "config_name": "Core Metro Only (Bengaluru + Mumbai = 8)",
+        "refund_scenario": "A",
+        "active_stores_count": 8,
+        "paused_stores_count": 8,
+        "active_store_ids": [
+          "SBEN00",
+          "SBEN01",
+          "SBEN02",
+          "SBEN03",
+          "SMUM00",
+          "SMUM01",
+          "SMUM02",
+          "SMUM03"
+        ],
+        "paused_store_ids": [
+          "SGUR00",
+          "SGUR01",
+          "SGUR02",
+          "SGUR03",
+          "SHYD00",
+          "SHYD01",
+          "SHYD02",
+          "SHYD03"
+        ],
+        "avoidable_fixed_cost_pct": 70.0,
+        "demand_transfer_pct": 0.0,
+        "max_orders_per_store_night_capacity": null,
+        "baseline_cm_after_inr": -631513.43,
+        "retained_orders": 19043.0,
+        "paused_orders_original": 10300.0,
+        "transferred_orders": 0.0,
+        "capacity_clipped_orders": 0.0,
+        "lost_orders": 10300.0,
+        "avoided_fixed_cost_inr": 721280.0,
+        "unavoidable_paused_fixed_inr": 309120.0,
+        "retained_fixed_cost_inr": 1339520.0,
+        "lost_variable_cm_inr": 501123.87,
+        "portfolio_cm_before_inr": 928162.7,
+        "portfolio_cm_after_inr": -411357.3,
+        "delta_cm_vs_all16_inr": 220156.13,
+        "cities_covered": 2,
+        "cities_total": 4,
+        "order_coverage_pct": 64.9,
+        "limitations": [
+          "Avoidable fixed-cost % and same-city demand transfer % are illustrative management assumptions, not verified contractual or customer-behavior estimates.",
+          "Inter-store geographic distances, catchment overlaps, and kitchen/rider capacity limits are unavailable in the dataset.",
+          "Conditional scenario analysis only — NOT an automatic store-closure directive."
+        ]
+      },
+      {
+        "config_name": "Bengaluru Only (4 Stores)",
+        "refund_scenario": "A",
+        "active_stores_count": 4,
+        "paused_stores_count": 12,
+        "active_store_ids": [
+          "SBEN00",
+          "SBEN01",
+          "SBEN02",
+          "SBEN03"
+        ],
+        "paused_store_ids": [
+          "SGUR00",
+          "SGUR01",
+          "SGUR02",
+          "SGUR03",
+          "SHYD00",
+          "SHYD01",
+          "SHYD02",
+          "SHYD03",
+          "SMUM00",
+          "SMUM01",
+          "SMUM02",
+          "SMUM03"
+        ],
+        "avoidable_fixed_cost_pct": 70.0,
+        "demand_transfer_pct": 0.0,
+        "max_orders_per_store_night_capacity": null,
+        "baseline_cm_after_inr": -631513.43,
+        "retained_orders": 10070.0,
+        "paused_orders_original": 19273.0,
+        "transferred_orders": 0.0,
+        "capacity_clipped_orders": 0.0,
+        "lost_orders": 19273.0,
+        "avoided_fixed_cost_inr": 1081920.0,
+        "unavoidable_paused_fixed_inr": 463680.0,
+        "retained_fixed_cost_inr": 978880.0,
+        "lost_variable_cm_inr": 931902.29,
+        "portfolio_cm_before_inr": 497384.28,
+        "portfolio_cm_after_inr": -481495.72,
+        "delta_cm_vs_all16_inr": 150017.71,
+        "cities_covered": 1,
+        "cities_total": 4,
+        "order_coverage_pct": 34.32,
+        "limitations": [
+          "Avoidable fixed-cost % and same-city demand transfer % are illustrative management assumptions, not verified contractual or customer-behavior estimates.",
+          "Inter-store geographic distances, catchment overlaps, and kitchen/rider capacity limits are unavailable in the dataset.",
+          "Conditional scenario analysis only — NOT an automatic store-closure directive."
+        ]
+      },
+      {
+        "config_name": "Contribution-Positive Stores Only (SBEN01 = 1)",
+        "refund_scenario": "A",
+        "active_stores_count": 1,
+        "paused_stores_count": 15,
+        "active_store_ids": [
+          "SBEN01"
+        ],
+        "paused_store_ids": [
+          "SBEN00",
+          "SBEN02",
+          "SBEN03",
+          "SGUR00",
+          "SGUR01",
+          "SGUR02",
+          "SGUR03",
+          "SHYD00",
+          "SHYD01",
+          "SHYD02",
+          "SHYD03",
+          "SMUM00",
+          "SMUM01",
+          "SMUM02",
+          "SMUM03"
+        ],
+        "avoidable_fixed_cost_pct": 70.0,
+        "demand_transfer_pct": 0.0,
+        "max_orders_per_store_night_capacity": null,
+        "baseline_cm_after_inr": -631513.43,
+        "retained_orders": 2588.0,
+        "paused_orders_original": 26755.0,
+        "transferred_orders": 0.0,
+        "capacity_clipped_orders": 0.0,
+        "lost_orders": 26755.0,
+        "avoided_fixed_cost_inr": 1352400.0,
+        "unavoidable_paused_fixed_inr": 579600.0,
+        "retained_fixed_cost_inr": 708400.0,
+        "lost_variable_cm_inr": 1299849.95,
+        "portfolio_cm_before_inr": 129436.62,
+        "portfolio_cm_after_inr": -578963.38,
+        "delta_cm_vs_all16_inr": 52550.05,
+        "cities_covered": 1,
+        "cities_total": 4,
+        "order_coverage_pct": 8.82,
+        "limitations": [
+          "Avoidable fixed-cost % and same-city demand transfer % are illustrative management assumptions, not verified contractual or customer-behavior estimates.",
+          "Inter-store geographic distances, catchment overlaps, and kitchen/rider capacity limits are unavailable in the dataset.",
+          "Conditional scenario analysis only — NOT an automatic store-closure directive."
+        ]
+      }
+    ],
+    "portfolio_sensitivity_sweep": [
+      {
+        "config_name": "Selective 10 Hubs (4 Cities)",
+        "active_stores": 10,
+        "cities_covered": 4,
+        "avoidable_fixed_cost_pct": 50.0,
+        "demand_transfer_pct": 0.0,
+        "portfolio_cm_after_inr": -623867.43,
+        "delta_cm_vs_all16_inr": 7646.0,
+        "order_coverage_pct": 73.52
+      },
+      {
+        "config_name": "Core Metro 8 (Ben+Mum)",
+        "active_stores": 8,
+        "cities_covered": 2,
+        "avoidable_fixed_cost_pct": 50.0,
+        "demand_transfer_pct": 0.0,
+        "portfolio_cm_after_inr": -617437.3,
+        "delta_cm_vs_all16_inr": 14076.13,
+        "order_coverage_pct": 64.9
+      },
+      {
+        "config_name": "Bengaluru 4 Only",
+        "active_stores": 4,
+        "cities_covered": 1,
+        "avoidable_fixed_cost_pct": 50.0,
+        "demand_transfer_pct": 0.0,
+        "portfolio_cm_after_inr": -790615.72,
+        "delta_cm_vs_all16_inr": -159102.29,
+        "order_coverage_pct": 34.32
+      },
+      {
+        "config_name": "Selective 10 Hubs (4 Cities)",
+        "active_stores": 10,
+        "cities_covered": 4,
+        "avoidable_fixed_cost_pct": 50.0,
+        "demand_transfer_pct": 20.0,
+        "portfolio_cm_after_inr": -548116.63,
+        "delta_cm_vs_all16_inr": 83396.8,
+        "order_coverage_pct": 78.81
+      },
+      {
+        "config_name": "Core Metro 8 (Ben+Mum)",
+        "active_stores": 8,
+        "cities_covered": 2,
+        "avoidable_fixed_cost_pct": 50.0,
+        "demand_transfer_pct": 20.0,
+        "portfolio_cm_after_inr": -617437.3,
+        "delta_cm_vs_all16_inr": 14076.13,
+        "order_coverage_pct": 64.9
+      },
+      {
+        "config_name": "Bengaluru 4 Only",
+        "active_stores": 4,
+        "cities_covered": 1,
+        "avoidable_fixed_cost_pct": 50.0,
+        "demand_transfer_pct": 20.0,
+        "portfolio_cm_after_inr": -790615.72,
+        "delta_cm_vs_all16_inr": -159102.29,
+        "order_coverage_pct": 34.32
+      },
+      {
+        "config_name": "Selective 10 Hubs (4 Cities)",
+        "active_stores": 10,
+        "cities_covered": 4,
+        "avoidable_fixed_cost_pct": 50.0,
+        "demand_transfer_pct": 40.0,
+        "portfolio_cm_after_inr": -472365.83,
+        "delta_cm_vs_all16_inr": 159147.6,
+        "order_coverage_pct": 84.11
+      },
+      {
+        "config_name": "Core Metro 8 (Ben+Mum)",
+        "active_stores": 8,
+        "cities_covered": 2,
+        "avoidable_fixed_cost_pct": 50.0,
+        "demand_transfer_pct": 40.0,
+        "portfolio_cm_after_inr": -617437.3,
+        "delta_cm_vs_all16_inr": 14076.13,
+        "order_coverage_pct": 64.9
+      },
+      {
+        "config_name": "Bengaluru 4 Only",
+        "active_stores": 4,
+        "cities_covered": 1,
+        "avoidable_fixed_cost_pct": 50.0,
+        "demand_transfer_pct": 40.0,
+        "portfolio_cm_after_inr": -790615.72,
+        "delta_cm_vs_all16_inr": -159102.29,
+        "order_coverage_pct": 34.32
+      },
+      {
+        "config_name": "Selective 10 Hubs (4 Cities)",
+        "active_stores": 10,
+        "cities_covered": 4,
+        "avoidable_fixed_cost_pct": 70.0,
+        "demand_transfer_pct": 0.0,
+        "portfolio_cm_after_inr": -469307.43,
+        "delta_cm_vs_all16_inr": 162206.0,
+        "order_coverage_pct": 73.52
+      },
+      {
+        "config_name": "Core Metro 8 (Ben+Mum)",
+        "active_stores": 8,
+        "cities_covered": 2,
+        "avoidable_fixed_cost_pct": 70.0,
+        "demand_transfer_pct": 0.0,
+        "portfolio_cm_after_inr": -411357.3,
+        "delta_cm_vs_all16_inr": 220156.13,
+        "order_coverage_pct": 64.9
+      },
+      {
+        "config_name": "Bengaluru 4 Only",
+        "active_stores": 4,
+        "cities_covered": 1,
+        "avoidable_fixed_cost_pct": 70.0,
+        "demand_transfer_pct": 0.0,
+        "portfolio_cm_after_inr": -481495.72,
+        "delta_cm_vs_all16_inr": 150017.71,
+        "order_coverage_pct": 34.32
+      },
+      {
+        "config_name": "Selective 10 Hubs (4 Cities)",
+        "active_stores": 10,
+        "cities_covered": 4,
+        "avoidable_fixed_cost_pct": 70.0,
+        "demand_transfer_pct": 20.0,
+        "portfolio_cm_after_inr": -393556.63,
+        "delta_cm_vs_all16_inr": 237956.8,
+        "order_coverage_pct": 78.81
+      },
+      {
+        "config_name": "Core Metro 8 (Ben+Mum)",
+        "active_stores": 8,
+        "cities_covered": 2,
+        "avoidable_fixed_cost_pct": 70.0,
+        "demand_transfer_pct": 20.0,
+        "portfolio_cm_after_inr": -411357.3,
+        "delta_cm_vs_all16_inr": 220156.13,
+        "order_coverage_pct": 64.9
+      },
+      {
+        "config_name": "Bengaluru 4 Only",
+        "active_stores": 4,
+        "cities_covered": 1,
+        "avoidable_fixed_cost_pct": 70.0,
+        "demand_transfer_pct": 20.0,
+        "portfolio_cm_after_inr": -481495.72,
+        "delta_cm_vs_all16_inr": 150017.71,
+        "order_coverage_pct": 34.32
+      },
+      {
+        "config_name": "Selective 10 Hubs (4 Cities)",
+        "active_stores": 10,
+        "cities_covered": 4,
+        "avoidable_fixed_cost_pct": 70.0,
+        "demand_transfer_pct": 40.0,
+        "portfolio_cm_after_inr": -317805.83,
+        "delta_cm_vs_all16_inr": 313707.6,
+        "order_coverage_pct": 84.11
+      },
+      {
+        "config_name": "Core Metro 8 (Ben+Mum)",
+        "active_stores": 8,
+        "cities_covered": 2,
+        "avoidable_fixed_cost_pct": 70.0,
+        "demand_transfer_pct": 40.0,
+        "portfolio_cm_after_inr": -411357.3,
+        "delta_cm_vs_all16_inr": 220156.13,
+        "order_coverage_pct": 64.9
+      },
+      {
+        "config_name": "Bengaluru 4 Only",
+        "active_stores": 4,
+        "cities_covered": 1,
+        "avoidable_fixed_cost_pct": 70.0,
+        "demand_transfer_pct": 40.0,
+        "portfolio_cm_after_inr": -481495.72,
+        "delta_cm_vs_all16_inr": 150017.71,
+        "order_coverage_pct": 34.32
+      },
+      {
+        "config_name": "Selective 10 Hubs (4 Cities)",
+        "active_stores": 10,
+        "cities_covered": 4,
+        "avoidable_fixed_cost_pct": 100.0,
+        "demand_transfer_pct": 0.0,
+        "portfolio_cm_after_inr": -237467.43,
+        "delta_cm_vs_all16_inr": 394046.0,
+        "order_coverage_pct": 73.52
+      },
+      {
+        "config_name": "Core Metro 8 (Ben+Mum)",
+        "active_stores": 8,
+        "cities_covered": 2,
+        "avoidable_fixed_cost_pct": 100.0,
+        "demand_transfer_pct": 0.0,
+        "portfolio_cm_after_inr": -102237.3,
+        "delta_cm_vs_all16_inr": 529276.13,
+        "order_coverage_pct": 64.9
+      },
+      {
+        "config_name": "Bengaluru 4 Only",
+        "active_stores": 4,
+        "cities_covered": 1,
+        "avoidable_fixed_cost_pct": 100.0,
+        "demand_transfer_pct": 0.0,
+        "portfolio_cm_after_inr": -17815.72,
+        "delta_cm_vs_all16_inr": 613697.71,
+        "order_coverage_pct": 34.32
+      },
+      {
+        "config_name": "Selective 10 Hubs (4 Cities)",
+        "active_stores": 10,
+        "cities_covered": 4,
+        "avoidable_fixed_cost_pct": 100.0,
+        "demand_transfer_pct": 20.0,
+        "portfolio_cm_after_inr": -161716.63,
+        "delta_cm_vs_all16_inr": 469796.8,
+        "order_coverage_pct": 78.81
+      },
+      {
+        "config_name": "Core Metro 8 (Ben+Mum)",
+        "active_stores": 8,
+        "cities_covered": 2,
+        "avoidable_fixed_cost_pct": 100.0,
+        "demand_transfer_pct": 20.0,
+        "portfolio_cm_after_inr": -102237.3,
+        "delta_cm_vs_all16_inr": 529276.13,
+        "order_coverage_pct": 64.9
+      },
+      {
+        "config_name": "Bengaluru 4 Only",
+        "active_stores": 4,
+        "cities_covered": 1,
+        "avoidable_fixed_cost_pct": 100.0,
+        "demand_transfer_pct": 20.0,
+        "portfolio_cm_after_inr": -17815.72,
+        "delta_cm_vs_all16_inr": 613697.71,
+        "order_coverage_pct": 34.32
+      },
+      {
+        "config_name": "Selective 10 Hubs (4 Cities)",
+        "active_stores": 10,
+        "cities_covered": 4,
+        "avoidable_fixed_cost_pct": 100.0,
+        "demand_transfer_pct": 40.0,
+        "portfolio_cm_after_inr": -85965.83,
+        "delta_cm_vs_all16_inr": 545547.6,
+        "order_coverage_pct": 84.11
+      },
+      {
+        "config_name": "Core Metro 8 (Ben+Mum)",
+        "active_stores": 8,
+        "cities_covered": 2,
+        "avoidable_fixed_cost_pct": 100.0,
+        "demand_transfer_pct": 40.0,
+        "portfolio_cm_after_inr": -102237.3,
+        "delta_cm_vs_all16_inr": 529276.13,
+        "order_coverage_pct": 64.9
+      },
+      {
+        "config_name": "Bengaluru 4 Only",
+        "active_stores": 4,
+        "cities_covered": 1,
+        "avoidable_fixed_cost_pct": 100.0,
+        "demand_transfer_pct": 40.0,
+        "portfolio_cm_after_inr": -17815.72,
+        "delta_cm_vs_all16_inr": 613697.71,
+        "order_coverage_pct": 34.32
+      }
+    ],
+    "governance_note": "All city and store classifications are diagnostic decision support — NOT automated closure or expansion orders. Store-level lease terms, avoidability, and catchment overlap require human management verification."
+  },
+  "action_plan": [
+    {
+      "action_id": "ACT-01",
+      "phase_window": "Days 0–7",
+      "title": "Discontinue Unconditional Free Night Delivery",
+      "description": "Approve sunsetting blanket ₹0 night delivery promotions pending controlled pricing validation. The observed 42,000-user experiment showed +14.85% orders but −₹12.48 variable CM/user (no statistically significant conversion increase detected).",
+      "owner_role": "CFO & Head of Growth",
+      "approval_required": true,
+      "approval_level": "Exec Committee (Human Approval Required)",
+      "dependencies": [],
+      "measurable_exit_gate": "Blanket free-delivery promo deactivated; baseline fee tracking live for all 16 night-enabled stores.",
+      "classification": "PROPOSED"
+    },
+    {
+      "action_id": "ACT-02",
+      "phase_window": "Days 0–7",
+      "title": "Resolve Actual Refund Accounting & Cost Avoidability Audit",
+      "description": "Confirm true net refund reversal rate with Finance (closing Scenario A vs. B vs. C ₹3.79L gap) and audit store-level night fixed-cost contracts (staffing, utilities, leases) across all 16 hubs.",
+      "owner_role": "Financial Controller & COO",
+      "approval_required": true,
+      "approval_level": "CFO Sign-Off",
+      "dependencies": [],
+      "measurable_exit_gate": "Signed refund recovery memo + store-by-store avoidable fixed-cost % table (replacing illustrative 70% assumption).",
+      "classification": "PROPOSED"
+    },
+    {
+      "action_id": "ACT-03",
+      "phase_window": "Days 8–30",
+      "title": "Audit Experiment Assignment Pipeline & Pre-Register 3-Arm Pilot",
+      "description": "Document deterministic randomization logic before launch. Pre-register the CFO Memo v1.1 proposed 3-arm design (control vs. modest fee vs. conditional MOV waiver — illustrative n=7,415/arm at Bonferroni α=0.025, 80% power for ₹5 MDE; verify eligible active base first, do not assume all 42,000 remain eligible). Establish predefined non-inferiority margin before launch if testing non-inferiority.",
+      "owner_role": "Analytics Lead & Head of Growth",
+      "approval_required": true,
+      "approval_level": "CFO + VP Engineering Approval",
+      "dependencies": [
+        "ACT-01",
+        "ACT-02"
+      ],
+      "measurable_exit_gate": "Pre-registered protocol with primary metric (night variable CM/user), guardrails, Bonferroni α=0.025, and audited assignment hash.",
+      "classification": "PROPOSED"
+    },
+    {
+      "action_id": "ACT-04",
+      "phase_window": "Days 8–30",
+      "title": "Diagnostic Store-Cost & Catchment Audit (Gurugram & Hyderabad)",
+      "description": "Evaluate fixed-cost avoidability, rider wait times, and same-city hub distances in lower-density markets before proposing any temporary night-hour pause. Benchmark operational routines from SBEN01.",
+      "owner_role": "City Ops Leads & COO",
+      "approval_required": true,
+      "approval_level": "COO / Exec Review (No Auto-Closure)",
+      "dependencies": [
+        "ACT-02"
+      ],
+      "measurable_exit_gate": "Store-level P&L + catchment overlap report submitted for human review.",
+      "classification": "PROPOSED"
+    },
+    {
+      "action_id": "ACT-05",
+      "phase_window": "Days 31–60",
+      "title": "Execute Controlled 3-Arm Pricing / MOV Pilot & Rider Batching Trial",
+      "description": "Run 4-week randomized pilot testing proposed conditional fee/MOV hypotheses (e.g., ₹550–₹700 MOV or modest ₹10–₹15 fee — untested hypotheses, not validated optima) alongside night rider batching experiments targeting < ₹55/order without breaching SLA.",
+      "owner_role": "Head of Growth & Fleet Ops",
+      "approval_required": true,
+      "approval_level": "Weekly Steering Committee Gate",
+      "dependencies": [
+        "ACT-03"
+      ],
+      "measurable_exit_gate": "Interim data quality & SRM checks pass; SLA attainment holds within guardrails; no unscheduled price leakage.",
+      "classification": "PROPOSED"
+    },
+    {
+      "action_id": "ACT-06",
+      "phase_window": "Days 61–90",
+      "title": "Stage-Gate Capital Allocation Decision (Scale, Hold, or Restructure)",
+      "description": "Evaluate pilot ITT variable CM/user, verified refund recovery, audited avoidable fixed costs, and rolling 14-day forecast WAPE. Approve network expansion ONLY if verified post-fixed CM/order >= ₹0 across core pilot markets under actual refund accounting.",
+      "owner_role": "CFO & Executive Committee",
+      "approval_required": true,
+      "approval_level": "Board / Exec Committee Decision Gate",
+      "dependencies": [
+        "ACT-04",
+        "ACT-05"
+      ],
+      "measurable_exit_gate": "Signed Go / Conditional Hold / Restructure memo backed by live pilot evidence.",
+      "classification": "PROPOSED"
+    }
+  ],
+  "monitoring_scorecard": [
+    {
+      "metric_id": "MON-01",
+      "metric_name": "Night Post-Fixed Contribution (Weekly, Period-Matched)",
+      "scope": "All 16 Night-Enabled Stores",
+      "current_baseline": "₹-631,513.43 (56 nights)",
+      "data_cutoff": "2026-11-22 IST (static snapshot)",
+      "green_threshold": ">= ₹0 / week",
+      "amber_threshold": "−₹40,000 to −₹1 / week",
+      "red_threshold": "< −₹40,000 / week",
+      "cadence": "Weekly (Mon IST)",
+      "owner_role": "CFO / Financial Planning",
+      "data_source": "store_night_profitability (period-matched fixed costs)",
+      "decision_trigger": "2 consecutive Red weeks triggers immediate review of pause/restructure options."
+    },
+    {
+      "metric_id": "MON-02",
+      "metric_name": "Night Contribution per Delivered Order",
+      "scope": "Network & Per City",
+      "current_baseline": "₹-21.52 / order",
+      "data_cutoff": "2026-11-22 IST (static snapshot)",
+      "green_threshold": ">= ₹0 / order",
+      "amber_threshold": "−₹15 to −₹0.01 / order",
+      "red_threshold": "< −₹15 / order",
+      "cadence": "Weekly",
+      "owner_role": "CFO / City Ops Leads",
+      "data_source": "order_unit_economics + store_night_profitability",
+      "decision_trigger": "Expansion blocked while aggregate CM/order < ₹0 under verified refund policy."
+    },
+    {
+      "metric_id": "MON-03",
+      "metric_name": "Order Density (Orders per Eligible Store-Night)",
+      "scope": "Per Store / City",
+      "current_baseline": "32.75 orders/sn",
+      "data_cutoff": "2026-11-22 IST (static snapshot)",
+      "green_threshold": ">= 48 orders/sn (integer BE target)",
+      "amber_threshold": "38–47 orders/sn",
+      "red_threshold": "< 38 orders/sn",
+      "cadence": "Daily / Weekly Rollup",
+      "owner_role": "Head of Growth & City Ops",
+      "data_source": "night_store_calendar + orders_reconciled",
+      "decision_trigger": "Sustained < 30 orders/sn places hub in human cost/hours review queue."
+    },
+    {
+      "metric_id": "MON-04",
+      "metric_name": "Variable Contribution per Night Order",
+      "scope": "Network",
+      "current_baseline": "₹48.71 / order",
+      "data_cutoff": "2026-11-22 IST (static snapshot)",
+      "green_threshold": ">= ₹55 / order",
+      "amber_threshold": "₹45–₹54.99 / order",
+      "red_threshold": "< ₹45 / order",
+      "cadence": "Weekly",
+      "owner_role": "Pricing & Category Lead",
+      "data_source": "order_unit_economics",
+      "decision_trigger": "Red band signals basket/fee erosion or rider cost blowout."
+    },
+    {
+      "metric_id": "MON-05",
+      "metric_name": "Night Rider Cost per Order",
+      "scope": "Network / Hour Band",
+      "current_baseline": "₹58.00 / order",
+      "data_cutoff": "2026-11-22 IST (static snapshot)",
+      "green_threshold": "<= ₹52 / order",
+      "amber_threshold": "₹52.01–₹60.00 / order",
+      "red_threshold": "> ₹60.00 / order",
+      "cadence": "Weekly",
+      "owner_role": "COO / Fleet Operations",
+      "data_source": "cost_rider_by_hour_clean + order_unit_economics",
+      "decision_trigger": "> ₹63/order sustained escalates dispatch/batching intervention."
+    },
+    {
+      "metric_id": "MON-06",
+      "metric_name": "Attributed Refund Rate (% of Gross GMV)",
+      "scope": "Night Delivered Cohort",
+      "current_baseline": "2.72%",
+      "data_cutoff": "2026-11-22 IST (static snapshot)",
+      "green_threshold": "<= 2.5%",
+      "amber_threshold": "2.51%–3.50%",
+      "red_threshold": "> 3.50%",
+      "cadence": "Weekly",
+      "owner_role": "Financial Controller & Ops",
+      "data_source": "refund_transactions + orders_reconciled",
+      "decision_trigger": "Spike > 3.5% triggers root-cause quality & fulfillment audit."
+    },
+    {
+      "metric_id": "MON-07",
+      "metric_name": "Rolling 7-Day Forecast WAPE (gbr_pooled)",
+      "scope": "16 Stores Holdout Monitor",
+      "current_baseline": "14.53% (80% cov: 83.9%)",
+      "data_cutoff": "2026-11-22 IST (static snapshot)",
+      "green_threshold": "<= 18% WAPE (75–88% cov)",
+      "amber_threshold": "18.01%–22.00% WAPE",
+      "red_threshold": "> 22.00% WAPE or < 65% cov",
+      "cadence": "Weekly Retrain Audit",
+      "owner_role": "ML / Forecasting Lead",
+      "data_source": "forecast_backtest_results",
+      "decision_trigger": "Red band requires fallback to baseline model & manual event override."
+    },
+    {
+      "metric_id": "MON-08",
+      "metric_name": "Pilot ITT Night Variable CM / Assigned User",
+      "scope": "Future 3-Arm Pilot Cohort",
+      "current_baseline": "Baseline pending pilot launch",
+      "data_cutoff": "Pre-launch (not live)",
+      "green_threshold": "Positive vs. control (Bonferroni p < 0.025)",
+      "amber_threshold": "CI overlaps 0 / inconclusive",
+      "red_threshold": "Negative vs. control",
+      "cadence": "Midpoint & End-of-Pilot",
+      "owner_role": "Analytics Lead & Head of Growth",
+      "data_source": "Pre-registered pilot ITT table (NOT yet live)",
+      "decision_trigger": "Negative CI upper bound halts candidate pricing arm."
+    }
+  ],
+  "reversal_conditions": [
+    {
+      "condition": "Verified refund recovery rate",
+      "threshold": "Net refund loss > 40% of refunded GMV",
+      "effect": "Re-evaluate even core metro markets; pause expansion."
+    },
+    {
+      "condition": "Pilot fee-restoration retention",
+      "threshold": "Controlled 3-arm pilot var CM/user <= control (Bonferroni α=0.025)",
+      "effect": "Do not roll out proposed fee/MOV policy; redesign pricing."
+    },
+    {
+      "condition": "Audited store fixed-cost avoidability",
+      "threshold": "Avoidable fixed cost < 40% of ₹2,300/sn",
+      "effect": "Selective hub pausing becomes financially worse than keeping hubs open."
+    },
+    {
+      "condition": "Sustained night order density",
+      "threshold": ">= 48 orders/store-night across 4 consecutive weeks",
+      "effect": "Shifts hub status from restructure to selective growth pilot."
+    },
+    {
+      "condition": "Weight-preference shift",
+      "threshold": "3 criterion threshold(s) flip top-ranked alternative",
+      "effect": "Confirm executive priority weights before authorizing final strategy."
+    }
+  ],
+  "evidence_items": [
+    {
+      "evidence_id": "DEC-EV-01",
+      "label": "Post-Fixed Contribution (Active Scope)",
+      "source": "src.dashboard.simulator.compute_scenario / store_night_profitability",
+      "classification": "VERIFIED_HISTORICAL",
+      "value_display": "₹-631,513.43",
+      "scope": "All 4 Markets (16 Night-Enabled Stores)",
+      "period": "2026-09-28 to 2026-11-22 IST",
+      "note": "Refund Scenario A. Excludes corporate overhead."
+    },
+    {
+      "evidence_id": "DEC-EV-02",
+      "label": "Refund Sensitivity Span (Scen A → C)",
+      "source": "compute_scenario (A/B/C)",
+      "classification": "CONDITIONAL_SCENARIO",
+      "value_display": "₹-631,513.43 → ₹-1,010,511.71",
+      "scope": "All 4 Markets (16 Night-Enabled Stores)",
+      "period": "2026-09-28 to 2026-11-22 IST",
+      "note": "Official cost_sheet.json leaves refund reversal unspecified."
+    },
+    {
+      "evidence_id": "DEC-EV-03",
+      "label": "Free-Delivery Experiment ITT Impact",
+      "source": "reports/cfo_memo_summary.json / experiment_itt_summary",
+      "classification": "OBSERVED_EXPERIMENT",
+      "value_display": "+14.85% orders | ₹-12.48 var CM/user",
+      "scope": "n = 42,000 assigned customers",
+      "period": "2026-09-28 to 2026-11-22 IST",
+      "note": "Randomization mechanism undocumented; causal interpretation conditional."
+    },
+    {
+      "evidence_id": "DEC-EV-04",
+      "label": "Phase 8A Holdout Demand Forecast Accuracy",
+      "source": "reports/forecasting_summary.json (gbr_pooled)",
+      "classification": "FORECAST_ESTIMATE",
+      "value_display": "7d WAPE 14.53% | 80% cov 83.9%",
+      "scope": "16 night-enabled stores (224 holdout store-nights)",
+      "period": "2026-11-09 to 2026-11-22 IST (holdout)",
+      "note": "Short 56-night history; empirical residual intervals."
+    },
+    {
+      "evidence_id": "DEC-EV-05",
+      "label": "MCDA Top Ranked Alternative",
+      "source": "src.decision_intelligence.decision_scoring",
+      "classification": "LOCAL_OPTIMIZATION",
+      "value_display": "Fixed-Cost Reduction (score 87.4/100)",
+      "scope": "All 4 Markets (16 Night-Enabled Stores)",
+      "period": "Scenario evaluation",
+      "note": "Depends on management preference weights & active hard constraints."
+    }
+  ],
+  "disclosures": [
+    "Contribution margin excludes corporate overhead, marketing, technology, and taxes — it is NOT company-wide net profit.",
+    "Management preference weights and hard constraints reflect decision-maker judgment, not empirical facts.",
+    "Optimizer strategies use multi-start SLSQP (FEASIBLE_LOCAL); global optimality is NOT mathematically guaranteed.",
+    "Stress survival counts (e.g., 2/10 viable) and regret values reflect deterministic shocks — NOT statistical probabilities.",
+    "Static historical snapshot ends 2026-11-22 IST. No live production data feed is connected.",
+    "All actions require explicit human management approval before execution."
+  ]
+}

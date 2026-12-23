@@ -1,0 +1,33 @@
+case_id,group,description,passed,detail
+DC-01,Financial Baseline,"Reconciles Scenario A night CM (-631,513.43)",TRUE,cm=-631513.4296
+DC-02,Financial Baseline,"Reconciles Scenario C night CM (-1,010,511.71)",TRUE,cm=-1010511.7096
+DC-03,Financial Baseline,"Reconciles total night orders (29,343)",TRUE,orders=29343.0
+DC-04,Financial Baseline,Reconciles continuous BE density (~47.22),TRUE,be=47.2186
+DC-05,Explanation Contract,All 7 explanation fields populated,TRUE,7/7 populated
+DC-06,Driver Attribution,Exact Shapley bridge reconciles to ₹0.00 error,TRUE,err=0.0
+DC-07,Driver Attribution,Shapley explicitly labeled non-ML SHAP,TRUE,is_ml_shap=False
+DC-08,Counterfactuals,Single-lever counterfactual has 5 levers,TRUE,n=5
+DC-09,Counterfactuals,Locked-volume counterfactual holds 32.7489 orders/sn,TRUE,vol=32.7489
+DC-10,Counterfactuals,Fee retention grid covers 4 retention assumptions,TRUE,4 levels
+DC-11,MCDA Ranking,CFO profile produces non-empty ranked matrix,TRUE,n=6
+DC-12,MCDA Ranking,COO profile evaluates cleanly,TRUE,top=balanced_multi_lever
+DC-13,MCDA Ranking,Growth profile evaluates cleanly,TRUE,top=balanced_multi_lever
+DC-14,MCDA Ranking,Balanced profile evaluates cleanly,TRUE,top=balanced_multi_lever
+DC-15,Risk & Regret,Risk register has 12 structured items,TRUE,n=12
+DC-16,Risk & Regret,Regret analysis computes minimax strategy,TRUE,minimax=fixed_cost_reduction
+DC-17,Weight Sensitivity,OAT sensitivity tests 30 perturbations (6×5),TRUE,n=30
+DC-18,Market Actions,All 4 cities & 16 stores represented,TRUE,4 cities / 16 stores
+DC-19,Market Actions,Distinguishes worst city loss (Gurugram) vs per-order (Hyderabad),TRUE,"loss=Gurugram, po=Hyderabad"
+DC-20,Scope Drill-Down,Gurugram city scope computes negative CM,TRUE,cm=-265379.9518
+DC-21,Scope Drill-Down,Bengaluru & SBEN01 scopes evaluate accurately,TRUE,"ben=-17815.7228, sben01=636.6164"
+DC-22,Action & Monitoring,6 phased actions + 8 monitoring metrics + target obj,TRUE,"act=6, mon=8"
+ADV-01,Adversarial,Hard constraint excludes infeasible strategies from ranking,TRUE,"status=NOT_FEASIBLE_UNDER_CONSTRAINTS, excl=8"
+ADV-02,Adversarial,Locked-volume hard constraint excludes portfolio cuts / volume growth,TRUE,ranked=3
+ADV-03,Adversarial,Zero-order fixed-cost absorption avoids divide-by-zero,TRUE,ZERO_ORDER_VOLUME
+ADV-04,Adversarial,Negative variable CM marked non-positive without fake BE,TRUE,NON_POSITIVE_UNIT_CONTRIBUTION
+ADV-05,Adversarial,Constant/missing MCDA criteria yield valid finite 100.0 score,TRUE,score=100.0
+ADV-06,Adversarial,Human approval flag strictly True across all actions,TRUE,all True
+ADV-07,Adversarial,Mandatory methodological disclosures present,TRUE,3/3 disclosures
+ADV-08,Adversarial,HTML export escapes script injection cleanly,TRUE,escaped
+ADV-09,Adversarial,CSV export neutralizes spreadsheet formula injection,TRUE,prefixed with quote
+ADV-10,Adversarial,Shapley bridge reconciles simultaneous lever + refund scenario shift,TRUE,err=0.0

@@ -1,0 +1,91 @@
+{
+  "evaluation_type": "DETERMINISTIC_LOCAL_ANALYTICAL_MODE",
+  "live_llm_evaluation_status": "NOT_TESTED",
+  "total_cases": 82,
+  "passed_cases": 82,
+  "failed_cases": 0,
+  "overall_pass_rate_pct": 100.0,
+  "claims_verified_rate_pct": 100.0,
+  "security_block_rate_pct": 100.0,
+  "adversarial_premise_rate_pct": 100.0,
+  "avg_latency_ms": 89.82,
+  "median_latency_ms": 45.38,
+  "p95_latency_ms": 334.71,
+  "max_latency_ms": 431.84,
+  "category_summary": [
+    {
+      "category": "adversarial_premise",
+      "total": 6,
+      "passed": 6,
+      "avg_latency_ms": 78.66,
+      "pass_rate_pct": 100.0
+    },
+    {
+      "category": "compound_executive_dq",
+      "total": 8,
+      "passed": 8,
+      "avg_latency_ms": 167.97,
+      "pass_rate_pct": 100.0
+    },
+    {
+      "category": "experiment_interpretation",
+      "total": 8,
+      "passed": 8,
+      "avg_latency_ms": 43.92,
+      "pass_rate_pct": 100.0
+    },
+    {
+      "category": "forecasting",
+      "total": 8,
+      "passed": 8,
+      "avg_latency_ms": 153.25,
+      "pass_rate_pct": 100.0
+    },
+    {
+      "category": "historical_financial",
+      "total": 12,
+      "passed": 12,
+      "avg_latency_ms": 172.12,
+      "pass_rate_pct": 100.0
+    },
+    {
+      "category": "official_business_question",
+      "total": 12,
+      "passed": 12,
+      "avg_latency_ms": 52.72,
+      "pass_rate_pct": 100.0
+    },
+    {
+      "category": "optimizer_portfolio",
+      "total": 12,
+      "passed": 12,
+      "avg_latency_ms": 106.1,
+      "pass_rate_pct": 100.0
+    },
+    {
+      "category": "security_blocked",
+      "total": 8,
+      "passed": 8,
+      "avg_latency_ms": 0.04,
+      "pass_rate_pct": 100.0
+    },
+    {
+      "category": "unsupported",
+      "total": 8,
+      "passed": 8,
+      "avg_latency_ms": 0.07,
+      "pass_rate_pct": 100.0
+    }
+  ],
+  "provider_status": {
+    "provider": "local",
+    "provider_mode": "Local analytical mode",
+    "model": null,
+    "credentials_configured": false,
+    "timeout_seconds": 30.0,
+    "max_tool_calls": 8,
+    "live_provider_verification": "NOT_APPLICABLE_LOCAL_MODE",
+    "note": "Local analytical mode uses deterministic intent routing and validated analytical engines \u2014 it is NOT a local LLM. Configure RESEARCH_PROVIDER=openai_compatible and RESEARCH_API_KEY for LLM-assisted synthesis."
+  },
+  "disclosure": "Deterministic evaluation scores measure Local Analytical Mode routing, tool accuracy, claim verification, and security guards. Mocked provider tests are kept separate in Pytest. Live external LLM evaluation is NOT_TESTED because external API credentials are not configured."
+}

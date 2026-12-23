@@ -1,0 +1,12 @@
+check_name,category,control_value,treatment_value,metric_or_smd,p_value,status,notes
+SRM chi-square goodness-of-fit (assumed 50:50 split),Randomization,20902 (49.7667%),21098 (50.2333%),chi2=0.9147,0.33887923920748797,NO_SRM_DETECTED,50:50 split is ASSUMED (undocumented in source). Non-significant SRM does NOT prove randomization validity.
+Assignment uniqueness & date,Design,20902,21098,unique=42000/42000,,PASS,"Assignment dates: ['2026-09-28']; 0 duplicates, 0 missing group labels."
+City distribution balance (chi-square independence),Balance,"{'Bengaluru': 7119, 'Gurugram': 3798, 'Hyderabad': 3731, 'Mumbai': 6254}","{'Bengaluru': 7255, 'Gurugram': 3729, 'Hyderabad': 3727, 'Mumbai': 6387}",chi2=2.4062,0.4924894781041237,BALANCED,Tests whether city shares differ across control vs free_delivery.
+Baseline balance: Customer tenure (days at launch),Pre-treatment Balance,256.5688 (n=20902),253.6172 (n=21098),SMD=-0.02555,0.008847049709197698,BALANCED,|SMD| < 0.05 conventionally indicates good covariate balance.
+Baseline balance: Pre-launch delivered orders (Wks 1-8),Pre-treatment Balance,3.4141 (n=20902),3.4076 (n=21098),SMD=-0.00215,0.8256813902954211,BALANCED,|SMD| < 0.05 conventionally indicates good covariate balance.
+"Baseline balance: Pre-launch gross GMV (INR, Wks 1-8)",Pre-treatment Balance,1972.9106 (n=20902),1961.7794 (n=21098),SMD=-0.00607,0.5337231001392788,BALANCED,|SMD| < 0.05 conventionally indicates good covariate balance.
+"Baseline balance: Pre-launch discounts (INR, Wks 1-8)",Pre-treatment Balance,40.5344 (n=20902),40.2372 (n=21098),SMD=-0.00499,0.6092681635845776,BALANCED,|SMD| < 0.05 conventionally indicates good covariate balance.
+"Baseline balance: Pre-launch CM before store (INR, Wks 1-8)",Pre-treatment Balance,333.5692 (n=20902),331.3982 (n=21098),SMD=-0.00682,0.484470544904155,BALANCED,|SMD| < 0.05 conventionally indicates good covariate balance.
+Baseline balance: Pre-launch on-time rate (among ordering users),Pre-treatment Balance,0.6677 (n=17927),0.6638 (n=18317),SMD=-0.01258,0.23103474164318083,BALANCED,|SMD| < 0.05 conventionally indicates good covariate balance.
+Night delivery-fee compliance & contamination,Compliance,Expected INR 25.00 at night,Expected INR 0.00 at night,"non_compliant=0, multi_fee=0",,PASS,Pre-launch non-15 fees: 0; post-launch day non-15 fees: 0.
+Zero missingness on core ITT fields,Completeness,zero_night=16476,zero_night=16556,nulls=0,,PASS,Zero-order customers retained as 0 for additive metrics and NULL for conditional averages.

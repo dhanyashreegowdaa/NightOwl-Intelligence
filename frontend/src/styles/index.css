@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+:root {
+  /* Institutional Design Tokens — NightOwl Intelligence */
+  --navy: #101c2b;
+  --navy-elevated: #17273b;
+  --ivory: #f4f3ef;
+  --porcelain: #ffffff;
+  --champagne: #c7ad80;
+  --champagne-light: #dfd0b4;
+  --graphite: #26384a;
+  --slate: #5c6b7c; /* darkened slightly from #687789 for WCAG AA >= 4.5:1 on ivory */
+  --slate-muted: #687789;
+  --emerald: #216b53;
+  --emerald-bg: #eaf3ef;
+  --emerald-border: #bfd8ce;
+  --crimson: #b34040;
+  --crimson-bg: #f9eded;
+  --crimson-border: #e7c6c6;
+  --amber: #825d1f; /* darkened from #946C29 for WCAG AA contrast on ivory/porcelain */
+  --amber-accent: #946c29;
+  --amber-bg: #f8f2e6;
+  --amber-border: #e4d2b0;
+  --rule: #ddd9ce;
+  --rule-subtle: #e9e6de;
+  --rule-navy: rgba(255, 255, 255, 0.12);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: var(--ivory);
+  color: var(--navy);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Institutional micro-eyebrow */
+.eyebrow {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+/* Hairline ledger surface (replaces heavy rounded card soup) */
+.sheet {
+  background-color: var(--porcelain);
+  border: 1px solid var(--rule);
+}
+
+/* Crisp keyboard focus visibility */
+:focus-visible {
+  outline: 2px solid var(--champagne);
+  outline-offset: 2px;
+}
+
+/* Restrained scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #c8c4b8;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #aba698;
+}
+
+/* Institutional range slider styling */
+input[type="range"].inst-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  background: #d3cfc4;
+  border-radius: 0;
+  outline: none;
+}
+input[type="range"].inst-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 1px;
+  background: var(--navy);
+  border: 1.5px solid var(--champagne);
+  cursor: pointer;
+}
+input[type="range"].inst-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 1px;
+  background: var(--navy);
+  border: 1.5px solid var(--champagne);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

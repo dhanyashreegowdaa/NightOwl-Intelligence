@@ -1,0 +1,238 @@
+question_id,official_question,final_answer,unit,breakdown,numerator_denominator,date_scope,data_source,sql_file_path,sql_query,calculation_explanation,business_interpretation,validation_status
+Q1,How many delivered orders are there after cleaning (all 16 weeks)?,"316,981",delivered orders,"unique_order_ids=316,981; calendar_dates=2026-08-03 to 2026-11-22 (date-only, not exact timestamps)","316,981 unique non-test DELIVERED orders (calendar dates 2026-08-03 to 2026-11-22 IST)",All 16 weeks: 2026-08-03 00:00 IST to 2026-11-23 00:00 IST exclusive,orders_delivered_clean,sql/business_questions/q01_total_delivered_orders.sql,"-- Q1: How many delivered orders are there after cleaning (all 16 weeks)?
+SELECT
+    COUNT(*) AS total_delivered_orders,
+    COUNT(DISTINCT order_id) AS unique_delivered_order_ids,
+    MIN(order_date) AS first_order_date_ist,
+    MAX(order_date) AS last_order_date_ist
+FROM orders_delivered_clean
+WHERE status = 'DELIVERED';","Count of unique delivered, non-test order_ids after removing exact duplicates, semantic duplicates, test orders, cancelled orders, and separating -R refund rows.","Clean 16-week delivered order base after removing 3,702 duplicate rows, 900 test orders, 8,661 cancelled orders, and separating 10,005 refund rows.",PASS
+Q2,What is the net GMV (GMV minus refunds) by city since launch? Rank the cities.,"#1 Bengaluru: INR 32,123,771.74 | #2 Mumbai: INR 29,164,027.49 | #3 Gurugram: INR 17,017,372.66 | #4 Hyderabad: INR 16,815,852.52",INR (Net GMV),"Bengaluru (gross=32,768,928.70, refund=645,156.96, net=32,123,771.74); Mumbai (gross=29,750,190.00, refund=586,162.51, net=29,164,027.49); Gurugram (gross=17,351,666.92, refund=334,294.26, net=17,017,372.66); Hyderabad (gross=17,133,019.82, refund=317,167.30, net=16,815,852.52)","SUM(gross_gmv - refund_amount) across 173,726 post-launch orders = INR 95,121,024.41",Since launch: 2026-09-28 00:00 IST to 2026-11-23 00:00 IST exclusive,orders_reconciled,sql/business_questions/q02_net_gmv_by_city.sql,"-- Q2: What is the net GMV (GMV minus refunds) by city since launch? Rank the cities.
+WITH city_totals AS (
+    SELECT
+        city,
+        COUNT(*) AS delivered_orders,
+        SUM(gross_gmv) AS gross_gmv,
+        SUM(refund_amount) AS refund_amount,
+        SUM(gross_gmv - refund_amount) AS net_gmv
+    FROM orders_reconciled
+    WHERE is_post_launch
+    GROUP BY city
+)
+SELECT
+    ROW_NUMBER() OVER (ORDER BY net_gmv DESC) AS city_rank,
+    city,
+    delivered_orders,
+    gross_gmv,
+    refund_amount,
+    net_gmv
+FROM city_totals
+ORDER BY city_rank;",SUM(gross_gmv - refund_amount) per standardized city with refunds pre-aggregated by parent_order_id and attributed to parent order cohort.,Bengaluru leads post-launch net GMV; Hyderabad ranks 4th (nearly half of Bengaluru's volume).,PASS
+Q3,What share of orders since launch are night orders (%)?,16.89%,% of post-launch delivered orders,"night=29,343 (16.8904%); day=144,383 (83.1096%)","29,343 / 173,726",Since launch: 2026-09-28 00:00 IST to 2026-11-23 00:00 IST exclusive,orders_delivered_clean,sql/business_questions/q03_night_order_share.sql,"-- Q3: What share of orders since launch are night orders (%)?
+WITH counts AS (
+    SELECT
+        COUNT(*) AS total_post_launch_orders,
+        SUM(CASE WHEN is_night THEN 1 ELSE 0 END) AS night_orders,
+        SUM(CASE WHEN NOT is_night THEN 1 ELSE 0 END) AS day_orders
+    FROM orders_delivered_clean
+    WHERE is_post_launch
+)
+SELECT
+    night_orders,
+    day_orders,
+    total_post_launch_orders,
+    (night_orders * 100.0) / NULLIF(total_post_launch_orders, 0) AS night_order_share_pct,
+    (day_orders * 100.0) / NULLIF(total_post_launch_orders, 0) AS day_order_share_pct
+FROM counts;",Post-launch delivered night orders (00:00 inclusive to 04:00 exclusive IST) divided by total post-launch delivered orders × 100.,Late-night orders account for roughly one-sixth of all post-launch delivered orders.,PASS
+Q4,What is the average order value (GMV) of night orders and of day orders since launch?,Night: INR 475.08 | Day: INR 575.30,INR per delivered order (order-weighted),night=475.0760; day=575.3008; gap=-INR 100.22,"Night: 13,940,154.26 / 29,343; Day: 83,063,651.18 / 144,383",Since launch: 2026-09-28 00:00 IST to 2026-11-23 00:00 IST exclusive,orders_delivered_clean,sql/business_questions/q04_average_order_value.sql,"-- Q4: What is the average order value (GMV) of night orders and of day orders since launch?
+-- Strictly order-weighted: SUM(gross_gmv) / COUNT(delivered orders).
+SELECT
+    day_night_band,
+    COUNT(*) AS delivered_orders,
+    SUM(gross_gmv) AS total_gross_gmv,
+    SUM(gross_gmv) / NULLIF(COUNT(*), 0) AS order_weighted_aov_gmv
+FROM orders_delivered_clean
+WHERE is_post_launch
+GROUP BY day_night_band
+ORDER BY CASE day_night_band WHEN 'night' THEN 1 ELSE 2 END;",Strictly order-weighted gross GMV: SUM(gross_gmv) / COUNT(delivered orders) for night and day separately.,"Night baskets are INR 100.22 smaller than daytime baskets, lowering gross margin earned per order.",PASS
+Q5,What is the on-time % (delivered within the promised minutes) for night and for day orders since launch?,Night: 80.31% | Day: 66.58%,% of delivered orders on time,"night=80.3122% (missing_promised=0, missing_delivered=0, avg_promised=15.0m, avg_delivered=12.51m); day=66.5840% (missing_promised=0, missing_delivered=0, avg_promised=10.0m, avg_delivered=9.12m)","Night: 23,566 / 29,343; Day: 96,136 / 144,383",Since launch: 2026-09-28 00:00 IST to 2026-11-23 00:00 IST exclusive,orders_delivered_clean,sql/business_questions/q05_on_time_delivery.sql,"-- Q5: What is the on-time % (delivered within promised minutes) for night and day orders since launch?
+-- On-time defined as delivered_minutes <= promised_minutes.
+-- Checks missing promised_minutes and delivered_minutes separately; excludes missing pairs from denominator.
+SELECT
+    day_night_band,
+    COUNT(*) AS total_delivered_orders,
+    SUM(CASE WHEN promised_minutes IS NULL THEN 1 ELSE 0 END) AS missing_promised_minutes_orders,
+    SUM(CASE WHEN delivered_minutes IS NULL THEN 1 ELSE 0 END) AS missing_delivered_minutes_orders,
+    SUM(CASE WHEN delivered_minutes IS NOT NULL AND promised_minutes IS NOT NULL THEN 1 ELSE 0 END) AS orders_with_valid_sla_pair,
+    AVG(promised_minutes) AS avg_promised_minutes,
+    AVG(delivered_minutes) AS avg_delivered_minutes,
+    SUM(CASE WHEN delivered_minutes IS NOT NULL AND promised_minutes IS NOT NULL AND delivered_minutes <= promised_minutes THEN 1 ELSE 0 END) AS on_time_orders,
+    (
+        SUM(CASE WHEN delivered_minutes IS NOT NULL AND promised_minutes IS NOT NULL AND delivered_minutes <= promised_minutes THEN 1 ELSE 0 END) * 100.0
+    ) / NULLIF(SUM(CASE WHEN delivered_minutes IS NOT NULL AND promised_minutes IS NOT NULL THEN 1 ELSE 0 END), 0) AS on_time_pct
+FROM orders_delivered_clean
+WHERE is_post_launch
+GROUP BY day_night_band
+ORDER BY CASE day_night_band WHEN 'night' THEN 1 ELSE 2 END;",delivered_minutes <= promised_minutes divided by delivered orders with non-null delivered_minutes × 100 (0 missing on delivered orders).,Different SLA targets (15m night vs. 10m day) prevent directly interpreting higher on-time % as faster delivery speed; night is actually slower in raw minutes.,PASS
+Q6,"What is the contribution margin per order for night and for day orders since launch (net revenue after discounts, minus rider cost, packaging and night store cost, including store-nights with no orders)?",Night: INR -21.52 | Day: INR 97.17,"INR per delivered order (Scenario A, contribution margin)","Night A=-21.5218 (B=-24.3633, C=-34.4379, fixed=2,060,800.00 across 896 store-nights); Day A=97.1743 (B=94.8829, C=86.7590)","Night: -631,513.43 / 29,343; Day: 14,030,313.76 / 144,383","Since launch: 2026-09-28 00:00 IST to 2026-11-23 00:00 IST exclusive (56 nights, 896 store-nights)","order_unit_economics, night_store_calendar, cost_sheet_params",sql/business_questions/q06_contribution_margin.sql,"-- Q6: Contribution margin per order for night and day orders since launch.
+-- Primary: official cost_sheet.json formula (Scenario A, before refund adjustment).
+-- Fixed night store costs come directly from night_store_calendar (896 store-nights, incl. zero-order nights).
+WITH params AS (
+    SELECT gross_margin_on_goods AS margin_rate
+    FROM cost_sheet_params
+    LIMIT 1
+),
+fixed_night AS (
+    SELECT
+        COUNT(*) AS store_nights,
+        SUM(fixed_store_night_cost_inr) AS total_fixed_store_cost
+    FROM night_store_calendar
+),
+agg AS (
+    SELECT
+        day_night_band,
+        COUNT(*) AS delivered_orders,
+        SUM(net_revenue_scenario_a) AS net_revenue_a,
+        SUM(rider_cost) AS rider_costs,
+        SUM(packaging_cost) AS packaging_costs,
+        SUM(refund_amount) AS refund_amount,
+        SUM(contribution_before_store_a) AS cm_before_store_a
+    FROM order_unit_economics
+    WHERE is_post_launch
+    GROUP BY day_night_band
+)
+SELECT
+    a.day_night_band,
+    a.delivered_orders,
+    a.net_revenue_a,
+    a.rider_costs,
+    a.packaging_costs,
+    CASE WHEN a.day_night_band = 'night' THEN f.total_fixed_store_cost ELSE 0.0 END AS allocated_store_costs,
+    CASE WHEN a.day_night_band = 'night' THEN f.store_nights ELSE 0 END AS store_nights,
+    a.cm_before_store_a,
+    (a.cm_before_store_a - CASE WHEN a.day_night_band = 'night' THEN f.total_fixed_store_cost ELSE 0.0 END) AS total_cm_after_store_a,
+    (a.cm_before_store_a - CASE WHEN a.day_night_band = 'night' THEN f.total_fixed_store_cost ELSE 0.0 END) / NULLIF(a.delivered_orders, 0) AS cm_per_order_a,
+    ((a.cm_before_store_a - p.margin_rate * a.refund_amount) - CASE WHEN a.day_night_band = 'night' THEN f.total_fixed_store_cost ELSE 0.0 END) / NULLIF(a.delivered_orders, 0) AS cm_per_order_b_22pct_refund,
+    ((a.cm_before_store_a - a.refund_amount) - CASE WHEN a.day_night_band = 'night' THEN f.total_fixed_store_cost ELSE 0.0 END) / NULLIF(a.delivered_orders, 0) AS cm_per_order_c_100pct_refund
+FROM agg a
+CROSS JOIN fixed_night f
+CROSS JOIN params p
+ORDER BY CASE a.day_night_band WHEN 'night' THEN 1 ELSE 2 END;",Aggregate contribution divided by aggregate delivered orders. Primary uses official cost_sheet.json formula (Scenario A); Scenarios B (-22% refund) and C (-100% refund) shown as sensitivities. Contribution margin is not company-wide net profit.,"Night orders lose money after INR 2,300/store-night fixed costs under all three refund scenarios (A, B, and C). Not company-wide net profit.",PASS
+Q7,Which city has the most negative contribution margin per night order?,Hyderabad (INR -52.14 / night order),city & INR per night order (Scenario A),"#1 Hyderabad: -52.14; #2 Gurugram: -50.65; #3 Mumbai: -9.41; #4 Bengaluru: -1.77 | Hyderabad B=-54.67, C=-63.64","Hyderabad: -263,896.17 / 5,061",Since launch: 2026-09-28 00:00 IST to 2026-11-23 00:00 IST exclusive,city_profitability,sql/business_questions/q07_worst_city.sql,"-- Q7: Which city has the most negative contribution margin per night order?
+-- Ordered ascending by Scenario A cm_per_order_after_store_a (rank 1 = most negative).
+SELECT
+    ROW_NUMBER() OVER (ORDER BY cm_per_order_after_store_a ASC) AS loss_rank,
+    city,
+    delivered_orders,
+    store_nights,
+    allocated_store_costs,
+    total_cm_after_store_a,
+    cm_per_order_after_store_a AS cm_per_order_a,
+    cm_per_order_after_store_b AS cm_per_order_b_22pct_refund,
+    cm_per_order_after_store_c AS cm_per_order_c_100pct_refund
+FROM city_profitability
+WHERE day_night_band = 'night'
+ORDER BY loss_rank;",City ranked #1 lowest (most negative) by aggregate post-store contribution margin per delivered night order (Scenario A; same winner under B and C).,Hyderabad has the most negative unit loss due to the lowest night order density (22.59 orders/store-night vs. ~46–49 needed).,PASS
+Q8,"What is the night repeat rate: of customers with at least one night order since launch, what % placed 2 or more?",85.72%,% of night-ordering customers,"1_order=1,281; 2plus_orders=7,687; exact=85.7159%","7,687 / 8,968",Since launch: 2026-09-28 00:00 IST to 2026-11-23 00:00 IST exclusive,orders_delivered_clean,sql/business_questions/q08_night_repeat_rate.sql,"-- Q8: Night repeat rate — of customers with >= 1 night order since launch, what % placed >= 2?
+WITH per_customer AS (
+    SELECT
+        customer_id,
+        COUNT(*) AS night_orders
+    FROM orders_delivered_clean
+    WHERE is_post_launch
+      AND is_night
+    GROUP BY customer_id
+)
+SELECT
+    COUNT(*) AS night_customers_1plus,
+    SUM(CASE WHEN night_orders >= 2 THEN 1 ELSE 0 END) AS repeat_night_customers_2plus,
+    SUM(CASE WHEN night_orders = 1 THEN 1 ELSE 0 END) AS one_time_night_customers,
+    (SUM(CASE WHEN night_orders >= 2 THEN 1 ELSE 0 END) * 100.0) / NULLIF(COUNT(*), 0) AS night_repeat_rate_pct
+FROM per_customer;",Distinct customers with >= 2 post-launch night delivered orders divided by distinct customers with >= 1 post-launch night delivered order × 100.,A strong majority of customers who try night delivery order at least twice within the 8-week post-launch period.,PASS
+Q9,What is the refund rate (refunded GMV as % of GMV) for night and for day orders since launch?,Night: 2.72% | Day: 1.81%,% of gross GMV refunded,"night=2.7188% (1,357 orders); day=1.8104% (4,320 orders)","Night: 378,998.28 / 13,940,154.26; Day: 1,503,782.75 / 83,063,651.18",Since launch: 2026-09-28 00:00 IST to 2026-11-23 00:00 IST exclusive,orders_reconciled,sql/business_questions/q09_refund_rate.sql,"-- Q9: Refund rate (refunded GMV as % of gross GMV) for night and day orders since launch.
+-- Uses orders_reconciled (1 row per delivered order, refunds pre-aggregated by parent_order_id).
+SELECT
+    day_night_band,
+    COUNT(*) AS delivered_orders,
+    SUM(CASE WHEN has_refund THEN 1 ELSE 0 END) AS refunded_orders,
+    SUM(gross_gmv) AS gross_gmv,
+    SUM(refund_amount) AS refunded_gmv,
+    (SUM(refund_amount) * 100.0) / NULLIF(SUM(gross_gmv), 0) AS refund_rate_gmv_pct
+FROM orders_reconciled
+WHERE is_post_launch
+GROUP BY day_night_band
+ORDER BY CASE day_night_band WHEN 'night' THEN 1 ELSE 2 END;",SUM(refund_amount) / SUM(gross_gmv) × 100 with unique refunds pre-aggregated by parent_order_id and attributed to original parent order cohort.,"Night refund rate is noticeably higher than daytime, reinforcing the need for Scenario B/C refund sensitivity checks.",PASS
+Q10,How many duplicate order rows did you remove?,"3,702 total (1,133 exact + 2,569 semantic)",duplicate rows removed,"test_excluded=900; cancelled_excluded=8,661; refunds_preserved=10,005","1,133 exact + 2,569 semantic = 3,702","Full raw dataset (orders.csv, 340,249 rows)","orders_excluded_audit, refund_transactions",sql/business_questions/q10_duplicates_removed.sql,"-- Q10: How many duplicate order rows did you remove?
+-- Distinguishes exact raw duplicates, semantic city/tz duplicates, total duplicate order_ids,
+-- test orders, and cancelled orders from the audited Phase 2 exclusion table.
+WITH breakdown AS (
+    SELECT
+        SUM(CASE WHEN exclusion_reason = 'exact_duplicate_all_15_columns' THEN 1 ELSE 0 END) AS exact_duplicate_rows_removed,
+        SUM(CASE WHEN exclusion_reason = 'semantic_duplicate_city_or_tz_variant' THEN 1 ELSE 0 END) AS semantic_duplicate_rows_removed,
+        SUM(CASE WHEN exclusion_reason IN ('exact_duplicate_all_15_columns', 'semantic_duplicate_city_or_tz_variant') THEN 1 ELSE 0 END) AS total_duplicate_order_rows_removed,
+        SUM(CASE WHEN exclusion_reason = 'is_test_true_qa_order' THEN 1 ELSE 0 END) AS unique_test_orders_excluded,
+        SUM(CASE WHEN exclusion_reason = 'status_cancelled_excluded_from_delivered_kpis' THEN 1 ELSE 0 END) AS unique_cancelled_orders_excluded
+    FROM orders_excluded_audit
+)
+SELECT
+    exact_duplicate_rows_removed,
+    semantic_duplicate_rows_removed,
+    total_duplicate_order_rows_removed,
+    unique_test_orders_excluded,
+    unique_cancelled_orders_excluded,
+    (SELECT COUNT(*) FROM refund_transactions) AS legitimate_refunds_preserved
+FROM breakdown;","Reports total duplicate order rows removed (exact byte-identical + semantic city/tz representation duplicates), with separate breakdown of test rows, cancelled orders, and preserved legitimate refunds.","Standardizing city names and UTC->IST timestamps before deduplication caught 2,569 hidden duplicate order_ids beyond the 1,133 byte-identical rows.",PASS
+Q11,How many raw rows have timestamps stamped in UTC?,"102,224",raw rows (pre-cleaning),"utc_legacy_pos=102,224; naive_ist_app=238,025; row_level_source_mismatches=0","102,224 / 340,249 (30.0439%)",Full raw dataset BEFORE cleaning or deduplication,data/raw/orders.csv (direct read_csv),sql/business_questions/q11_raw_utc_rows.sql,"-- Q11: How many raw rows have timestamps stamped in UTC?
+-- Executed directly against raw data/raw/orders.csv BEFORE cleaning or deduplication.
+-- Validates row-level agreement between UTC timestamp suffix and source_system = 'legacy_pos'.
+WITH raw_orders AS (
+    SELECT
+        created_at,
+        source_system,
+        (created_at LIKE '%Z' OR created_at LIKE '%+00:00') AS is_utc_ts
+    FROM read_csv('data/raw/orders.csv', all_varchar = true, header = true)
+)
+SELECT
+    COUNT(*) AS total_raw_rows,
+    SUM(CASE WHEN is_utc_ts THEN 1 ELSE 0 END) AS raw_utc_timestamp_rows,
+    SUM(CASE WHEN NOT is_utc_ts THEN 1 ELSE 0 END) AS raw_ist_naive_rows,
+    SUM(CASE WHEN source_system = 'legacy_pos' THEN 1 ELSE 0 END) AS raw_legacy_pos_rows,
+    SUM(CASE WHEN source_system = 'app' THEN 1 ELSE 0 END) AS raw_app_rows,
+    SUM(CASE WHEN is_utc_ts AND source_system <> 'legacy_pos' THEN 1 ELSE 0 END) AS utc_non_legacy_pos_mismatch_rows,
+    SUM(CASE WHEN (NOT is_utc_ts) AND source_system = 'legacy_pos' THEN 1 ELSE 0 END) AS non_utc_legacy_pos_mismatch_rows,
+    (SUM(CASE WHEN is_utc_ts THEN 1 ELSE 0 END) * 100.0) / NULLIF(COUNT(*), 0) AS raw_utc_share_pct
+FROM raw_orders;",Counts raw rows whose created_at string ends with 'Z' or '+00:00' (100% coupled with source_system = 'legacy_pos').,Row-level check confirms 100% agreement between UTC ISO-8601 'Z' timestamps and source_system = 'legacy_pos' (0 mismatches).,PASS
+Q12,"Experiment: how many night orders per assigned user did the free-delivery group and the control group place since launch, and what is the % lift?",Free delivery: 0.7467 | Control: 0.6501 | Lift: +14.85%,night orders / assigned user & % lift (ITT),abs_diff=+0.096577; rel_lift=+14.8550%,"Free: 15,754 / 21,098; Ctrl: 13,589 / 20,902",Since launch: 2026-09-28 00:00 IST to 2026-11-23 00:00 IST exclusive,experiment_user_metrics,sql/business_questions/q12_experiment_lift.sql,"-- Q12: Experiment — night delivered orders per assigned user (free_delivery vs control) and % lift.
+-- Uses full Intent-to-Treat denominator (all 42,000 assigned users, including zero-order users).
+WITH grp AS (
+    SELECT
+        experiment_group,
+        COUNT(*) AS assigned_users,
+        SUM(post_night_orders) AS night_delivered_orders,
+        (SUM(post_night_orders) * 1.0) / NULLIF(COUNT(*), 0) AS night_orders_per_assigned_user
+    FROM experiment_user_metrics
+    GROUP BY experiment_group
+),
+pivoted AS (
+    SELECT
+        MAX(CASE WHEN experiment_group = 'control' THEN assigned_users END) AS control_assigned_users,
+        MAX(CASE WHEN experiment_group = 'control' THEN night_delivered_orders END) AS control_night_orders,
+        MAX(CASE WHEN experiment_group = 'control' THEN night_orders_per_assigned_user END) AS control_rate,
+        MAX(CASE WHEN experiment_group = 'free_delivery' THEN assigned_users END) AS free_delivery_assigned_users,
+        MAX(CASE WHEN experiment_group = 'free_delivery' THEN night_delivered_orders END) AS free_delivery_night_orders,
+        MAX(CASE WHEN experiment_group = 'free_delivery' THEN night_orders_per_assigned_user END) AS free_delivery_rate
+    FROM grp
+)
+SELECT
+    control_assigned_users,
+    control_night_orders,
+    control_rate AS control_night_orders_per_user,
+    free_delivery_assigned_users,
+    free_delivery_night_orders,
+    free_delivery_rate AS free_delivery_night_orders_per_user,
+    (free_delivery_rate - control_rate) AS abs_diff_orders_per_user,
+    CASE
+        WHEN control_rate > 0 THEN ((free_delivery_rate - control_rate) * 100.0) / control_rate
+        ELSE NULL
+    END AS relative_lift_pct
+FROM pivoted;",Intent-to-Treat using ALL assigned users per group (including zero-order users). Relative lift = ((free_delivery - control) / control) × 100.,"Statistically significant demand lift (Phase 4 p = 1.66e-10), though economically unprofitable (-INR 12.48 variable CM/user). Causal interpretation depends on valid customer assignment.",PASS

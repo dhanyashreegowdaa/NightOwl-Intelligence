@@ -1,0 +1,26 @@
+type,lever,label,unit,baseline_value,required_value,abs_change,pct_change,verified_cm_after_inr,status,feasibility_note,assumption_disclosure
+single_lever,orders_per_store_night,Order Density Alone,orders/sn,32.7489,47.2186,14.4697,44.18,0.0,COMPUTED,Requires substantial organic demand lift if pricing & costs stay unchanged.,"Holds basket, fee, discount, rider cost, and fixed cost constant."
+single_lever,avg_basket_gmv,Average Basket GMV Alone,INR/order,475.076,572.9022,97.8262,20.59,0.0,COMPUTED,Tests minimum order value / bundling lever without losing order count.,Assumes zero order-count drop when basket rises (unverified).
+single_lever,avg_delivery_fee,Delivery Fee Alone,INR/order,11.5777,33.0995,21.5218,185.89,0.0,COMPUTED,Illustrative fee restoration; actual retention response is NOT observed above ₹25.,Assumes 100% demand retention (unrealistic upper bound — see retention grid below).
+single_lever,rider_cost_per_order,Rider Cost Alone,INR/order,58.0,36.4782,-21.5218,-37.11,0.0,COMPUTED,Requires batching / dispatch efficiency without hurting night SLA.,Assumes rider SLA and delivery times remain unchanged.
+single_lever,fixed_cost_per_store_night,Fixed Store Cost Alone,INR/sn,2300.0,1595.1859,-704.8141,-30.64,0.0,COMPUTED,Tests dark-store night cost rationalization; contractual avoidability unverified.,Assumes zero service degradation or capacity loss.
+fee_retention_grid,,,,,,,,,,,
+fee_retention_grid,,,,,,,,,,,
+fee_retention_grid,,,,,,,,,,,
+fee_retention_grid,,,,,,,,,,,
+fee_retention_grid,,,,,,,,,,,
+fee_retention_grid,,,,,,,,,,,
+fee_retention_grid,,,,,,,,,,,
+fee_retention_grid,,,,,,,,,,,
+fee_retention_grid,,,,,,,,,,,
+fee_retention_grid,,,,,,,,,,,
+fee_retention_grid,,,,,,,,,,,
+fee_retention_grid,,,,,,,,,,,
+fee_retention_grid,,,,,,,,,,,
+fee_retention_grid,,,,,,,,,,,
+fee_retention_grid,,,,,,,,,,,
+fee_retention_grid,,,,,,,,,,,
+fee_retention_grid,,,,,,,,,,,
+fee_retention_grid,,,,,,,,,,,
+fee_retention_grid,,,,,,,,,,,
+fee_retention_grid,,,,,,,,,,,

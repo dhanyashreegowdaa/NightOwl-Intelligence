@@ -1,99 +1,91 @@
 # NightOwl Intelligence
 
-**AccioJob India AI Open — Round 2**  
-**Track:** Data Analyst (Gen AI) — Build  
+**Executive Decision Intelligence Platform** — *Clarity in complexity. Precision in decisions.*  
+**Competition:** AccioJob India AI Open — Round 2 (`Data Analyst (Gen AI) — Build`)  
 **Business Problem:** *Zippto Night Owl — Are late-night orders making or losing money?*
 
 ---
 
 ## Project Status
 
-- **Phase 1 (Complete):** Environment inspection, raw data profiling, forensic audit, data dictionary, and ambiguity log.
-- **Phase 2 (Complete):** Reproducible cleaning pipeline, refund reconciliation, 10 Parquet tables, DuckDB warehouse (`data/processed/nightowl.duckdb`), validation (`19/19 PASS`), Pytest (`18/18 PASS`).
-- **Phase 3 (Complete):** Unit economics & profitability SQL models (`sql/03–05`), refund sensitivity (Scenarios A/B/C), break-even & static what-if analysis, discrepancy resolution, validation (`15/15 PASS`), and full Pytest suite (`27/27 PASS`).
-- **Phase 4+ (Not Started — Awaiting Review):** 12-question final answer table, formal A/B hypothesis testing, and Streamlit + Plotly dashboard.
+- **Phases 1–5 (Complete):** Raw data audit, reproducible cleaning + DuckDB warehouse (`19/19 PASS`), unit economics (`15/15 PASS`), 42k ITT A/B experiment (`14/14 PASS`), and all 12 official competition business questions (`14/14 PASS`).
+- **Phase 6 (Complete — Preserved Fallback):** Midnight-themed **Streamlit + Plotly + DuckDB** dashboard (`app.py` + `pages/`).
+- **Phase 6B (Complete):** React + TypeScript + FastAPI architecture (`feat/phase-6b-react-frontend`).
+- **Phase 6C (Complete — Current Branch `feat/phase-6c-institutional-ux`):** **Institutional-Grade Product Experience Transformation** — horizontal Midnight Navy & Ivory navigation, Executive Command Centre masthead, live Strategic Decision Queue, expandable financial statement, Regional Financial Viability Matrix, Experiment Research Dossier, click-to-load 2D sensitivity surface, interactive Data Lineage, Metric Evidence Catalog, and live **Executive Presentation Mode**.
+- **Phase 7.1 (Complete):** **CFO Strategic Decision Memorandum `v1.1`** — reproducible generator (`src/cfo_memo.py`), executive 3-page A4 vector PDF (`reports/cfo_memo.pdf`), Markdown memo (`reports/cfo_memo.md`), technical appendix (`reports/cfo_memo_appendix.md`), correction audit (`reports/cfo_correction_report.md`), verified unadjusted & Bonferroni 3-arm sample-size tables, portable repository-relative links, 5 CSV registers, validation (`reports/cfo_memo_validation.md`), and compact `/cfo-memo` workspace integration.
+- **Phase 8A (Complete):** **Predictive Demand Intelligence** — leakage-free store-night panel (`896` rows = `16 × 56`, `29,343` orders), 7 models compared via strict chronological validation/holdout backtesting (`src/forecasting/`), empirical residual prediction intervals, direct reuse of `src.dashboard.simulator.compute_scenario` for Scenarios A/B/C, DuckDB + Parquet forecast tables, 7 FastAPI `/api/v1/forecast/*` endpoints, CSV exports, and `/forecasting` institutional React workspace.
+- **Phase 8B (Complete):** **Strategic Profitability Optimizer** — constrained multi-start nonlinear solver (`SLSQP`) with discrete integer store-night handling (`src/optimization/`), 6 strategy archetypes, genuine 3-objective Pareto frontier (`54/327` non-dominated), 10-shock stress testing, conditional store-portfolio evaluator, Phase 4 experiment & Phase 8A forecast integration, 6 FastAPI `/api/v1/optimizer/*` endpoints, CSV/JSON exports, and `/strategy` **Strategy & Capital Allocation** workspace.
+- **Phase 8C (Quality Gate Complete; Live LLM `NOT TESTED`):** **Evidence-Grounded AI Financial Research Intelligence** — typed 21-tool registry (`src/research/`), LLM `ResearchPlan` validator, **pre- & post-synthesis semantic claim-binding verification**, prompt-injection & read-only SQL guards (arbitrary NL2SQL disabled), type-aware CSV formula neutralization, resolvable `EV-*` evidence provenance, validated ECharts specs, configurable external LLM provider (live call **`NOT TESTED`**, no API key configured) + deterministic **Local analytical mode** fallback, **82/82 deterministic eval**, **frozen 42-case Holdout v2 (`39/42 = 92.86%`; business `27/30 = 90.0%`)**, **22/22 original holdout regression**, MD/CSV/JSON exports + browser Print-to-PDF, and `/research` terminal. **`138/138` Pytest PASS**, **`13/13` Vitest PASS**, **`tsc --noEmit` 0 errors**.
+- **Next (Not Started — Awaiting Review):** Phase 8D, deployment, final submission packaging, or GitHub push.
 
-> **Important:** Raw datasets in `data/raw/` and processed outputs in `data/processed/` are excluded from Git tracking via `.gitignore`. All 9 raw files remain unmodified.
+> Raw datasets (`data/raw/`) and processed outputs (`data/processed/`) are excluded from Git tracking via `.gitignore`. All 9 raw files remain unmodified.
 
 ---
 
-## Repository Structure
+## Launch Commands (Windows PowerShell)
 
-```text
-NightOwl-Intelligence/
-├── data/
-│   ├── raw/                             # Original 9 dataset files (git-ignored, read-only)
-│   └── processed/                       # Parquet tables + nightowl.duckdb (git-ignored)
-├── pages/                               # Reserved for Streamlit multipage dashboard
-├── reports/
-│   ├── ai_usage_log.md                  # Genuine AI assistance & verification log
-│   ├── audit_discrepancy_resolution.md  # Phase 1 vs 2 survivor diff & zero-order proof
-│   ├── break_even_analysis.csv          # Overall, city, and store break-even metrics
-│   ├── city_profitability.csv           # Post-launch city day/night profitability
-│   ├── cleaning_audit.csv               # Step-by-step raw-to-cleaned reconciliation
-│   ├── cleaning_summary.json            # Machine-readable Phase 2 metrics
-│   ├── data_cleaning_report.md          # Phase 2 cleaning decisions & rules
-│   ├── data_dictionary.md               # Raw schema, keys, ER diagram & cost sheet
-│   ├── data_quality_issues.csv          # Phase 1 DQ issue register
-│   ├── hourly_profitability.csv         # Post-launch IST hour 0-23 profitability
-│   ├── initial_data_audit.md            # Phase 1 profiling & forensic audit
-│   ├── profile_summary.json             # Machine-readable Phase 1 profile output
-│   ├── refund_reconciliation.md         # Refund ledger & monetary reconciliation
-│   ├── refund_sensitivity_analysis.csv  # Scenarios A, B, and C across key segments
-│   ├── store_night_profitability.csv    # All 896 post-launch store-nights
-│   ├── unit_economics_report.md         # Phase 3 executive report & findings
-│   ├── unit_economics_summary.json      # Machine-readable Phase 3 summary
-│   ├── unit_economics_validation.md     # 15/15 Phase 3 validation results
-│   ├── validation_results.md            # 19/19 Phase 2 validation results
-│   └── weekly_profitability.csv         # Weeks 1-16 profitability by period/band
-├── sql/
-│   ├── 03_unit_economics.sql            # Order & store-night unit economics tables
-│   ├── 04_profitability_breakdowns.sql  # City, hour, week, experiment & refund tables
-│   └── 05_break_even_analysis.sql       # Weighted overall, city & store break-even
-├── src/
-│   ├── profile_data.py                  # Phase 1 raw data profiling script
-│   ├── clean_data.py                    # Phase 2 cleaning & DuckDB warehouse script
-│   ├── validate_data.py                 # Phase 2 standalone validation
-│   ├── unit_economics.py                # Phase 3 unit economics & CSV/Parquet export
-│   └── validate_unit_economics.py       # Phase 3 standalone validation
-├── tests/
-│   ├── test_data_cleaning.py            # Phase 2 synthetic boundary unit tests
-│   ├── test_data_integrity.py           # Phase 2 live DuckDB/Parquet integration tests
-│   └── test_unit_economics.py           # Phase 3 unit & live DuckDB financial tests
-├── .gitignore
-├── README.md
-└── requirements.txt
+### One-command launcher
+```powershell
+.\start_app.ps1
 ```
 
+### Manual two-terminal launch
+Terminal 1 — FastAPI read-only backend (`http://127.0.0.1:8000`):
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn api.main:app --host 127.0.0.1 --port 8000 --reload
+```
+Terminal 2 — React + Vite frontend (`http://localhost:5173`):
+```powershell
+Set-Location frontend
+npm install   # first time only
+npm run dev
+```
+
+- **Platform UI:** `http://localhost:5173`
+- **FastAPI OpenAPI Docs:** `http://127.0.0.1:8000/docs`
+- **Streamlit Fallback:** `.\.venv\Scripts\streamlit.exe run app.py` (`http://localhost:8501`)
+
 ---
 
-## Exact Execution Commands (Windows PowerShell)
+## Navigation Architecture
 
-Run from repository root (`c:\Users\LENOVO\OneDrive\Desktop\NightOwl-Intelligence`) using `.venv`:
+- **Command Centre:** Executive Overview (`/`) · Strategic Priorities (`/priorities`)
+- **Business Intelligence:** Financial Viability Analysis (`/financials`) · Regional Performance Intelligence (`/markets`) · Consumer & Operational Analytics (`/operations`)
+- **Decision Lab:** Experimental Evidence & Policy Evaluation (`/experiment`) · Strategic Scenario Modelling (`/simulator`) · Predictive Demand Intelligence (`/forecasting`) · Strategy & Capital Allocation (`/strategy`)
+- **Research:** Research Intelligence (`/research`) · CFO Memorandum (`/cfo-memo`) · Analytical Research Dossier (`/business-answers`) · Official Business Questions (`/business-answers?view=ledger`) · Metric Evidence (`/research/metrics`)
+- **Governance:** Data Integrity, Interactive Data Lineage, Methodology, Validation & Limitations (`/data-methodology?tab=...`)
+- **Cross-App Controls:** `Present` (6-slide live **Executive Presentation Mode**), **`Ctrl+K` / `⌘K`** Command Palette, and contextual **Evidence Traceability** drawers.
+
+---
+
+## Verification Commands (Windows PowerShell)
 
 ```powershell
-# Phase 1 — Raw data profiling (read-only)
-.\.venv\Scripts\python.exe src\profile_data.py
+# Run Phase 8A predictive demand pipeline (DuckDB + Parquet + reports)
+.\.venv\Scripts\python.exe -m src.forecasting.pipeline
 
-# Phase 2 — Cleaning pipeline & validation
-.\.venv\Scripts\python.exe src\clean_data.py
-.\.venv\Scripts\python.exe src\validate_data.py
+# Run Phase 8B strategic profitability optimizer pipeline
+.\.venv\Scripts\python.exe -m src.optimization.pipeline
 
-# Phase 3 — Unit economics pipeline & validation
-.\.venv\Scripts\python.exe src\unit_economics.py
-.\.venv\Scripts\python.exe src\validate_unit_economics.py
+# Run Phase 8C 82-case research evaluation suite
+.\.venv\Scripts\python.exe -m src.research.evaluation
 
-# Full automated test suite (Phases 2 + 3)
+# Full backend + API + forecasting + optimizer + research + Streamlit fallback tests (110/110 PASS)
 .\.venv\Scripts\python.exe -m pytest -v
+
+# Frontend strict typecheck, Vitest (7/7 PASS), and production build
+Set-Location frontend
+npm run typecheck
+npm test
+npm run build
 ```
 
----
+## Phase 8D — Explainable Decision Intelligence
 
-## Headline Phase 3 Findings (Post-Launch, `2026-09-28` to `2026-11-22` IST)
+Run the reproducible Phase 8D pipeline generating all 15 `reports/decision_*` artifacts:
 
-- **Day orders (`144,383`):** `+INR 97.17`/order (`+INR 14.03M` total, `99.90%` profitable).
-- **Night orders (`29,343`, `896` store-nights):**
-  - Before fixed store costs: **`+INR 48.71`/order** (`+INR 1.43M` total, `86.40%` profitable).
-  - After fixed store costs (`INR 2.06M`): **`-INR 21.52`/order** (`-INR 631.5K` total) under Scenario A; `-INR 24.36` (B); `-INR 34.44` (C).
-- **Overall break-even:** **`48` orders/store-night** (vs. `32.75` actual) or **`INR 572.90` avg basket GMV** (vs. `INR 475.08` actual).
-- **Validation & Tests:** Phase 2 `19/19 PASS`, Phase 3 `15/15 PASS`, Pytest `27/27 PASS`.
+```powershell
+.\.venv\Scripts\python.exe -m src.decision_intelligence.pipeline
+```
+
+Access the interactive 6-tab workspace at `/decision-intelligence` (under **Decision Lab**), backed by `/api/v1/decisions/*` and integrated into `/research` (29 approved analytical tools). All recommendations require human management approval; live external LLM verification remains `NOT TESTED` without `RESEARCH_API_KEY`.

@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>CFO Strategic Decision Memorandum — Zippto Night Owl</title>
+<style>
+  @page {
+    size: A4;
+    margin: 13mm 14mm 14mm 14mm;
+    @bottom-left {
+      content: "NIGHTOWL INTELLIGENCE · CFO MEMORANDUM v1.1 · ACCIOJOB INDIA AI OPEN ROUND 2";
+      font-family: Inter, Arial, sans-serif;
+      font-size: 6.8pt;
+      color: #687789;
+      letter-spacing: 0.06em;
+    }
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: Inter, Arial, sans-serif;
+      font-size: 7pt;
+      color: #101C2B;
+      font-weight: 600;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    color: #101C2B;
+    font-size: 8.6pt;
+    line-height: 1.42;
+    margin: 0;
+    background: #FFFFFF;
+  }
+  .masthead {
+    background: #101C2B;
+    color: #FFFFFF;
+    padding: 15px 18px 13px;
+    border-bottom: 2.5px solid #C7AD80;
+    margin-bottom: 12px;
+  }
+  .eyebrow {
+    font-size: 6.8pt;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #C7AD80;
+  }
+  .masthead h1 {
+    font-size: 16.5pt;
+    font-weight: 700;
+    margin: 4px 0 6px;
+    letter-spacing: -0.02em;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    border-top: 1px solid rgba(255,255,255,0.16);
+    padding-top: 8px;
+    font-size: 7.4pt;
+    color: #CBD5E1;
+  }
+  .meta-grid strong { display: block; color: #FFFFFF; font-size: 7.7pt; margin-top: 1px; }
+  .verdict-box {
+    background: #F4F3EF;
+    border-left: 3.5px solid #101C2B;
+    border-top: 1px solid #DDD9CE;
+    border-right: 1px solid #DDD9CE;
+    border-bottom: 1px solid #DDD9CE;
+    padding: 10px 13px;
+    margin-bottom: 11px;
+  }
+  .verdict-box .label { font-size: 6.8pt; font-weight: 700; letter-spacing: 0.1em; color: #825D1F; text-transform: uppercase; }
+  .verdict-box .headline { font-size: 11pt; font-weight: 700; color: #101C2B; margin: 2px 0 4px; }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1px solid #DDD9CE;
+    margin-bottom: 11px;
+  }
+  .kpi { padding: 8px 10px; border-right: 1px solid #DDD9CE; }
+  .kpi:last-child { border-right: none; }
+  .kpi .k-lbl { font-size: 6.5pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5C6B7C; }
+  .kpi .k-val { font-size: 12.5pt; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .kpi .k-sub { font-size: 6.9pt; color: #5C6B7C; margin-top: 1px; }
+  h2 {
+    font-size: 10.2pt;
+    font-weight: 700;
+    color: #101C2B;
+    border-bottom: 1px solid #101C2B;
+    padding-bottom: 3px;
+    margin: 11px 0 6px;
+    letter-spacing: -0.01em;
+  }
+  h2 .num-tag { color: #946C29; margin-right: 5px; font-family: monospace; font-size: 9pt; }
+  p { margin: 0 0 6px; }
+  ul { margin: 3px 0 6px; padding-left: 15px; }
+  li { margin-bottom: 2.5px; }
+  table { width: 100%; border-collapse: collapse; font-size: 7.45pt; margin: 4px 0 8px; }
+  th {
+    text-align: left;
+    font-size: 6.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #5C6B7C;
+    border-bottom: 1.2px solid #101C2B;
+    padding: 4px 4px;
+    background: #FAF9F6;
+  }
+  td { padding: 3.6px 4px; border-bottom: 1px solid #E9E6DE; font-variant-numeric: tabular-nums; }
+  th.num, td.num { text-align: right; }
+  tr.hl td { background: #F4F3EF; font-weight: 600; }
+  .pos { color: #216B53; font-weight: 600; }
+  .neg { color: #B34040; font-weight: 600; }
+  .bold { font-weight: 600; }
+  .page-break { page-break-before: always; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .note {
+    font-size: 7.1pt;
+    color: #5C6B7C;
+    border-left: 2px solid #C7AD80;
+    padding: 4px 8px;
+    background: #FAF9F6;
+    margin: 5px 0 8px;
+  }
+  .roadmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
+  .rm-col { border: 1px solid #DDD9CE; border-top: 2px solid #101C2B; padding: 7px 9px; font-size: 7.4pt; }
+  .rm-col .rm-h { font-size: 7.2pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #825D1F; margin-bottom: 3px; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="masthead">
+  <div class="eyebrow">NightOwl Intelligence · Executive Decision Memorandum · v1.1</div>
+  <h1>Zippto Night Owl — Strategic Viability &amp; Capital Allocation</h1>
+  <div class="meta-grid">
+    <div>TO<strong>Executive Leadership &amp; Board</strong></div>
+    <div>FROM<strong>Office of the CFO</strong></div>
+    <div>DATE<strong>23 December 2026</strong></div>
+    <div>SCOPE<strong>28 Sep – 22 Nov 2026 IST (56 Nights)</strong></div>
+  </div>
+</div>
+
+<div class="verdict-box">
+  <div class="label">Recommended Management Action</div>
+  <div class="headline">Selective Continue &amp; Restructure — Immediately Discontinue Unconditional Free Delivery</div>
+  <p style="margin:0; font-size:8.1pt; color:#26384A;">
+    Night demand is established (29,343 delivered orders; 16.89% share), and <strong>86.40%</strong> of night orders generate positive contribution before fixed store costs. However, fixed dark-store costs (₹20,60,800) create a <strong>−₹6,31,513</strong> contribution deficit, and unconditional free delivery destroys <strong>₹12.48/assigned user</strong> in variable contribution. Do <strong>not</strong> expand yet — and do <strong>not</strong> close all 16 stores blindly before verifying avoidable fixed costs.
+  </p>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi">
+    <div class="k-lbl">Night CM (After Fixed, A)</div>
+    <div class="k-val neg">−₹6.32 L</div>
+    <div class="k-sub">−₹21.52/ord · <span style="white-space:nowrap;">B: −₹7.15L</span> · <span style="white-space:nowrap;">C: −₹10.11L</span></div>
+  </div>
+  <div class="kpi">
+    <div class="k-lbl">Operating Density vs. BE</div>
+    <div class="k-val">32.75 / night</div>
+    <div class="k-sub">BE: 47.22 cont. · 48 target</div>
+  </div>
+  <div class="kpi">
+    <div class="k-lbl">Free-Delivery Δ (42k ITT)</div>
+    <div class="k-val neg">−₹12.48 / user</div>
+    <div class="k-sub">Orders +14.85% · Conv Holm p=0.5503</div>
+  </div>
+  <div class="kpi">
+    <div class="k-lbl">Night vs. Day AOV</div>
+    <div class="k-val">₹475.08</div>
+    <div class="k-sub">Day: ₹575.30 (−17.4%) · Rider ₹58 vs ₹34–42</div>
+  </div>
+</div>
+
+<h2><span class="num-tag">01</span>Financial Viability Bridge (Post-Launch Night, Scenario A)</h2>
+<div style="border:1px solid #DDD9CE; padding:6px 8px 2px; margin-bottom:6px;">
+  <svg viewBox="0 0 540 178" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:Inter,Arial,sans-serif;"><line x1="48" y1="121.1" x2="528" y2="121.1" stroke="#101C2B" stroke-width="0.9"/><line x1="48" y1="133.8" x2="528" y2="133.8" stroke="#E7E4DC" stroke-width="0.6"/><text x="43" y="136.8" text-anchor="end" font-size="8" fill="#5C6B7C">₹-5L</text><line x1="48" y1="121.1" x2="528" y2="121.1" stroke="#E7E4DC" stroke-width="0.6"/><text x="43" y="124.1" text-anchor="end" font-size="8" fill="#5C6B7C">₹0</text><line x1="48" y1="95.7" x2="528" y2="95.7" stroke="#E7E4DC" stroke-width="0.6"/><text x="43" y="98.7" text-anchor="end" font-size="8" fill="#5C6B7C">₹10L</text><line x1="48" y1="70.3" x2="528" y2="70.3" stroke="#E7E4DC" stroke-width="0.6"/><text x="43" y="73.3" text-anchor="end" font-size="8" fill="#5C6B7C">₹20L</text><line x1="48" y1="44.9" x2="528" y2="44.9" stroke="#E7E4DC" stroke-width="0.6"/><text x="43" y="47.9" text-anchor="end" font-size="8" fill="#5C6B7C">₹30L</text><rect x="65.6" y="36.3" width="44.8" height="84.8" fill="#101C2B"/><text x="88.0" y="32.3" text-anchor="middle" font-size="7.8" font-weight="600" fill="#101C2B">₹33.37 L</text><text x="88.0" y="166" text-anchor="middle" font-size="7.8" fill="#26384A">Net Rev (A)</text><rect x="145.6" y="36.3" width="44.8" height="43.3" fill="#B34040"/><text x="168.0" y="32.3" text-anchor="middle" font-size="7.8" font-weight="600" fill="#B34040">−₹17.02 L</text><text x="168.0" y="166" text-anchor="middle" font-size="7.8" fill="#26384A">Rider Cost</text><rect x="225.6" y="79.6" width="44.8" height="5.2" fill="#B34040"/><text x="248.0" y="75.6" text-anchor="middle" font-size="7.8" font-weight="600" fill="#B34040">−₹2.05 L</text><text x="248.0" y="166" text-anchor="middle" font-size="7.8" fill="#26384A">Packaging</text><rect x="305.6" y="84.8" width="44.8" height="36.3" fill="#101C2B"/><text x="328.0" y="80.8" text-anchor="middle" font-size="7.8" font-weight="600" fill="#101C2B">₹14.29 L</text><text x="328.0" y="166" text-anchor="middle" font-size="7.8" fill="#26384A">Pre-Store CM</text><rect x="385.6" y="84.8" width="44.8" height="52.4" fill="#B34040"/><text x="408.0" y="80.8" text-anchor="middle" font-size="7.8" font-weight="600" fill="#B34040">−₹20.61 L</text><text x="408.0" y="166" text-anchor="middle" font-size="7.8" fill="#26384A">Fixed Store</text><rect x="465.6" y="121.1" width="44.8" height="16.1" fill="#B34040"/><text x="488.0" y="147.2" text-anchor="middle" font-size="7.8" font-weight="600" fill="#B34040">−₹6.32 L</text><text x="488.0" y="166" text-anchor="middle" font-size="7.8" fill="#26384A">Post-Fixed CM</text></svg>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Financial Statement Line (Scenario A)</th>
+      <th class="num">Night Total</th>
+      <th class="num">Night / Ord</th>
+      <th class="num">Day Total</th>
+      <th class="num">Day / Ord</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Delivered Orders (cleaned base: 3,16,981 16-wk)</td><td class="num">29,343</td><td class="num">—</td><td class="num">1,44,383</td><td class="num">—</td></tr>
+    <tr><td>Gross GMV (Merchandise Value — NOT company revenue)</td><td class="num">₹1,39,40,154</td><td class="num">₹475.08</td><td class="num">₹8,30,63,651</td><td class="num">₹575.30</td></tr>
+    <tr><td>Less: Linked Refunds (parent-order cohort)</td><td class="num neg">−₹3,78,998</td><td class="num neg">−₹12.92</td><td class="num neg">−₹15,03,783</td><td class="num neg">−₹10.42</td></tr>
+    <tr class="hl"><td>Official Net Revenue (0.22 × (GMV − disc) + fee)</td><td class="num">₹33,36,582</td><td class="num">₹113.71</td><td class="num">₹2,00,67,265</td><td class="num">₹138.99</td></tr>
+    <tr><td>Variable Costs (Rider + ₹7 Packaging)</td><td class="num neg">−₹19,07,295</td><td class="num neg">−₹65.00</td><td class="num neg">−₹60,36,951</td><td class="num neg">−₹41.81</td></tr>
+    <tr class="hl"><td>Contribution Before Fixed Dark-Store Costs</td><td class="num pos">+₹14,29,287</td><td class="num pos">+₹48.71</td><td class="num pos">+₹1,40,30,314</td><td class="num pos">+₹97.17</td></tr>
+    <tr><td>Fixed Night Store Costs (896 store-nights × ₹2,300)</td><td class="num neg">−₹20,60,800</td><td class="num neg">−₹70.23</td><td class="num">₹0</td><td class="num">₹0.00</td></tr>
+    <tr class="hl"><td>Contribution After Fixed Store Costs</td><td class="num neg">−₹6,31,513</td><td class="num neg">−₹21.52</td><td class="num pos">+₹1,40,30,314</td><td class="num pos">+₹97.17</td></tr>
+  </tbody>
+</table>
+
+<div class="note">
+  <strong>Accounting boundary &amp; operational nuance:</strong> Contribution margin excludes corporate overhead, marketing, technology, and taxes — it is <em>not</em> company-wide net profit. Only <strong>141/896 (15.7%)</strong> store-nights are contribution-positive. Night <strong>80.31%</strong> on-time attainment uses a looser <strong>15-min SLA</strong> (vs. 10-min day); actual night delivery averages <strong>12.51 min vs. 9.12 min day</strong> (+3.39 min slower).
+</div>
+
+<!-- PAGE 2 -->
+<div class="page-break"></div>
+
+<h2><span class="num-tag">02</span>Regional Capital Allocation (4 Markets · 16 Night-Enabled Stores)</h2>
+<div style="border:1px solid #DDD9CE; padding:6px 8px; margin-bottom:6px;">
+  <svg viewBox="0 0 540 126" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:Inter,Arial,sans-serif;"><text x="96" y="10" font-size="7.5" font-weight="600" fill="#5C6B7C" letter-spacing="0.6">TOTAL NIGHT CONTRIBUTION (SCENARIO A)</text><text x="415" y="10" font-size="7.5" font-weight="600" fill="#5C6B7C" letter-spacing="0.6">CM / ORDER</text><text x="482" y="10" font-size="7.5" font-weight="600" fill="#5C6B7C" letter-spacing="0.6">DENSITY</text><text x="88" y="31" text-anchor="end" font-size="8.6" font-weight="600" fill="#101C2B">Gurugram</text><rect x="96" y="21" width="240.0" height="14" fill="#B34040" opacity="0.88"/><text x="341.0" y="31" font-size="8" font-weight="600" fill="#B34040">−₹2,65,380</text><text x="415" y="31" font-size="8.2" font-weight="600" fill="#B34040">−₹50.65</text><text x="482" y="31" font-size="8.2" fill="#26384A">23.39/nt</text><text x="88" y="57" text-anchor="end" font-size="8.6" font-weight="600" fill="#101C2B">Hyderabad</text><rect x="96" y="47" width="238.7" height="14" fill="#B34040" opacity="0.88"/><text x="339.7" y="57" font-size="8" font-weight="600" fill="#B34040">−₹2,63,896</text><text x="415" y="57" font-size="8.2" font-weight="600" fill="#B34040">−₹52.14</text><text x="482" y="57" font-size="8.2" fill="#26384A">22.59/nt</text><text x="88" y="83" text-anchor="end" font-size="8.6" font-weight="600" fill="#101C2B">Mumbai</text><rect x="96" y="73" width="76.3" height="14" fill="#B34040" opacity="0.88"/><text x="177.3" y="83" font-size="8" font-weight="600" fill="#B34040">−₹84,422</text><text x="415" y="83" font-size="8.2" font-weight="600" fill="#B34040">−₹9.41</text><text x="482" y="83" font-size="8.2" fill="#26384A">40.06/nt</text><text x="88" y="109" text-anchor="end" font-size="8.6" font-weight="600" fill="#101C2B">Bengaluru</text><rect x="96" y="99" width="16.1" height="14" fill="#B34040" opacity="0.88"/><text x="117.1" y="109" font-size="8" font-weight="600" fill="#B34040">−₹17,816</text><text x="415" y="109" font-size="8.2" font-weight="600" fill="#B34040">−₹1.77</text><text x="482" y="109" font-size="8.2" fill="#26384A">44.96/nt</text></svg>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>City</th>
+      <th class="num">Orders</th>
+      <th class="num">AOV</th>
+      <th class="num">Pre-Store</th>
+      <th class="num">Post-Fixed (A)</th>
+      <th class="num">Post-Fixed (B)</th>
+      <th class="num">CM / Ord</th>
+      <th class="num">Density / BE</th>
+      <th>Recommended Strategy</th>
+    </tr>
+  </thead>
+  <tbody><tr>
+          <td class="bold">Gurugram</td>
+          <td class="num">5,239</td>
+          <td class="num">₹471.39</td>
+          <td class="num pos">+₹2.50 L</td>
+          <td class="num neg">−₹2,65,380</td>
+          <td class="num neg">−₹2,80,222</td>
+          <td class="num neg">−₹50.65</td>
+          <td class="num">23.39 / 48.23</td>
+          <td>Restructure &amp; Conditional Review</td>
+        </tr><tr>
+          <td class="bold">Hyderabad</td>
+          <td class="num">5,061</td>
+          <td class="num">₹478.21</td>
+          <td class="num pos">+₹2.51 L</td>
+          <td class="num neg">−₹2,63,896</td>
+          <td class="num neg">−₹2,76,700</td>
+          <td class="num neg">−₹52.14</td>
+          <td class="num">22.59 / 46.32</td>
+          <td>Restructure &amp; Conditional Review</td>
+        </tr><tr>
+          <td class="bold">Mumbai</td>
+          <td class="num">8,973</td>
+          <td class="num">₹472.94</td>
+          <td class="num pos">+₹4.31 L</td>
+          <td class="num neg">−₹84,422</td>
+          <td class="num neg">−₹1,10,718</td>
+          <td class="num neg">−₹9.41</td>
+          <td class="num">40.06 / 47.91</td>
+          <td>Selective Continue &amp; Restructure</td>
+        </tr><tr>
+          <td class="bold">Bengaluru</td>
+          <td class="num">10,070</td>
+          <td class="num">₹477.32</td>
+          <td class="num pos">+₹4.97 L</td>
+          <td class="num neg">−₹17,816</td>
+          <td class="num neg">−₹47,253</td>
+          <td class="num neg">−₹1.77</td>
+          <td class="num">44.96 / 46.57</td>
+          <td>Selective Continue &amp; Optimize</td>
+        </tr></tbody>
+</table>
+
+<p style="font-size:7.6pt; color:#26384A;">
+  <strong>Deficit concentration:</strong> <strong>Gurugram</strong> drives the largest <em>total</em> deficit (−₹2,65,380; 42.0% of combined city loss), whereas <strong>Hyderabad</strong> posts the worst <em>per-order</em> contribution (−₹52.14/ord). Together they represent <strong>83.8%</strong> of total city night deficit. Only 1 of 16 stores (<strong>SBEN01</strong>, +₹637) achieved positive Scenario A contribution. Fixed-cost avoidability must be verified before closing any hub.
+</p>
+
+<h2><span class="num-tag">03</span>Free-Delivery Experiment Verdict (EXP-NIGHT-FD-2026 · N = 42,000 ITT)</h2>
+<div class="two-col">
+  <div style="border:1px solid #DDD9CE; padding:8px 10px;">
+    <div style="font-size:6.8pt; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#5C6B7C; margin-bottom:4px;">Validated ITT Outcomes (Control 20,902 vs. Treat 21,098)</div>
+    <table style="margin:0;">
+      <tr><td>Night Orders / User</td><td class="num pos">+14.85%</td><td class="num">p = 1.661e-10</td></tr>
+      <tr><td>Night Conversion Δ</td><td class="num">+0.35 pp</td><td class="num">Holm p = 0.5503</td></tr>
+      <tr><td>Variable CM Δ / User (A)</td><td class="num neg">−₹12.48</td><td class="num">p = 5.503e-48</td></tr>
+      <tr><td>Variable CM Δ / User (B / C)</td><td class="num neg">−₹12.73 / −₹13.64</td><td class="num">All sig. (−)</td></tr>
+      <tr><td>Day Orders / User</td><td class="num">+0.033</td><td class="num">Holm p = 0.550</td></tr>
+      <tr><td>Fee Foregone / Incr. Order</td><td class="num neg">₹168.29</td><td class="num">Static ratio</td></tr>
+    </table>
+  </div>
+  <div style="border:1px solid #DDD9CE; border-left:2.5px solid #B34040; padding:8px 10px; background:#F9EDED;">
+    <div style="font-size:6.8pt; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#8F2E2E; margin-bottom:3px;">Executive Verdict &amp; Integrity Caveats</div>
+    <p style="font-size:7.6pt; margin-bottom:4px;"><strong>Verdict: Do not scale unconditional free delivery.</strong> Subsidizing ₹25 across existing night buyers lifts frequency (+14.85%) without statistically significant conversion expansion and erodes pre-store contribution.</p>
+    <ul style="font-size:7.2pt; margin:0; padding-left:13px; color:#26384A;">
+      <li>SRM p=0.339 (assumed 50:50), |SMD| &lt; 0.03, 0 fee violations.</li>
+      <li>Exact randomization mechanism is <strong>undocumented</strong>; causality depends on assignment validity.</li>
+      <li>Counterfactual 42k rollout delta vs. all-control: <strong>−₹5,24,050</strong> pre-store CM (not realized experiment loss).</li>
+    </ul>
+  </div>
+</div>
+
+<h2><span class="num-tag">04</span>Break-Even &amp; Static Scenario Comparison (Python Simulator Engine)</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Scenario (Static · Not Causal Forecast)</th>
+      <th class="num">Ord/SN</th>
+      <th class="num">Basket</th>
+      <th class="num">Fee</th>
+      <th class="num">Rider</th>
+      <th class="num">Fixed/SN</th>
+      <th class="num">Post-Fixed CM</th>
+      <th class="num">BE (Cont./Targ.)</th>
+    </tr>
+  </thead>
+  <tbody><tr class="hl">
+          <td>S0 — Observed Baseline (A)</td>
+          <td class="num">32.75</td>
+          <td class="num">₹475</td>
+          <td class="num">₹11.58</td>
+          <td class="num">₹58</td>
+          <td class="num">₹2300</td>
+          <td class="num neg">−₹6,31,513</td>
+          <td class="num">47.22 / 48</td>
+        </tr><tr class="">
+          <td>S0-B — Baseline Refund Sensitivity (B)</td>
+          <td class="num">32.75</td>
+          <td class="num">₹475</td>
+          <td class="num">₹11.58</td>
+          <td class="num">₹58</td>
+          <td class="num">₹2300</td>
+          <td class="num neg">−₹7,14,893</td>
+          <td class="num">50.14 / 51</td>
+        </tr><tr class="">
+          <td>S0-C — Baseline Full Refund Stress (C)</td>
+          <td class="num">32.75</td>
+          <td class="num">₹475</td>
+          <td class="num">₹11.58</td>
+          <td class="num">₹58</td>
+          <td class="num">₹2300</td>
+          <td class="num neg">−₹10,10,512</td>
+          <td class="num">64.26 / 65</td>
+        </tr><tr class="">
+          <td>S1 — Paid Delivery Only (₹25 Fee)</td>
+          <td class="num">32.75</td>
+          <td class="num">₹475</td>
+          <td class="num">₹25.00</td>
+          <td class="num">₹58</td>
+          <td class="num">₹2300</td>
+          <td class="num neg">−₹2,37,663</td>
+          <td class="num">37.02 / 38</td>
+        </tr><tr class="">
+          <td>S2 — Density Lift (+25% Volume)</td>
+          <td class="num">40.94</td>
+          <td class="num">₹475</td>
+          <td class="num">₹11.58</td>
+          <td class="num">₹58</td>
+          <td class="num">₹2300</td>
+          <td class="num neg">−₹2,74,192</td>
+          <td class="num">47.22 / 48</td>
+        </tr><tr class="">
+          <td>S4 — Rider Cost Optimization (₹50)</td>
+          <td class="num">32.75</td>
+          <td class="num">₹475</td>
+          <td class="num">₹11.58</td>
+          <td class="num">₹50</td>
+          <td class="num">₹2300</td>
+          <td class="num neg">−₹3,96,769</td>
+          <td class="num">40.56 / 41</td>
+        </tr><tr class="">
+          <td>S6 — Conservative Combined</td>
+          <td class="num">36.02</td>
+          <td class="num">₹510</td>
+          <td class="num">₹18.00</td>
+          <td class="num">₹58</td>
+          <td class="num">₹2300</td>
+          <td class="num neg">−₹33,295</td>
+          <td class="num">36.62 / 37</td>
+        </tr><tr class="hl">
+          <td>S7 — Intermediate Restructure</td>
+          <td class="num">37.66</td>
+          <td class="num">₹540</td>
+          <td class="num">₹20.00</td>
+          <td class="num">₹54</td>
+          <td class="num">₹2100</td>
+          <td class="num pos">+₹6,63,244</td>
+          <td class="num">27.85 / 28</td>
+        </tr><tr class="">
+          <td>S8 — Ambitious Viability Target</td>
+          <td class="num">40.94</td>
+          <td class="num">₹575</td>
+          <td class="num">₹25.00</td>
+          <td class="num">₹50</td>
+          <td class="num">₹1800</td>
+          <td class="num pos">+₹17,65,870</td>
+          <td class="num">19.54 / 20</td>
+        </tr></tbody>
+</table>
+
+<p style="font-size:7.2pt; color:#5C6B7C;">
+  Zero demand elasticity is assumed for fee changes above. S7 reaches positive contribution only by combining pricing, basket, density, rider, and avoidable fixed-cost levers — no single realistic lever alone achieves viability across all 16 stores.
+</p>
+
+<!-- PAGE 3 -->
+<div class="page-break"></div>
+
+<h2><span class="num-tag">05</span>Proposed Next Experiment &amp; 30-60-90 Day Execution Roadmap</h2>
+<div class="two-col" style="margin-bottom:8px;">
+  <div style="border:1px solid #DDD9CE; padding:8px 10px;">
+    <div style="font-size:6.8pt; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#825D1F; margin-bottom:3px;">Proposed Follow-Up RCT (Not Yet Executed)</div>
+    <ul style="font-size:7.15pt; margin:0; padding-left:13px;">
+      <li><strong>Arms (No ₹0 Arm):</strong> Control (₹25 paid) vs. T1 (conditional free ≥ ₹550–₹600 hypothesis) vs. T2 (₹10–₹15 flat fee hypothesis).</li>
+      <li><strong>Primary Outcome &amp; Rule:</strong> Night pre-store variable CM / user (superiority vs. ₹25 control, Bonferroni α=0.025/comp.; <em>no Δ_NI margin approved yet</em>).</li>
+      <li><strong>3-Arm Sizing (80% per-comp., full SD):</strong> ₹10 CM MDE: <strong>1,531/arm</strong> unadj. / <strong>1,854/arm</strong> Bonf. (5,562 tot.); ₹5 CM MDE: <strong>6,123/arm</strong> / <strong>7,415/arm</strong> (22,245 tot.); 0.05 ord MDE: <strong>13,346/arm</strong> / <strong>16,162/arm</strong> (48,486 tot. — exceeds 42k).</li>
+      <li><strong>Guardrails:</strong> Refund GMV ≤ 2.72%, SLA ≥ 80% (15m), delivery ≤ 13.0 min, 4–8 weekly cycles; 97.5% CI spanning ₹0 = inconclusive.</li>
+    </ul>
+  </div>
+  <div style="border:1px solid #DDD9CE; padding:8px 10px;">
+    <div style="font-size:6.8pt; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#101C2B; margin-bottom:3px;">Management Expansion Gates</div>
+    <ul style="font-size:7.15pt; margin:0; padding-left:13px;">
+      <li><strong>Market Gate:</strong> Period-matched post-fixed CM ≥ ₹0 across both Scenario A and simplified Scenario B refund bases.</li>
+      <li><strong>Policy Gate:</strong> Follow-up RCT demonstrates superiority vs. ₹25 paid control (or beats a pre-registered Δ_NI margin approved by Finance).</li>
+      <li><strong>Cost Gate:</strong> Written Finance verification distinguishing avoidable vs. unavoidable night dark-store costs.</li>
+      <li><strong>Audit Gate:</strong> Weekly SLA (15m), actual minutes, and refund incidence tracked alongside CM (not company net profit).</li>
+    </ul>
+  </div>
+</div>
+
+<div class="roadmap">
+  <div class="rm-col">
+    <div class="rm-h">Days 1–30 · Stabilize &amp; Audit</div>
+    <ul style="padding-left:12px; margin:0;">
+      <li>Retire unconditional free delivery (<strong>Finance / Product</strong>).</li>
+      <li>Verify avoidable store costs across all 16 stores (<strong>Finance / Ops</strong>).</li>
+      <li>Deploy weekly KPI scorecard (<strong>Data</strong>).</li>
+      <li>Finalize RCT power &amp; pre-registration (<strong>Data / Product</strong>).</li>
+    </ul>
+  </div>
+  <div class="rm-col">
+    <div class="rm-h">Days 31–60 · Test &amp; Optimize</div>
+    <ul style="padding-left:12px; margin:0;">
+      <li>Run controlled paid vs. basket-threshold RCT (<strong>Growth / Data</strong>).</li>
+      <li>Pilot hub consolidation in Gurugram / Hyderabad only if avoidable cost exceeds pre-store CM (<strong>Ops</strong>).</li>
+      <li>Evaluate rider batching to test ₹50–₹54 target (<strong>Ops</strong>).</li>
+    </ul>
+  </div>
+  <div class="rm-col">
+    <div class="rm-h">Days 61–90 · Gate &amp; Allocate</div>
+    <ul style="padding-left:12px; margin:0;">
+      <li>Read out RCT economics w/ Holm adjustment (<strong>Data / Finance</strong>).</li>
+      <li>Scale Bengaluru &amp; Mumbai only if ≥ ₹0 CM (<strong>CFO</strong>).</li>
+      <li>Pause or permanently restructure deficit hubs lacking viable path (<strong>Leadership</strong>).</li>
+    </ul>
+  </div>
+</div>
+
+<h2><span class="num-tag">06</span>Management KPI Scorecard (Derived Thresholds — No Fabricated Benchmarks)</h2>
+<table>
+  <thead>
+    <tr>
+      <th>KPI</th>
+      <th>Observed Baseline</th>
+      <th>Proposed Target / Gate</th>
+      <th>Cadence</th>
+      <th>Owner</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class='bold'>Night Contribution After Fixed Costs</td><td>−₹6,31,513 (8 wks, Scen A)</td><td>≥ ₹0 (breakeven gate before expansion; period-matched)</td><td>Weekly</td><td>Finance</td></tr><tr><td class='bold'>Contribution per Night Order</td><td>−₹21.52</td><td>≥ ₹0.00 / order</td><td>Weekly</td><td>Finance</td></tr><tr><td class='bold'>Variable CM per Assigned Customer (ITT)</td><td>Ctrl ₹40.30 vs. Treat ₹27.82 (Δ −₹12.48)</td><td>Superiority vs. ₹25 control (or pre-agreed Δ_NI margin)</td><td>Experiment End / Bi-weekly</td><td>Data &amp; Experimentation</td></tr><tr><td class='bold'>Orders per Store-Night (Density)</td><td>32.75 (overall; 22.59–44.96 city range)</td><td>≥ 48 orders (current economics ceil BE)</td><td>Daily / Weekly</td><td>Operations &amp; Growth</td></tr><tr><td class='bold'>Night Average Order Value (Gross GMV)</td><td>₹475.08 (vs. day ₹575.30)</td><td>≥ ₹572.90 standalone BE (or ₹540 w/ ₹20 fee)</td><td>Weekly</td><td>Product &amp; Growth</td></tr><tr><td class='bold'>Delivery Fee Realization</td><td>₹11.58 (control ₹25 / free ₹0)</td><td>≥ ₹18–₹20 (proposed test range)</td><td>Weekly</td><td>Finance &amp; Product</td></tr><tr><td class='bold'>Rider Cost per Night Order</td><td>₹58.00 (flat 00–03 IST)</td><td>≤ ₹50–₹54 via batching audit (conditional)</td><td>Weekly</td><td>Operations</td></tr><tr><td class='bold'>Night Refund Incidence (%)</td><td>4.62% (vs. day 2.99%)</td><td>Guardrail: ≤ 4.62% (no worsening during tests)</td><td>Weekly</td><td>Operations</td></tr><tr><td class='bold'>Night Refunded GMV Rate (%)</td><td>2.72% (vs. day 1.81%)</td><td>≤ 2.00% directional reduction goal</td><td>Weekly</td><td>Operations &amp; Finance</td></tr><tr><td class='bold'>Night SLA Attainment (%)</td><td>80.31% (15m target)</td><td>Guardrail: ≥ 80% during hub/pricing tests</td><td>Daily / Weekly</td><td>Operations</td></tr><tr><td class='bold'>Actual Night Delivery Duration</td><td>12.51 min (vs. day 9.12 min)</td><td>Guardrail: ≤ 13.0 min mean</td><td>Daily / Weekly</td><td>Operations</td></tr><tr><td class='bold'>Night Window Repeat Rate (%)</td><td>85.72% (7,687/8,968)</td><td>Monitor ≥ 80% during fee changes (not LT retention)</td><td>Bi-weekly</td><td>Growth &amp; Product</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="num-tag">07</span>Key Risks, Limitations &amp; Evidence Traceability</h2>
+<p style="font-size:7.35pt; color:#26384A;">
+  <strong>Key Limitations:</strong> (1) Randomization mechanism undocumented; (2) 8-week post-launch window excludes long-term retention &amp; seasonality; (3) Refund accounting against discounts unspecified (A vs B vs C sensitivity shown); (4) Fixed-cost avoidability unverified; (5) Price elasticity outside ₹0 vs. ₹25 untested; (6) Contribution excludes corporate overhead, tech, marketing, and tax. Full claim-to-evidence register (11 entries) and technical appendix are maintained in <code>reports/cfo_evidence_register.csv</code>, <code>reports/cfo_memo_appendix.md</code>, and DuckDB table <code>business_questions_answers</code> (12/12 PASS; 9/9 raw SHA-256 verified unchanged).
+</p>
+
+</body>
+</html>

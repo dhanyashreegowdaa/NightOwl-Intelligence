@@ -1,0 +1,31 @@
+criterion,criterion_label,base_weight_pct,tested_weight_pct,winner_id,winner_label,winner_score,rank_changed
+base_cm_after,Post-Fixed Contribution (Base),30.0,0.0,fixed_cost_reduction,Fixed-Cost Reduction,82.06,FALSE
+base_cm_after,Post-Fixed Contribution (Base),30.0,15.0,fixed_cost_reduction,Fixed-Cost Reduction,84.75,FALSE
+base_cm_after,Post-Fixed Contribution (Base),30.0,30.0,fixed_cost_reduction,Fixed-Cost Reduction,87.44,FALSE
+base_cm_after,Post-Fixed Contribution (Base),30.0,50.0,fixed_cost_reduction,Fixed-Cost Reduction,91.03,FALSE
+base_cm_after,Post-Fixed Contribution (Base),30.0,70.0,fixed_cost_reduction,Fixed-Cost Reduction,94.62,FALSE
+downside_worst_case_cm,Worst-Case Stress CM,25.0,0.0,balanced_multi_lever,Balanced Multi-Lever,85.9,TRUE
+downside_worst_case_cm,Worst-Case Stress CM,25.0,15.0,balanced_multi_lever,Balanced Multi-Lever,85.85,TRUE
+downside_worst_case_cm,Worst-Case Stress CM,25.0,30.0,fixed_cost_reduction,Fixed-Cost Reduction,88.28,FALSE
+downside_worst_case_cm,Worst-Case Stress CM,25.0,50.0,fixed_cost_reduction,Fixed-Cost Reduction,91.63,FALSE
+downside_worst_case_cm,Worst-Case Stress CM,25.0,70.0,fixed_cost_reduction,Fixed-Cost Reduction,94.98,FALSE
+intervention_feasibility,Operational Simplicity (Low Intervention),10.0,0.0,fixed_cost_reduction,Fixed-Cost Reduction,93.75,FALSE
+intervention_feasibility,Operational Simplicity (Low Intervention),10.0,15.0,balanced_multi_lever,Balanced Multi-Lever,85.89,TRUE
+intervention_feasibility,Operational Simplicity (Low Intervention),10.0,30.0,balanced_multi_lever,Balanced Multi-Lever,86.15,TRUE
+intervention_feasibility,Operational Simplicity (Low Intervention),10.0,50.0,balanced_multi_lever,Balanced Multi-Lever,86.49,TRUE
+intervention_feasibility,Operational Simplicity (Low Intervention),10.0,70.0,balanced_multi_lever,Balanced Multi-Lever,86.83,TRUE
+stress_survival,Stress-Test Survival Count,15.0,0.0,fixed_cost_reduction,Fixed-Cost Reduction,85.23,FALSE
+stress_survival,Stress-Test Survival Count,15.0,15.0,fixed_cost_reduction,Fixed-Cost Reduction,87.44,FALSE
+stress_survival,Stress-Test Survival Count,15.0,30.0,fixed_cost_reduction,Fixed-Cost Reduction,89.66,FALSE
+stress_survival,Stress-Test Survival Count,15.0,50.0,fixed_cost_reduction,Fixed-Cost Reduction,92.61,FALSE
+stress_survival,Stress-Test Survival Count,15.0,70.0,fixed_cost_reduction,Fixed-Cost Reduction,95.57,FALSE
+geographic_coverage,Geographic / Order Coverage,5.0,0.0,fixed_cost_reduction,Fixed-Cost Reduction,86.78,FALSE
+geographic_coverage,Geographic / Order Coverage,5.0,15.0,fixed_cost_reduction,Fixed-Cost Reduction,88.77,FALSE
+geographic_coverage,Geographic / Order Coverage,5.0,30.0,fixed_cost_reduction,Fixed-Cost Reduction,90.75,FALSE
+geographic_coverage,Geographic / Order Coverage,5.0,50.0,fixed_cost_reduction,Fixed-Cost Reduction,93.39,FALSE
+geographic_coverage,Geographic / Order Coverage,5.0,70.0,fixed_cost_reduction,Fixed-Cost Reduction,96.03,FALSE
+refund_resilience,Refund Downside Resilience,15.0,0.0,balanced_multi_lever,Balanced Multi-Lever,94.25,TRUE
+refund_resilience,Refund Downside Resilience,15.0,15.0,fixed_cost_reduction,Fixed-Cost Reduction,87.44,FALSE
+refund_resilience,Refund Downside Resilience,15.0,30.0,fixed_cost_reduction,Fixed-Cost Reduction,83.05,FALSE
+refund_resilience,Refund Downside Resilience,15.0,50.0,fixed_cost_reduction,Fixed-Cost Reduction,77.18,FALSE
+refund_resilience,Refund Downside Resilience,15.0,70.0,selective_10_hubs,Selective 10 Hubs (70% Avoidable Fixed),77.39,TRUE

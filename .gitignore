@@ -6,16 +6,24 @@ ENV/
 
 # Raw datasets — excluded from Git until redistribution permissions are confirmed
 data/raw/
-# Generated processed datasets
+# Generated processed datasets and local analytical warehouse
 data/processed/
+*.duckdb
+*.duckdb.wal
+*.parquet
 
 # Secrets and local credentials
 .env
 .env.*
+!.env.example
 *.pem
 *.key
 *.pfx
+*.p12
+*.jks
 credentials.json
+secrets.json
+secrets.toml
 .streamlit/secrets.toml
 
 # Python caches and build artifacts
@@ -34,9 +42,14 @@ build/
 .coverage
 htmlcov/
 
-# Notebooks and logs
+# Notebooks, logs, and temporary files
 .ipynb_checkpoints/
 *.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.tmp
+*.bak
 
 # OS and IDE files
 .DS_Store
@@ -44,3 +57,12 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# Node.js dependencies and frontend caches/build artifacts
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/.vite/
+.vite/
+*.tsbuildinfo

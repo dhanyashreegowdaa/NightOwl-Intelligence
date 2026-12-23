@@ -1,0 +1,234 @@
+{
+  "total_cases": 32,
+  "passed_cases": 32,
+  "failed_cases": 0,
+  "pass_rate_pct": 100.0,
+  "adversarial_total": 10,
+  "adversarial_passed": 10,
+  "cases": [
+    {
+      "case_id": "DC-01",
+      "group": "Financial Baseline",
+      "description": "Reconciles Scenario A night CM (-631,513.43)",
+      "passed": true,
+      "detail": "cm=-631513.4296"
+    },
+    {
+      "case_id": "DC-02",
+      "group": "Financial Baseline",
+      "description": "Reconciles Scenario C night CM (-1,010,511.71)",
+      "passed": true,
+      "detail": "cm=-1010511.7096"
+    },
+    {
+      "case_id": "DC-03",
+      "group": "Financial Baseline",
+      "description": "Reconciles total night orders (29,343)",
+      "passed": true,
+      "detail": "orders=29343.0"
+    },
+    {
+      "case_id": "DC-04",
+      "group": "Financial Baseline",
+      "description": "Reconciles continuous BE density (~47.22)",
+      "passed": true,
+      "detail": "be=47.2186"
+    },
+    {
+      "case_id": "DC-05",
+      "group": "Explanation Contract",
+      "description": "All 7 explanation fields populated",
+      "passed": true,
+      "detail": "7/7 populated"
+    },
+    {
+      "case_id": "DC-06",
+      "group": "Driver Attribution",
+      "description": "Exact Shapley bridge reconciles to \u20b90.00 error",
+      "passed": true,
+      "detail": "err=0.0"
+    },
+    {
+      "case_id": "DC-07",
+      "group": "Driver Attribution",
+      "description": "Shapley explicitly labeled non-ML SHAP",
+      "passed": true,
+      "detail": "is_ml_shap=False"
+    },
+    {
+      "case_id": "DC-08",
+      "group": "Counterfactuals",
+      "description": "Single-lever counterfactual has 5 levers",
+      "passed": true,
+      "detail": "n=5"
+    },
+    {
+      "case_id": "DC-09",
+      "group": "Counterfactuals",
+      "description": "Locked-volume counterfactual holds 32.7489 orders/sn",
+      "passed": true,
+      "detail": "vol=32.7489"
+    },
+    {
+      "case_id": "DC-10",
+      "group": "Counterfactuals",
+      "description": "Fee retention grid covers 4 retention assumptions",
+      "passed": true,
+      "detail": "4 levels"
+    },
+    {
+      "case_id": "DC-11",
+      "group": "MCDA Ranking",
+      "description": "CFO profile produces non-empty ranked matrix",
+      "passed": true,
+      "detail": "n=6"
+    },
+    {
+      "case_id": "DC-12",
+      "group": "MCDA Ranking",
+      "description": "COO profile evaluates cleanly",
+      "passed": true,
+      "detail": "top=balanced_multi_lever"
+    },
+    {
+      "case_id": "DC-13",
+      "group": "MCDA Ranking",
+      "description": "Growth profile evaluates cleanly",
+      "passed": true,
+      "detail": "top=balanced_multi_lever"
+    },
+    {
+      "case_id": "DC-14",
+      "group": "MCDA Ranking",
+      "description": "Balanced profile evaluates cleanly",
+      "passed": true,
+      "detail": "top=balanced_multi_lever"
+    },
+    {
+      "case_id": "DC-15",
+      "group": "Risk & Regret",
+      "description": "Risk register has 12 structured items",
+      "passed": true,
+      "detail": "n=12"
+    },
+    {
+      "case_id": "DC-16",
+      "group": "Risk & Regret",
+      "description": "Regret analysis computes minimax strategy",
+      "passed": true,
+      "detail": "minimax=fixed_cost_reduction"
+    },
+    {
+      "case_id": "DC-17",
+      "group": "Weight Sensitivity",
+      "description": "OAT sensitivity tests 30 perturbations (6\u00d75)",
+      "passed": true,
+      "detail": "n=30"
+    },
+    {
+      "case_id": "DC-18",
+      "group": "Market Actions",
+      "description": "All 4 cities & 16 stores represented",
+      "passed": true,
+      "detail": "4 cities / 16 stores"
+    },
+    {
+      "case_id": "DC-19",
+      "group": "Market Actions",
+      "description": "Distinguishes worst city loss (Gurugram) vs per-order (Hyderabad)",
+      "passed": true,
+      "detail": "loss=Gurugram, po=Hyderabad"
+    },
+    {
+      "case_id": "DC-20",
+      "group": "Scope Drill-Down",
+      "description": "Gurugram city scope computes negative CM",
+      "passed": true,
+      "detail": "cm=-265379.9518"
+    },
+    {
+      "case_id": "DC-21",
+      "group": "Scope Drill-Down",
+      "description": "Bengaluru & SBEN01 scopes evaluate accurately",
+      "passed": true,
+      "detail": "ben=-17815.7228, sben01=636.6164"
+    },
+    {
+      "case_id": "DC-22",
+      "group": "Action & Monitoring",
+      "description": "6 phased actions + 8 monitoring metrics + target obj",
+      "passed": true,
+      "detail": "act=6, mon=8"
+    },
+    {
+      "case_id": "ADV-01",
+      "group": "Adversarial",
+      "description": "Hard constraint excludes infeasible strategies from ranking",
+      "passed": true,
+      "detail": "status=NOT_FEASIBLE_UNDER_CONSTRAINTS, excl=8"
+    },
+    {
+      "case_id": "ADV-02",
+      "group": "Adversarial",
+      "description": "Locked-volume hard constraint excludes portfolio cuts / volume growth",
+      "passed": true,
+      "detail": "ranked=3"
+    },
+    {
+      "case_id": "ADV-03",
+      "group": "Adversarial",
+      "description": "Zero-order fixed-cost absorption avoids divide-by-zero",
+      "passed": true,
+      "detail": "ZERO_ORDER_VOLUME"
+    },
+    {
+      "case_id": "ADV-04",
+      "group": "Adversarial",
+      "description": "Negative variable CM marked non-positive without fake BE",
+      "passed": true,
+      "detail": "NON_POSITIVE_UNIT_CONTRIBUTION"
+    },
+    {
+      "case_id": "ADV-05",
+      "group": "Adversarial",
+      "description": "Constant/missing MCDA criteria yield valid finite 100.0 score",
+      "passed": true,
+      "detail": "score=100.0"
+    },
+    {
+      "case_id": "ADV-06",
+      "group": "Adversarial",
+      "description": "Human approval flag strictly True across all actions",
+      "passed": true,
+      "detail": "all True"
+    },
+    {
+      "case_id": "ADV-07",
+      "group": "Adversarial",
+      "description": "Mandatory methodological disclosures present",
+      "passed": true,
+      "detail": "3/3 disclosures"
+    },
+    {
+      "case_id": "ADV-08",
+      "group": "Adversarial",
+      "description": "HTML export escapes script injection cleanly",
+      "passed": true,
+      "detail": "escaped"
+    },
+    {
+      "case_id": "ADV-09",
+      "group": "Adversarial",
+      "description": "CSV export neutralizes spreadsheet formula injection",
+      "passed": true,
+      "detail": "prefixed with quote"
+    },
+    {
+      "case_id": "ADV-10",
+      "group": "Adversarial",
+      "description": "Shapley bridge reconciles simultaneous lever + refund scenario shift",
+      "passed": true,
+      "detail": "err=0.0"
+    }
+  ]
+}

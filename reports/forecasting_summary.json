@@ -1,0 +1,165 @@
+{
+  "pipeline_status": "SUCCESS",
+  "random_seed": 20261122,
+  "data_origin": "2026-11-22",
+  "historical_rows": 896,
+  "historical_stores": 16,
+  "historical_nights": 56,
+  "historical_total_orders": 29343,
+  "selected_model": "gbr_pooled",
+  "selected_model_label": "Pooled Gradient Boosting",
+  "selected_model_family": "Tree ML",
+  "selected_model_description": "Deterministic shallow HistGradientBoostingRegressor (depth 3, L2=5) pooled across stores with recursive lags.",
+  "selection_criterion": "Lowest 7-day WAPE on chronological validation split (final 14-night holdout strictly unseen during selection).",
+  "split_metadata": {
+    "validation_window": "2026-10-19 to 2026-11-08",
+    "holdout_window": "2026-11-09 to 2026-11-22",
+    "cutoff_date": "2026-11-22",
+    "n_validation_nights": 21,
+    "n_holdout_nights": 14,
+    "interval_method": "Empirical validation-set residual quantiles (10/90 & 2.5/97.5); lower bounds clipped at 0. Approximate / exploratory due to 56-night sample."
+  },
+  "holdout_coverage_80_pct": 83.93,
+  "holdout_coverage_95_pct": 93.3,
+  "validation_7d": {
+    "mae": 4.7,
+    "rmse": 5.87,
+    "wape_pct": 14.73,
+    "bias": 0.48
+  },
+  "holdout_7d": {
+    "mae": 4.61,
+    "rmse": 5.96,
+    "wape_pct": 14.53,
+    "bias": 0.58
+  },
+  "holdout_14d": {
+    "mae": 4.56,
+    "rmse": 5.9,
+    "wape_pct": 14.39,
+    "bias": 0.78
+  },
+  "city_holdout_7d": {
+    "Bengaluru": {
+      "n": 56,
+      "mae": 5.6506911291117055,
+      "rmse": 7.212459477668211,
+      "wape_pct": 13.201447777649374,
+      "bias": 0.8316235328419195
+    },
+    "Gurugram": {
+      "n": 56,
+      "mae": 3.351691726207828,
+      "rmse": 4.321485283596707,
+      "wape_pct": 14.652204267575204,
+      "bias": 0.17625036623034834
+    },
+    "Hyderabad": {
+      "n": 56,
+      "mae": 3.7627801352672434,
+      "rmse": 4.433781518029183,
+      "wape_pct": 17.443351620444176,
+      "bias": 0.7514572841593977
+    },
+    "Mumbai": {
+      "n": 56,
+      "mae": 5.6752945597216256,
+      "rmse": 7.177682985754168,
+      "wape_pct": 14.322509929896846,
+      "bias": 0.5650145544116325
+    }
+  },
+  "forecast_7d_overall_a": {
+    "level": "overall",
+    "entity_id": "ALL_NIGHT_STORES",
+    "city": "All 4 Markets",
+    "horizon_days": 7,
+    "refund_scenario": "A",
+    "operating_store_nights": 112,
+    "hist_density_per_sn": 32.75,
+    "forecast_density_per_sn": 31.76,
+    "forecast_lo80_density": 23.56,
+    "forecast_hi80_density": 39.07,
+    "forecast_orders_total": 3556.7,
+    "gross_gmv_inr": 1689605.52,
+    "net_revenue_inr": 404410.96,
+    "variable_costs_inr": 231190.18,
+    "fixed_costs_inr": 257600.0,
+    "cm_before_fixed_inr": 173220.77,
+    "cm_after_fixed_inr": -84379.23,
+    "cm_per_order_inr": -23.72,
+    "be_orders_continuous": 47.23,
+    "be_orders_rounded": 48,
+    "density_gap_to_be": -15.47,
+    "risk_classification": "BELOW_BREAK_EVEN"
+  },
+  "forecast_14d_overall_a": {
+    "level": "overall",
+    "entity_id": "ALL_NIGHT_STORES",
+    "city": "All 4 Markets",
+    "horizon_days": 14,
+    "refund_scenario": "A",
+    "operating_store_nights": 224,
+    "hist_density_per_sn": 32.75,
+    "forecast_density_per_sn": 31.82,
+    "forecast_lo80_density": 23.62,
+    "forecast_hi80_density": 39.13,
+    "forecast_orders_total": 7127.4,
+    "gross_gmv_inr": 3385800.46,
+    "net_revenue_inr": 810392.47,
+    "variable_costs_inr": 463280.8,
+    "fixed_costs_inr": 515200.0,
+    "cm_before_fixed_inr": 347111.66,
+    "cm_after_fixed_inr": -168088.34,
+    "cm_per_order_inr": -23.58,
+    "be_orders_continuous": 47.23,
+    "be_orders_rounded": 48,
+    "density_gap_to_be": -15.41,
+    "risk_classification": "BELOW_BREAK_EVEN"
+  },
+  "model_metadata": {
+    "historical_mean": {
+      "label": "Historical Mean (Baseline)",
+      "family": "Baseline",
+      "description": "Per-store arithmetic mean of all observed post-launch nights up to the forecast origin."
+    },
+    "moving_avg_7": {
+      "label": "7-Night Moving Average",
+      "family": "Baseline",
+      "description": "Per-store mean of the 7 most recent nights available at forecast origin (recursive for h > 1)."
+    },
+    "seasonal_naive_7": {
+      "label": "Seasonal Naive (t\u22127)",
+      "family": "Baseline",
+      "description": "Uses the same store's observed demand from 7 nights prior (recursive for h > 7)."
+    },
+    "dow_mean": {
+      "label": "Day-of-Week Mean",
+      "family": "Baseline",
+      "description": "Per-store historical mean by weekday (Mon\u2013Sun), falling back to store mean if unseen."
+    },
+    "exp_smoothing": {
+      "label": "Simple Exponential Smoothing",
+      "family": "Statistical",
+      "description": "Per-store level-only exponential smoothing (\u03b1 = 0.25) weighting recent nights higher."
+    },
+    "ridge_pooled": {
+      "label": "Pooled Ridge Regression",
+      "family": "Linear ML",
+      "description": "Regularized regression (\u03b1 = 10) pooled across 16 stores with store/DOW effects and past-only lags."
+    },
+    "gbr_pooled": {
+      "label": "Pooled Gradient Boosting",
+      "family": "Tree ML",
+      "description": "Deterministic shallow HistGradientBoostingRegressor (depth 3, L2=5) pooled across stores with recursive lags."
+    }
+  },
+  "limitations": [
+    "Only 8 weeks (56 nights) of post-launch night observations exist \u2014 long-term seasonality and holidays are unobservable.",
+    "Forecasts are historical-origin projections starting 2026-11-23 IST (not live operational forecasts).",
+    "Empirical residual quantile intervals are approximate / exploratory given the short calibration window.",
+    "City and overall aggregate intervals use aggregate validation residuals rather than summed store endpoints.",
+    "Conditional contribution projections assume observed post-launch unit economics remain constant; future pricing elasticity is untested.",
+    "Contribution margin excludes corporate overhead, marketing, technology, and taxes \u2014 not company-wide net profit."
+  ]
+}

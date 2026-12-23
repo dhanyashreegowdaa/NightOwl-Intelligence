@@ -1,0 +1,32 @@
+section,item,metric,value,detail
+waterfall,Gross Goods Margin (22% × GMV),INR,3066833.94,base
+waterfall,Discount Margin Drag (22% × Disc.),INR,-69977.37,delta
+waterfall,Delivery Fee Revenue,INR,339725.0,delta
+waterfall,Refund Assumption (Scen A),INR,-0.0,delta
+waterfall,Net Revenue,INR,3336581.57,subtotal
+waterfall,Last-Mile Rider Costs,INR,-1701894.0,delta
+waterfall,Packaging Costs (₹7/ord),INR,-205401.0,delta
+waterfall,Contribution Before Fixed Costs,INR,1429286.57,subtotal
+waterfall,Night Store Fixed Costs,INR,-2060800.0,delta
+waterfall,Contribution After Fixed Costs,INR,-631513.43,total
+local_sensitivity_10pct,Average Basket GMV,INR delta (+10%),306683.39,unit=+₹10/order: 64554.6
+local_sensitivity_10pct,Fixed Store Cost / sn,INR delta (+10%),-206080.0,unit=+₹100/sn: -89600.0
+local_sensitivity_10pct,Rider Cost per Order,INR delta (+10%),-170189.4,unit=+₹5/order: -146715.0
+local_sensitivity_10pct,Order Density (orders/sn),INR delta (+10%),142928.66,unit=+1 order/sn: 43643.83
+local_sensitivity_10pct,Delivery Fee,INR delta (+10%),33972.5,unit=+₹5/order: 146715.0
+local_sensitivity_10pct,Discount per Order,INR delta (+10%),-6997.74,unit=+₹5/order: -32277.3
+shapley_bridge,Order Density,INR attribution,0.0,0.0%
+shapley_bridge,Average Basket GMV,INR attribution,0.0,0.0%
+shapley_bridge,Delivery Fee,INR attribution,0.0,0.0%
+shapley_bridge,Discount per Order,INR attribution,0.0,0.0%
+shapley_bridge,Rider Cost / Order,INR attribution,0.0,0.0%
+shapley_bridge,Fixed Cost / Store-Night,INR attribution,631513.43,100.0%
+gbr_perm_importance,roll_mean_7,delta_MAE,6.5795,std=0.6113
+gbr_perm_importance,city,delta_MAE,0.1567,std=0.0866
+gbr_perm_importance,lag_1,delta_MAE,0.0609,std=0.0358
+gbr_perm_importance,lag_7,delta_MAE,0.0502,std=0.0403
+gbr_perm_importance,roll_std_7,delta_MAE,0.0227,std=0.0349
+gbr_perm_importance,dow,delta_MAE,0.0077,std=0.0317
+gbr_perm_importance,is_weekend,delta_MAE,0.0,std=0.0
+gbr_perm_importance,day_index,delta_MAE,0.0,std=0.0
+gbr_perm_importance,store_id,delta_MAE,-0.0035,std=0.046
