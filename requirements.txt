@@ -1,0 +1,19 @@
+# NightOwl Intelligence — pinned dependencies verified in local .venv (Python 3.14.0)
+# Core data engineering & analytics
+duckdb==2.0.1
+numpy==2.5.5
+pandas==3.1.2
+pyarrow==26.0.1
+tzdata==2026.6
+
+# Statistics & experimentation
+scikit-learn==1.10.0
+scipy==1.18.1
+statsmodels==0.15.0
+
+# Visualization & dashboard (for later phases)
+plotly==7.2.0
+streamlit==1.69.0
+
+# Testing
+pytest==9.2.0

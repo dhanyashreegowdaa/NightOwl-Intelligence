@@ -1,0 +1,1779 @@
+{
+  "file_manifest": {
+    "orders.csv": {
+      "exists": true,
+      "size_bytes": 36922116,
+      "sha256": "edc4f4fe34450a0651fdc2e34a60a2aca5d440c7de36e5461391f58b191b643a"
+    },
+    "customers.csv": {
+      "exists": true,
+      "size_bytes": 1172579,
+      "sha256": "27f8a912c85715843d158ba13d9fd1bff4f69c5de262e88b216a5da3da02323a"
+    },
+    "stores.csv": {
+      "exists": true,
+      "size_bytes": 628,
+      "sha256": "1cb786716e2d85a68eefa7f1b2af90df827f821b33f6dbe6423703759534adfc"
+    },
+    "riders.csv": {
+      "exists": true,
+      "size_bytes": 4094,
+      "sha256": "08f1467ad0ae74ebe0b993a83b5646badde1343a4dbf73bbf1af531f36f2bfa9"
+    },
+    "experiment_assignment.csv": {
+      "exists": true,
+      "size_bytes": 1260629,
+      "sha256": "93f293de82d980d78f0d2a9793a25604db3c3939819ba5575467c3433e50a721"
+    },
+    "cost_rider_by_hour.csv": {
+      "exists": true,
+      "size_bytes": 208,
+      "sha256": "4f8ba6517b8b0ee5b9c973fd2251528237cc6de68f49ccd79a35f2b010ec9340"
+    },
+    "cost_sheet.json": {
+      "exists": true,
+      "size_bytes": 324,
+      "sha256": "fc6edd8559a59e517c8d1db386a632f9e3e6b2519b9c3c671a541ebe90a920e7"
+    },
+    "questions.md": {
+      "exists": true,
+      "size_bytes": 1811,
+      "sha256": "182127572eda790da460d73f006decd3d777f2bfa7633bf92853fa56c13bb916"
+    },
+    "README.md": {
+      "exists": true,
+      "size_bytes": 810,
+      "sha256": "a26302af0458a483b89f3dcfd8d970adb097de0d5f43f3168236ec2bae2c2107"
+    }
+  },
+  "cost_sheet": {
+    "gross_margin_on_goods": 0.22,
+    "packaging_cost_per_order": 7.0,
+    "night_store_cost_per_store_per_night_inr": 2300.0,
+    "notes": "Net revenue = 22% of (GMV - discount) + delivery fee. Night store cost applies to night-enabled stores for every night (00:00-04:00 IST) since launch, spread over that store-night's orders."
+  },
+  "table_profiles": {
+    "orders.csv": {
+      "file": "orders.csv",
+      "file_size_bytes": 36922116,
+      "sha256": "edc4f4fe34450a0651fdc2e34a60a2aca5d440c7de36e5461391f58b191b643a",
+      "row_count": 340249,
+      "column_count": 15,
+      "exact_duplicate_extra_rows": 1133,
+      "exact_duplicate_all_involved_rows": 2266,
+      "columns": [
+        {
+          "column": "order_id",
+          "duckdb_inferred_type": "VARCHAR",
+          "empty_or_null_count": 0,
+          "empty_or_null_pct": 0.0,
+          "whitespace_only_count": 0,
+          "leading_or_trailing_ws_count": 0,
+          "unique_count_incl_empty": 336547,
+          "unique_count_non_empty": 336547,
+          "sample_values": [
+            "O0070731",
+            "O0281663",
+            "O0129039",
+            "O0012332",
+            "O0007271"
+          ]
+        },
+        {
+          "column": "customer_id",
+          "duckdb_inferred_type": "VARCHAR",
+          "empty_or_null_count": 0,
+          "empty_or_null_pct": 0.0,
+          "whitespace_only_count": 0,
+          "leading_or_trailing_ws_count": 0,
+          "unique_count_incl_empty": 40403,
+          "unique_count_non_empty": 40403,
+          "sample_values": [
+            "C035633",
+            "C000552",
+            "C001505",
+            "C028320",
+            "C016718"
+          ]
+        },
+        {
+          "column": "store_id",
+          "duckdb_inferred_type": "VARCHAR",
+          "empty_or_null_count": 0,
+          "empty_or_null_pct": 0.0,
+          "whitespace_only_count": 0,
+          "leading_or_trailing_ws_count": 0,
+          "unique_count_incl_empty": 28,
+          "unique_count_non_empty": 28,
+          "sample_values": [
+            "SGUR06",
+            "SMUM04",
+            "SBEN04",
+            "SBEN02",
+            "SBEN00"
+          ]
+        },
+        {
+          "column": "rider_id",
+          "duckdb_inferred_type": "VARCHAR",
+          "empty_or_null_count": 0,
+          "empty_or_null_pct": 0.0,
+          "whitespace_only_count": 0,
+          "leading_or_trailing_ws_count": 0,
+          "unique_count_incl_empty": 240,
+          "unique_count_non_empty": 240,
+          "sample_values": [
+            "RGUR039",
+            "RMUM037",
+            "RBEN045",
+            "RBEN015",
+            "RBEN038"
+          ]
+        },
+        {
+          "column": "city",
+          "duckdb_inferred_type": "VARCHAR",
+          "empty_or_null_count": 0,
+          "empty_or_null_pct": 0.0,
+          "whitespace_only_count": 0,
+          "leading_or_trailing_ws_count": 20665,
+          "unique_count_incl_empty": 13,
+          "unique_count_non_empty": 13,
+          "sample_values": [
+            "Gurugram",
+            "mumbai",
+            "Bengaluru",
+            "bengaluru ",
+            "Mumbai"
+          ],
+          "value_counts": {
+            "Bengaluru": 80300,
+            "Mumbai": 72839,
+            "Gurugram": 42640,
+            "Hyderabad": 42111,
+            "Bombay": 15687,
+            "mumbai": 15577,
+            "bengaluru ": 11624,
+            "Bangalore": 11578,
+            "BLR": 11501,
+            "Gurgaon": 9228,
+            "gurugram": 9088,
+            "hyderabad ": 9041,
+            "Hyd": 9035
+          }
+        },
+        {
+          "column": "created_at",
+          "duckdb_inferred_type": "TIMESTAMP WITH TIME ZONE",
+          "empty_or_null_count": 0,
+          "empty_or_null_pct": 0.0,
+          "whitespace_only_count": 0,
+          "leading_or_trailing_ws_count": 0,
+          "unique_count_incl_empty": 333070,
+          "unique_count_non_empty": 333070,
+          "sample_values": [
+            "2026-08-24T13:17:47Z",
+            "2026-11-10 18:02:19",
+            "2026-09-22 07:25:16",
+            "2026-08-04 12:01:43",
+            "2026-08-09 14:55:58"
+          ]
+        },
+        {
+          "column": "source_system",
+          "duckdb_inferred_type": "VARCHAR",
+          "empty_or_null_count": 0,
+          "empty_or_null_pct": 0.0,
+          "whitespace_only_count": 0,
+          "leading_or_trailing_ws_count": 0,
+          "unique_count_incl_empty": 2,
+          "unique_count_non_empty": 2,
+          "sample_values": [
+            "legacy_pos",
+            "app"
+          ],
+          "value_counts": {
+            "app": 238025,
+            "legacy_pos": 102224
+          }
+        },
+        {
+          "column": "status",
+          "duckdb_inferred_type": "VARCHAR",
+          "empty_or_null_count": 0,
+          "empty_or_null_pct": 0.0,
+          "whitespace_only_count": 0,
+          "leading_or_trailing_ws_count": 0,
+          "unique_count_incl_empty": 3,
+          "unique_count_non_empty": 3,
+          "sample_values": [
+            "DELIVERED",
+            "REFUNDED",
+            "CANCELLED"
+          ],
+          "value_counts": {
+            "DELIVERED": 321328,
+            "REFUNDED": 10128,
+            "CANCELLED": 8793
+          }
+        },
+        {
+          "column": "gmv",
+          "duckdb_inferred_type": "DOUBLE",
+          "empty_or_null_count": 0,
+          "empty_or_null_pct": 0.0,
+          "whitespace_only_count": 0,
+          "leading_or_trailing_ws_count": 0,
+          "unique_count_incl_empty": 105242,
+          "unique_count_non_empty": 105242,
+          "sample_values": [
+            "675.72",
+            "491.49",
+            "953.03",
+            "881.92",
+            "668.43"
+          ]
+        },
+        {
+          "column": "discount",
+          "duckdb_inferred_type": "DOUBLE",
+          "empty_or_null_count": 0,
+          "empty_or_null_pct": 0.0,
+          "whitespace_only_count": 0,
+          "leading_or_trailing_ws_count": 0,
+          "unique_count_incl_empty": 5120,
+          "unique_count_non_empty": 5120,
+          "sample_values": [
+            "0.0",
+            "66.98",
+            "37.76",
+            "75.0",
+            "55.77"
+          ]
+        },
+        {
+          "column": "delivery_fee",
+          "duckdb_inferred_type": "DOUBLE",
+          "empty_or_null_count": 0,
+          "empty_or_null_pct": 0.0,
+          "whitespace_only_count": 0,
+          "leading_or_trailing_ws_count": 0,
+          "unique_count_incl_empty": 3,
+          "unique_count_non_empty": 3,
+          "sample_values": [
+            "15.0",
+            "25.0",
+            "0.0"
+          ],
+          "value_counts": {
+            "15.0": 299102,
+            "0.0": 26806,
+            "25.0": 14341
+          }
+        },
+        {
+          "column": "promo_code",
+          "duckdb_inferred_type": "VARCHAR",
+          "empty_or_null_count": 280899,
+          "empty_or_null_pct": 82.5569,
+          "whitespace_only_count": 0,
+          "leading_or_trailing_ws_count": 0,
+          "unique_count_incl_empty": 3,
+          "unique_count_non_empty": 2,
+          "sample_values": [
+            "SAVE15",
+            "NIGHT15"
+          ],
+          "value_counts": {
+            "": 280899,
+            "SAVE15": 53726,
+            "NIGHT15": 5624
+          }
+        },
+        {
+          "column": "promised_minutes",
+          "duckdb_inferred_type": "BIGINT",
+          "empty_or_null_count": 0,
+          "empty_or_null_pct": 0.0,
+          "whitespace_only_count": 0,
+          "leading_or_trailing_ws_count": 0,
+          "unique_count_incl_empty": 2,
+          "unique_count_non_empty": 2,
+          "sample_values": [
+            "10",
+            "15"
+          ],
+          "value_counts": {
+            "10": 307854,
+            "15": 32395
+          }
+        },
+        {
+          "column": "delivered_minutes",
+          "duckdb_inferred_type": "DOUBLE",
+          "empty_or_null_count": 18921,
+          "empty_or_null_pct": 5.5609,
+          "whitespace_only_count": 0,
+          "leading_or_trailing_ws_count": 0,
+          "unique_count_incl_empty": 25,
+          "unique_count_non_empty": 24,
+          "sample_values": [
+            "13.0",
+            "9.0",
+            "10.0",
+            "7.0",
+            "6.0"
+          ]
+        },
+        {
+          "column": "is_test",
+          "duckdb_inferred_type": "BOOLEAN",
+          "empty_or_null_count": 0,
+          "empty_or_null_pct": 0.0,
+          "whitespace_only_count": 0,
+          "leading_or_trailing_ws_count": 0,
+          "unique_count_incl_empty": 2,
+          "unique_count_non_empty": 2,
+          "sample_values": [
+            "False",
+            "True"
+          ],
+          "value_counts": {
+            "False": 339332,
+            "True": 917
+          }
+        }
+      ]
+    },
+    "customers.csv": {
+      "file": "customers.csv",
+      "file_size_bytes": 1172579,
+      "sha256": "27f8a912c85715843d158ba13d9fd1bff4f69c5de262e88b216a5da3da02323a",
+      "row_count": 42000,
+      "column_count": 3,
+      "exact_duplicate_extra_rows": 0,
+      "exact_duplicate_all_involved_rows": 0,
+      "columns": [
+        {
+          "column": "customer_id",
+          "duckdb_inferred_type": "VARCHAR",
+          "empty_or_null_count": 0,
+          "empty_or_null_pct": 0.0,
+          "whitespace_only_count": 0,
+          "leading_or_trailing_ws_count": 0,
+          "unique_count_incl_empty": 42000,
+          "unique_count_non_empty": 42000,
+          "sample_values": [
+            "C000000",
+            "C000001",
+            "C000002",
+            "C000003",
+            "C000004"
+          ]
+        },
+        {
+          "column": "city",
+          "duckdb_inferred_type": "VARCHAR",
+          "empty_or_null_count": 0,
+          "empty_or_null_pct": 0.0,
+          "whitespace_only_count": 0,
+          "leading_or_trailing_ws_count": 0,
+          "unique_count_incl_empty": 4,
+          "unique_count_non_empty": 4,
+          "sample_values": [
+            "Bengaluru",
+            "Mumbai",
+            "Gurugram",
+            "Hyderabad"
+          ],
+          "value_counts": {
+            "Bengaluru": 14374,
+            "Mumbai": 12641,
+            "Gurugram": 7527,
+            "Hyderabad": 7458
+          }
+        },
+        {
+          "column": "signup_date",
+          "duckdb_inferred_type": "DATE",
+          "empty_or_null_count": 0,
+          "empty_or_null_pct": 0.0,
+          "whitespace_only_count": 0,
+          "leading_or_trailing_ws_count": 0,
+          "unique_count_incl_empty": 400,
+          "unique_count_non_empty": 400,
+          "sample_values": [
+            "2026-04-28",
+            "2026-02-14",
+            "2026-07-30",
+            "2026-06-20",
+            "2025-09-30"
+          ]
+        }
+      ]
+    },
+    "stores.csv": {
+      "file": "stores.csv",
+      "file_size_bytes": 628,
+      "sha256": "1cb786716e2d85a68eefa7f1b2af90df827f821b33f6dbe6423703759534adfc",
+      "row_count": 28,
+      "column_count": 3,
+      "exact_duplicate_extra_rows": 0,
+      "exact_duplicate_all_involved_rows": 0,
+      "columns": [
+        {
+          "column": "store_id",
+          "duckdb_inferred_type": "VARCHAR",
+          "empty_or_null_count": 0,
+          "empty_or_null_pct": 0.0,
+          "whitespace_only_count": 0,
+          "leading_or_trailing_ws_count": 0,
+          "unique_count_incl_empty": 28,
+          "unique_count_non_empty": 28,
+          "sample_values": [
+            "SBEN00",
+            "SBEN01",
+            "SBEN02",
+            "SBEN03",
+            "SBEN04"
+          ]
+        },
+        {
+          "column": "city",
+          "duckdb_inferred_type": "VARCHAR",
+          "empty_or_null_count": 0,
+          "empty_or_null_pct": 0.0,
+          "whitespace_only_count": 0,
+          "leading_or_trailing_ws_count": 0,
+          "unique_count_incl_empty": 4,
+          "unique_count_non_empty": 4,
+          "sample_values": [
+            "Bengaluru",
+            "Mumbai",
+            "Gurugram",
+            "Hyderabad"
+          ],
+          "value_counts": {
+            "Bengaluru": 7,
+            "Mumbai": 7,
+            "Gurugram": 7,
+            "Hyderabad": 7
+          }
+        },
+        {
+          "column": "night_enabled",
+          "duckdb_inferred_type": "BOOLEAN",
+          "empty_or_null_count": 0,
+          "empty_or_null_pct": 0.0,
+          "whitespace_only_count": 0,
+          "leading_or_trailing_ws_count": 0,
+          "unique_count_incl_empty": 2,
+          "unique_count_non_empty": 2,
+          "sample_values": [
+            "True",
+            "False"
+          ],
+          "value_counts": {
+            "True": 16,
+            "False": 12
+          }
+        }
+      ]
+    },
+    "riders.csv": {
+      "file": "riders.csv",
+      "file_size_bytes": 4094,
+      "sha256": "08f1467ad0ae74ebe0b993a83b5646badde1343a4dbf73bbf1af531f36f2bfa9",
+      "row_count": 240,
+      "column_count": 2,
+      "exact_duplicate_extra_rows": 0,
+      "exact_duplicate_all_involved_rows": 0,
+      "columns": [
+        {
+          "column": "rider_id",
+          "duckdb_inferred_type": "VARCHAR",
+          "empty_or_null_count": 0,
+          "empty_or_null_pct": 0.0,
+          "whitespace_only_count": 0,
+          "leading_or_trailing_ws_count": 0,
+          "unique_count_incl_empty": 240,
+          "unique_count_non_empty": 240,
+          "sample_values": [
+            "RBEN000",
+            "RBEN001",
+            "RBEN002",
+            "RBEN003",
+            "RBEN004"
+          ]
+        },
+        {
+          "column": "city",
+          "duckdb_inferred_type": "VARCHAR",
+          "empty_or_null_count": 0,
+          "empty_or_null_pct": 0.0,
+          "whitespace_only_count": 0,
+          "leading_or_trailing_ws_count": 0,
+          "unique_count_incl_empty": 4,
+          "unique_count_non_empty": 4,
+          "sample_values": [
+            "Bengaluru",
+            "Mumbai",
+            "Gurugram",
+            "Hyderabad"
+          ],
+          "value_counts": {
+            "Bengaluru": 60,
+            "Mumbai": 60,
+            "Gurugram": 60,
+            "Hyderabad": 60
+          }
+        }
+      ]
+    },
+    "experiment_assignment.csv": {
+      "file": "experiment_assignment.csv",
+      "file_size_bytes": 1260629,
+      "sha256": "93f293de82d980d78f0d2a9793a25604db3c3939819ba5575467c3433e50a721",
+      "row_count": 42000,
+      "column_count": 3,
+      "exact_duplicate_extra_rows": 0,
+      "exact_duplicate_all_involved_rows": 0,
+      "columns": [
+        {
+          "column": "customer_id",
+          "duckdb_inferred_type": "VARCHAR",
+          "empty_or_null_count": 0,
+          "empty_or_null_pct": 0.0,
+          "whitespace_only_count": 0,
+          "leading_or_trailing_ws_count": 0,
+          "unique_count_incl_empty": 42000,
+          "unique_count_non_empty": 42000,
+          "sample_values": [
+            "C000000",
+            "C000001",
+            "C000002",
+            "C000003",
+            "C000004"
+          ]
+        },
+        {
+          "column": "experiment_group",
+          "duckdb_inferred_type": "VARCHAR",
+          "empty_or_null_count": 0,
+          "empty_or_null_pct": 0.0,
+          "whitespace_only_count": 0,
+          "leading_or_trailing_ws_count": 0,
+          "unique_count_incl_empty": 2,
+          "unique_count_non_empty": 2,
+          "sample_values": [
+            "control",
+            "free_delivery"
+          ],
+          "value_counts": {
+            "free_delivery": 21098,
+            "control": 20902
+          }
+        },
+        {
+          "column": "assigned_at",
+          "duckdb_inferred_type": "DATE",
+          "empty_or_null_count": 0,
+          "empty_or_null_pct": 0.0,
+          "whitespace_only_count": 0,
+          "leading_or_trailing_ws_count": 0,
+          "unique_count_incl_empty": 1,
+          "unique_count_non_empty": 1,
+          "sample_values": [
+            "2026-09-28"
+          ],
+          "value_counts": {
+            "2026-09-28": 42000
+          }
+        }
+      ]
+    },
+    "cost_rider_by_hour.csv": {
+      "file": "cost_rider_by_hour.csv",
+      "file_size_bytes": 208,
+      "sha256": "4f8ba6517b8b0ee5b9c973fd2251528237cc6de68f49ccd79a35f2b010ec9340",
+      "row_count": 24,
+      "column_count": 2,
+      "exact_duplicate_extra_rows": 0,
+      "exact_duplicate_all_involved_rows": 0,
+      "columns": [
+        {
+          "column": "hour",
+          "duckdb_inferred_type": "BIGINT",
+          "empty_or_null_count": 0,
+          "empty_or_null_pct": 0.0,
+          "whitespace_only_count": 0,
+          "leading_or_trailing_ws_count": 0,
+          "unique_count_incl_empty": 24,
+          "unique_count_non_empty": 24,
+          "sample_values": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        },
+        {
+          "column": "rider_cost_per_order",
+          "duckdb_inferred_type": "DOUBLE",
+          "empty_or_null_count": 0,
+          "empty_or_null_pct": 0.0,
+          "whitespace_only_count": 0,
+          "leading_or_trailing_ws_count": 0,
+          "unique_count_incl_empty": 3,
+          "unique_count_non_empty": 3,
+          "sample_values": [
+            "58.0",
+            "42.0",
+            "34.0"
+          ],
+          "value_counts": {
+            "34.0": 16,
+            "58.0": 4,
+            "42.0": 4
+          }
+        }
+      ]
+    }
+  },
+  "numeric_profiles": {
+    "orders.csv": {
+      "gmv": {
+        "non_null_count": 340249,
+        "missing_count": 0,
+        "unparseable_non_empty": 0,
+        "min": -3166.67,
+        "p01": -373.6308,
+        "p05": 197.598,
+        "p25": 362.63,
+        "median": 501.25,
+        "mean": 538.1031,
+        "std": 311.4557,
+        "p75": 685.78,
+        "p95": 1070.112,
+        "p99": 1464.2616,
+        "max": 4088.4,
+        "iqr": 323.15,
+        "iqr_lower_fence": -122.095,
+        "iqr_upper_fence": 1170.505,
+        "iqr_outlier_low_count": 8998,
+        "iqr_outlier_high_count": 11154
+      },
+      "discount": {
+        "non_null_count": 340249,
+        "missing_count": 0,
+        "unparseable_non_empty": 0,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "mean": 11.3471,
+        "std": 25.3376,
+        "p75": 0.0,
+        "p95": 75.0,
+        "p99": 75.0,
+        "max": 75.0,
+        "iqr": 0.0,
+        "iqr_lower_fence": 0.0,
+        "iqr_upper_fence": 0.0,
+        "iqr_outlier_low_count": 0,
+        "iqr_outlier_high_count": 59350
+      },
+      "delivery_fee": {
+        "non_null_count": 340249,
+        "missing_count": 0,
+        "unparseable_non_empty": 0,
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 15.0,
+        "median": 15.0,
+        "mean": 14.2397,
+        "std": 4.622,
+        "p75": 15.0,
+        "p95": 15.0,
+        "p99": 25.0,
+        "max": 25.0,
+        "iqr": 0.0,
+        "iqr_lower_fence": 15.0,
+        "iqr_upper_fence": 15.0,
+        "iqr_outlier_low_count": 26806,
+        "iqr_outlier_high_count": 14341
+      },
+      "promised_minutes": {
+        "non_null_count": 340249,
+        "missing_count": 0,
+        "unparseable_non_empty": 0,
+        "min": 10.0,
+        "p01": 10.0,
+        "p05": 10.0,
+        "p25": 10.0,
+        "median": 10.0,
+        "mean": 10.476,
+        "std": 1.4675,
+        "p75": 10.0,
+        "p95": 15.0,
+        "p99": 15.0,
+        "max": 15.0,
+        "iqr": 0.0,
+        "iqr_lower_fence": 10.0,
+        "iqr_upper_fence": 10.0,
+        "iqr_outlier_low_count": 0,
+        "iqr_outlier_high_count": 32395
+      },
+      "delivered_minutes": {
+        "non_null_count": 321328,
+        "missing_count": 18921,
+        "unparseable_non_empty": 0,
+        "min": 4.0,
+        "p01": 4.0,
+        "p05": 4.0,
+        "p25": 7.0,
+        "median": 9.0,
+        "mean": 9.436,
+        "std": 3.4469,
+        "p75": 12.0,
+        "p95": 15.0,
+        "p99": 18.0,
+        "max": 27.0,
+        "iqr": 5.0,
+        "iqr_lower_fence": -0.5,
+        "iqr_upper_fence": 19.5,
+        "iqr_outlier_low_count": 0,
+        "iqr_outlier_high_count": 1072
+      }
+    },
+    "cost_rider_by_hour.csv": {
+      "hour": {
+        "non_null_count": 24,
+        "missing_count": 0,
+        "unparseable_non_empty": 0,
+        "min": 0.0,
+        "p01": 0.23,
+        "p05": 1.15,
+        "p25": 5.75,
+        "median": 11.5,
+        "mean": 11.5,
+        "std": 7.0711,
+        "p75": 17.25,
+        "p95": 21.85,
+        "p99": 22.77,
+        "max": 23.0,
+        "iqr": 11.5,
+        "iqr_lower_fence": -11.5,
+        "iqr_upper_fence": 34.5,
+        "iqr_outlier_low_count": 0,
+        "iqr_outlier_high_count": 0
+      },
+      "rider_cost_per_order": {
+        "non_null_count": 24,
+        "missing_count": 0,
+        "unparseable_non_empty": 0,
+        "min": 34.0,
+        "p01": 34.0,
+        "p05": 34.0,
+        "p25": 34.0,
+        "median": 34.0,
+        "mean": 39.3333,
+        "std": 9.0346,
+        "p75": 42.0,
+        "p95": 58.0,
+        "p99": 58.0,
+        "max": 58.0,
+        "iqr": 8.0,
+        "iqr_lower_fence": 22.0,
+        "iqr_upper_fence": 54.0,
+        "iqr_outlier_low_count": 0,
+        "iqr_outlier_high_count": 4
+      }
+    }
+  },
+  "dq_01_duplicates": {
+    "exact_dup_extra_rows": 1133,
+    "exact_dup_all_involved_rows": 2266,
+    "exact_dup_unique_order_ids": 1133,
+    "exact_dup_group_sizes": {
+      "2": 1133
+    },
+    "order_id_dup_extra_rows": 3702,
+    "order_id_dup_all_involved_rows": 7404,
+    "order_ids_with_conflicting_fields": 2569,
+    "order_ids_with_conflicting_fields_after_city_and_ist_norm": 0,
+    "semantic_only_duplicate_order_ids": 2569,
+    "conflicting_columns_order_id_counts": {
+      "city": 1794,
+      "created_at": 1547,
+      "source_system": 1547
+    },
+    "order_id_dup_extra_by_status": {
+      "DELIVERED": 3477,
+      "REFUNDED": 123,
+      "CANCELLED": 102
+    },
+    "order_id_dup_extra_by_is_test": {
+      "False": 3685,
+      "True": 17
+    },
+    "order_id_dup_extra_is_refund_suffix": 123,
+    "exact_dup_extra_by_status": {
+      "DELIVERED": 1053,
+      "REFUNDED": 42,
+      "CANCELLED": 38
+    },
+    "exact_dup_extra_by_is_test": {
+      "False": 1127,
+      "True": 6
+    },
+    "exact_dup_extra_by_source_system": {
+      "app": 953,
+      "legacy_pos": 180
+    },
+    "exact_dup_extra_is_refund_suffix": 42,
+    "exact_dup_extra_is_utc": 180
+  },
+  "dq_01_conflicting_examples": [
+    [
+      {
+        "order_id": "O0043043",
+        "customer_id": "C014653",
+        "store_id": "SGUR04",
+        "rider_id": "RGUR013",
+        "city": "Gurugram",
+        "created_at": "2026-08-21 16:59:37",
+        "source_system": "app",
+        "status": "DELIVERED",
+        "gmv": "406.46",
+        "discount": "0.0",
+        "delivery_fee": "15.0",
+        "promo_code": "",
+        "promised_minutes": "10",
+        "delivered_minutes": "8.0",
+        "is_test": "False"
+      },
+      {
+        "order_id": "O0043043",
+        "customer_id": "C014653",
+        "store_id": "SGUR04",
+        "rider_id": "RGUR013",
+        "city": "Gurugram",
+        "created_at": "2026-08-21T11:29:37Z",
+        "source_system": "legacy_pos",
+        "status": "DELIVERED",
+        "gmv": "406.46",
+        "discount": "0.0",
+        "delivery_fee": "15.0",
+        "promo_code": "",
+        "promised_minutes": "10",
+        "delivered_minutes": "8.0",
+        "is_test": "False"
+      }
+    ],
+    [
+      {
+        "order_id": "O0120949",
+        "customer_id": "C024853",
+        "store_id": "SBEN06",
+        "rider_id": "RBEN045",
+        "city": "Bengaluru",
+        "created_at": "2026-09-17T03:54:06Z",
+        "source_system": "legacy_pos",
+        "status": "DELIVERED",
+        "gmv": "450.92",
+        "discount": "0.0",
+        "delivery_fee": "15.0",
+        "promo_code": "",
+        "promised_minutes": "10",
+        "delivered_minutes": "8.0",
+        "is_test": "False"
+      },
+      {
+        "order_id": "O0120949",
+        "customer_id": "C024853",
+        "store_id": "SBEN06",
+        "rider_id": "RBEN045",
+        "city": "Bengaluru",
+        "created_at": "2026-09-17 09:24:06",
+        "source_system": "app",
+        "status": "DELIVERED",
+        "gmv": "450.92",
+        "discount": "0.0",
+        "delivery_fee": "15.0",
+        "promo_code": "",
+        "promised_minutes": "10",
+        "delivered_minutes": "8.0",
+        "is_test": "False"
+      }
+    ],
+    [
+      {
+        "order_id": "O0284371",
+        "customer_id": "C006606",
+        "store_id": "SBEN00",
+        "rider_id": "RBEN005",
+        "city": "Bangalore",
+        "created_at": "2026-11-15 21:15:47",
+        "source_system": "app",
+        "status": "DELIVERED",
+        "gmv": "639.95",
+        "discount": "75.0",
+        "delivery_fee": "15.0",
+        "promo_code": "SAVE15",
+        "promised_minutes": "10",
+        "delivered_minutes": "10.0",
+        "is_test": "False"
+      },
+      {
+        "order_id": "O0284371",
+        "customer_id": "C006606",
+        "store_id": "SBEN00",
+        "rider_id": "RBEN005",
+        "city": "Bengaluru",
+        "created_at": "2026-11-15 21:15:47",
+        "source_system": "app",
+        "status": "DELIVERED",
+        "gmv": "639.95",
+        "discount": "75.0",
+        "delivery_fee": "15.0",
+        "promo_code": "SAVE15",
+        "promised_minutes": "10",
+        "delivered_minutes": "10.0",
+        "is_test": "False"
+      }
+    ],
+    [
+      {
+        "order_id": "O0325616",
+        "customer_id": "C041698",
+        "store_id": "SMUM02",
+        "rider_id": "RMUM020",
+        "city": "Mumbai",
+        "created_at": "2026-11-22 00:48:45",
+        "source_system": "app",
+        "status": "DELIVERED",
+        "gmv": "565.83",
+        "discount": "0.0",
+        "delivery_fee": "25.0",
+        "promo_code": "",
+        "promised_minutes": "15",
+        "delivered_minutes": "17.0",
+        "is_test": "False"
+      },
+      {
+        "order_id": "O0325616",
+        "customer_id": "C041698",
+        "store_id": "SMUM02",
+        "rider_id": "RMUM020",
+        "city": "Bombay",
+        "created_at": "2026-11-22 00:48:45",
+        "source_system": "app",
+        "status": "DELIVERED",
+        "gmv": "565.83",
+        "discount": "0.0",
+        "delivery_fee": "25.0",
+        "promo_code": "",
+        "promised_minutes": "15",
+        "delivered_minutes": "17.0",
+        "is_test": "False"
+      }
+    ],
+    [
+      {
+        "order_id": "O0232023",
+        "customer_id": "C039201",
+        "store_id": "SMUM05",
+        "rider_id": "RMUM031",
+        "city": "Mumbai",
+        "created_at": "2026-10-24 09:05:40",
+        "source_system": "app",
+        "status": "DELIVERED",
+        "gmv": "459.09",
+        "discount": "0.0",
+        "delivery_fee": "15.0",
+        "promo_code": "",
+        "promised_minutes": "10",
+        "delivered_minutes": "9.0",
+        "is_test": "False"
+      },
+      {
+        "order_id": "O0232023",
+        "customer_id": "C039201",
+        "store_id": "SMUM05",
+        "rider_id": "RMUM031",
+        "city": "Bombay",
+        "created_at": "2026-10-24 09:05:40",
+        "source_system": "app",
+        "status": "DELIVERED",
+        "gmv": "459.09",
+        "discount": "0.0",
+        "delivery_fee": "15.0",
+        "promo_code": "",
+        "promised_minutes": "10",
+        "delivered_minutes": "9.0",
+        "is_test": "False"
+      }
+    ]
+  ],
+  "dq_02_refunds": {
+    "rows_with_minus_R_suffix": 10128,
+    "unique_order_ids_with_minus_R": 10005,
+    "rows_with_status_REFUNDED": 10128,
+    "rows_with_negative_gmv": 10128,
+    "rows_status_REFUNDED_without_minus_R": 0,
+    "rows_minus_R_without_status_REFUNDED": 0,
+    "rows_negative_gmv_not_REFUNDED": 0,
+    "rows_REFUNDED_non_negative_gmv": 0,
+    "orphan_refund_rows_no_parent": 0,
+    "parent_statuses_for_unique_refunds": {
+      "DELIVERED": 10005
+    },
+    "parent_is_test_for_unique_refunds": {
+      "False": 10005
+    },
+    "refund_is_test_values": {
+      "False": 10128
+    },
+    "refund_exact_full_gmv_match_count": 66,
+    "refund_partial_gmv_count": 9939,
+    "refund_exceeds_parent_gmv_count": 0,
+    "refund_nonzero_discount_rows": 0,
+    "refund_nonzero_delivery_fee_rows": 0,
+    "refund_parent_has_discount_count": 1790,
+    "refund_hours_after_parent_min": 6.0,
+    "refund_hours_after_parent_median": 6.0,
+    "refund_hours_after_parent_max": 6.0,
+    "refund_hours_after_parent_negative_count": 0,
+    "refund_same_day_night_as_parent_count": 5702,
+    "refund_diff_day_night_from_parent_count": 4303,
+    "refund_exact_dup_extra_rows": 42,
+    "refund_is_utc_rows": 2996,
+    "refund_missing_delivered_minutes_rows": 10128,
+    "base_order_ids_repeating_more_than_once": 3579,
+    "unique_base_orders_with_multiple_refund_rows_raw": 123,
+    "unique_base_orders_with_multiple_refund_rows_dedup": 0
+  },
+  "dq_03_test_orders": {
+    "is_test_value_counts": {
+      "False": 339332,
+      "True": 917
+    },
+    "test_true_by_status": {
+      "DELIVERED": 886,
+      "CANCELLED": 31
+    },
+    "test_true_by_source_system": {
+      "app": 663,
+      "legacy_pos": 254
+    },
+    "test_true_is_exact_dup_extra": 6,
+    "test_true_is_refund_suffix": 0,
+    "test_true_is_utc": 254,
+    "test_true_gmv_min": 1.0,
+    "test_true_gmv_max": 1.0,
+    "test_true_customer_in_customers_table": 0,
+    "test_true_unique_customer_ids": [
+      "C_TEST_QA"
+    ],
+    "test_true_order_id_dup_extra": 17,
+    "test_true_discount_gt_gmv": 171,
+    "test_false_discount_gt_gmv_non_refund": 0,
+    "test_false_gmv_lt_50_non_refund": 0,
+    "test_false_with_test_order_id_pattern": 0,
+    "test_false_with_test_customer_pattern": 0,
+    "test_false_with_test_promo_pattern": 0,
+    "test_true_city_samples": {
+      "'Bengaluru'": 231,
+      "'Mumbai'": 204,
+      "'Gurugram'": 120,
+      "'Hyderabad'": 87,
+      "'Bombay'": 42,
+      "'Gurgaon'": 34,
+      "'mumbai'": 34,
+      "'bengaluru '": 32,
+      "'Bangalore'": 31,
+      "'Hyd'": 28,
+      "'gurugram'": 28,
+      "'BLR'": 28,
+      "'hyderabad '": 18
+    },
+    "test_true_date_min_ist": "2026-08-03 09:22:00+05:30",
+    "test_true_date_max_ist": "2026-11-22 21:41:53+05:30"
+  },
+  "dq_04_city_spellings": {
+    "orders.csv": {
+      "unique_raw_values": 13,
+      "all_raw_values": {
+        "'Bengaluru'": 80300,
+        "'Mumbai'": 72839,
+        "'Gurugram'": 42640,
+        "'Hyderabad'": 42111,
+        "'Bombay'": 15687,
+        "'mumbai'": 15577,
+        "'bengaluru '": 11624,
+        "'Bangalore'": 11578,
+        "'BLR'": 11501,
+        "'Gurgaon'": 9228,
+        "'gurugram'": 9088,
+        "'hyderabad '": 9041,
+        "'Hyd'": 9035
+      },
+      "non_canonical_values": {
+        "'Bombay'": 15687,
+        "'mumbai'": 15577,
+        "'bengaluru '": 11624,
+        "'Bangalore'": 11578,
+        "'BLR'": 11501,
+        "'Gurgaon'": 9228,
+        "'gurugram'": 9088,
+        "'hyderabad '": 9041,
+        "'Hyd'": 9035
+      },
+      "non_canonical_row_count": 102359
+    },
+    "customers.csv": {
+      "unique_raw_values": 4,
+      "all_raw_values": {
+        "'Bengaluru'": 14374,
+        "'Mumbai'": 12641,
+        "'Gurugram'": 7527,
+        "'Hyderabad'": 7458
+      },
+      "non_canonical_values": {},
+      "non_canonical_row_count": 0
+    },
+    "stores.csv": {
+      "unique_raw_values": 4,
+      "all_raw_values": {
+        "'Bengaluru'": 7,
+        "'Mumbai'": 7,
+        "'Gurugram'": 7,
+        "'Hyderabad'": 7
+      },
+      "non_canonical_values": {},
+      "non_canonical_row_count": 0
+    },
+    "riders.csv": {
+      "unique_raw_values": 4,
+      "all_raw_values": {
+        "'Bengaluru'": 60,
+        "'Mumbai'": 60,
+        "'Gurugram'": 60,
+        "'Hyderabad'": 60
+      },
+      "non_canonical_values": {},
+      "non_canonical_row_count": 0
+    },
+    "orders_normalized_unmapped_check": [],
+    "order_vs_store_city_mismatch_after_norm": 0,
+    "order_vs_customer_city_mismatch_after_norm": 917,
+    "order_vs_rider_city_mismatch_after_norm": 0
+  },
+  "dq_05_06_timestamps_and_source": {
+    "source_system_counts": {
+      "app": 238025,
+      "legacy_pos": 102224
+    },
+    "timestamp_format_counts": {
+      "NAIVE_SPACE (YYYY-MM-DD HH:MM:SS)": 238025,
+      "ISO8601_UTC_Z (YYYY-MM-DDTHH:MM:SSZ)": 102224
+    },
+    "format_by_source_system": {
+      "ISO8601_UTC_Z (YYYY-MM-DDTHH:MM:SSZ)": {
+        "app": 0,
+        "legacy_pos": 102224
+      },
+      "NAIVE_SPACE (YYYY-MM-DD HH:MM:SS)": {
+        "app": 238025,
+        "legacy_pos": 0
+      }
+    },
+    "utc_raw_row_count": 102224,
+    "utc_unique_order_id_count": 101914,
+    "utc_dedup_exact_row_count": 102044,
+    "utc_non_test_row_count": 101970,
+    "utc_by_status": {
+      "DELIVERED": 96584,
+      "REFUNDED": 2996,
+      "CANCELLED": 2644
+    },
+    "non_utc_row_count": 238025,
+    "unparseable_created_at_count": 0,
+    "raw_string_min": "2026-08-03 06:00:31",
+    "raw_string_max": "2026-11-23 04:33:26",
+    "parsed_ist_min": "2026-08-03 06:00:31+05:30",
+    "parsed_ist_max": "2026-11-23 05:03:47+05:30",
+    "parsed_utc_min": "2026-08-03 00:30:31+00:00",
+    "parsed_utc_max": "2026-11-22 23:33:47+00:00",
+    "ist_date_shift_due_to_utc_conversion_rows": 10423,
+    "ist_night_boundary_shift_into_night_rows": 10206,
+    "ist_night_boundary_shift_out_of_night_rows": 7504,
+    "experiment_assigned_at_formats": {
+      "DATE_ONLY (YYYY-MM-DD)": 42000
+    },
+    "customers_signup_date_formats": {
+      "DATE_ONLY (YYYY-MM-DD)": 42000
+    }
+  },
+  "dq_07_monetary_and_promos": {
+    "gmv_negative_rows": 10128,
+    "gmv_zero_rows": 0,
+    "gmv_missing_rows": 0,
+    "gmv_positive_rows": 330121,
+    "discount_negative_rows": 0,
+    "discount_zero_rows": 280899,
+    "discount_positive_rows": 59350,
+    "discount_missing_rows": 0,
+    "discount_gt_gmv_non_refund_rows": 171,
+    "discount_gt_50pct_gmv_non_refund_rows": 171,
+    "delivery_fee_negative_rows": 0,
+    "delivery_fee_missing_rows": 0,
+    "delivery_fee_value_counts": {
+      "0.0": 26806,
+      "15.0": 299102,
+      "25.0": 14341
+    },
+    "promo_code_value_counts": {
+      "''": 280899,
+      "'SAVE15'": 53726,
+      "'NIGHT15'": 5624
+    },
+    "promo_code_blank_with_positive_discount": 0,
+    "promo_code_present_with_zero_discount": 0,
+    "delivery_fee_by_promo_code": {
+      "": {
+        "15.0": 245376,
+        "0.0": 23787,
+        "25.0": 11736
+      },
+      "NIGHT15": {
+        "0.0": 3019,
+        "25.0": 2605
+      },
+      "SAVE15": {
+        "15.0": 53726
+      }
+    },
+    "promo_discount_pct_summary_positive_gmv": {
+      "": {
+        "rows": 270771,
+        "min_pct": 0.0,
+        "max_pct": 0.0
+      },
+      "NIGHT15": {
+        "rows": 5624,
+        "min_pct": 3.9,
+        "max_pct": 7500.0
+      },
+      "SAVE15": {
+        "rows": 53726,
+        "min_pct": 2.48,
+        "max_pct": 7500.0
+      }
+    }
+  },
+  "dq_08_delivery_times": {
+    "delivered_minutes_missing_total": 18921,
+    "delivered_minutes_le_zero_total": 0,
+    "delivered_minutes_gt_60_total": 0,
+    "delivered_minutes_gt_120_total": 0,
+    "delivered_minutes_missing_on_DELIVERED": 0,
+    "delivered_minutes_present_on_non_DELIVERED": 0,
+    "promised_minutes_missing_total": 0,
+    "promised_minutes_le_zero_total": 0,
+    "promised_minutes_value_counts": {
+      "10": 307854,
+      "15": 32395
+    },
+    "by_status": {
+      "CANCELLED": {
+        "total_rows": 8793,
+        "delivered_min_missing": 8793,
+        "delivered_min_le_zero": 0,
+        "delivered_min_min": null,
+        "delivered_min_max": null,
+        "promised_min_values": {
+          "10": 7526,
+          "15": 1267
+        }
+      },
+      "DELIVERED": {
+        "total_rows": 321328,
+        "delivered_min_missing": 0,
+        "delivered_min_le_zero": 0,
+        "delivered_min_min": 4.0,
+        "delivered_min_max": 27.0,
+        "promised_min_values": {
+          "10": 291576,
+          "15": 29752
+        }
+      },
+      "REFUNDED": {
+        "total_rows": 10128,
+        "delivered_min_missing": 10128,
+        "delivered_min_le_zero": 0,
+        "delivered_min_min": null,
+        "delivered_min_max": null,
+        "promised_min_values": {
+          "10": 8752,
+          "15": 1376
+        }
+      }
+    }
+  },
+  "dq_09_order_status": {
+    "status_counts": {
+      "DELIVERED": 321328,
+      "REFUNDED": 10128,
+      "CANCELLED": 8793
+    },
+    "status_pct": {
+      "DELIVERED": 94.4391,
+      "REFUNDED": 2.9766,
+      "CANCELLED": 2.5843
+    },
+    "status_by_is_test": {
+      "CANCELLED": {
+        "False": 8762,
+        "True": 31
+      },
+      "DELIVERED": {
+        "False": 320442,
+        "True": 886
+      },
+      "REFUNDED": {
+        "False": 10128,
+        "True": 0
+      }
+    }
+  },
+  "dq_10_foreign_keys": {
+    "orders_customer_id_missing_fk_rows": 917,
+    "orders_customer_id_missing_fk_unique": 1,
+    "orders_store_id_missing_fk_rows": 0,
+    "orders_rider_id_missing_fk_rows": 0,
+    "orders_customer_id_not_in_experiment_rows": 917,
+    "experiment_customer_id_not_in_customers": 0,
+    "customers_not_in_experiment": 0,
+    "customers_with_no_orders": 1598,
+    "stores_with_no_orders": 0,
+    "riders_with_no_orders": 0,
+    "pk_uniqueness": {
+      "customers.customer_id_is_unique": true,
+      "stores.store_id_is_unique": true,
+      "riders.rider_id_is_unique": true,
+      "experiment_assignment.customer_id_is_unique": true,
+      "cost_rider_by_hour.hour_is_unique": true,
+      "orders.order_id_is_unique": false
+    },
+    "order_vs_store_city_mismatch_after_norm": 0,
+    "order_vs_customer_city_mismatch_after_norm": 917,
+    "order_vs_rider_city_mismatch_after_norm": 0
+  },
+  "dq_11_experiment": {
+    "total_rows": 42000,
+    "unique_customers": 42000,
+    "group_counts": {
+      "free_delivery": 21098,
+      "control": 20902
+    },
+    "group_pct": {
+      "free_delivery": 50.2333,
+      "control": 49.7667
+    },
+    "assigned_at_counts": {
+      "2026-09-28": 42000
+    },
+    "group_by_city": {
+      "Bengaluru": {
+        "control": 7119,
+        "free_delivery": 7255
+      },
+      "Gurugram": {
+        "control": 3798,
+        "free_delivery": 3729
+      },
+      "Hyderabad": {
+        "control": 3731,
+        "free_delivery": 3727
+      },
+      "Mumbai": {
+        "control": 6254,
+        "free_delivery": 6387
+      }
+    },
+    "customers_table_city_counts": {
+      "Bengaluru": 14374,
+      "Mumbai": 12641,
+      "Gurugram": 7527,
+      "Hyderabad": 7458
+    },
+    "riders_table_city_counts": {
+      "Bengaluru": 60,
+      "Mumbai": 60,
+      "Gurugram": 60,
+      "Hyderabad": 60
+    }
+  },
+  "dq_12_night_enabled_stores": {
+    "total_stores": 28,
+    "night_enabled_values": {
+      "True": 16,
+      "False": 12
+    },
+    "night_enabled_count": 16,
+    "night_disabled_count": 12,
+    "night_enabled_by_city": {
+      "Bengaluru": {
+        "False": 3,
+        "True": 4
+      },
+      "Gurugram": {
+        "False": 3,
+        "True": 4
+      },
+      "Hyderabad": {
+        "False": 3,
+        "True": 4
+      },
+      "Mumbai": {
+        "False": 3,
+        "True": 4
+      }
+    },
+    "pre_launch_night_ist_raw_rows": 1473,
+    "pre_launch_night_ist_status_counts": {
+      "REFUNDED": 1473
+    },
+    "post_launch_night_ist_raw_rows": 32527,
+    "night_ist_rows_at_disabled_stores_raw": 1267,
+    "post_launch_night_ist_rows_at_disabled_stores_raw": 640,
+    "post_launch_night_ist_disabled_store_status_counts": {
+      "REFUNDED": 640
+    },
+    "post_launch_first_date_ist": "2026-09-28",
+    "post_launch_last_date_ist": "2026-11-23",
+    "post_launch_calendar_nights_count": 57,
+    "expected_enabled_store_nights_total": 912,
+    "active_enabled_store_nights_delivered_nontest": 896,
+    "zero_order_enabled_store_nights_count": 16,
+    "zero_order_dates_ist": [
+      "2026-11-23"
+    ],
+    "zero_order_enabled_store_nights_by_store": {
+      "SBEN00": 1,
+      "SBEN01": 1,
+      "SBEN02": 1,
+      "SBEN03": 1,
+      "SGUR00": 1,
+      "SGUR01": 1,
+      "SGUR02": 1,
+      "SGUR03": 1,
+      "SHYD00": 1,
+      "SHYD01": 1,
+      "SHYD02": 1,
+      "SHYD03": 1,
+      "SMUM00": 1,
+      "SMUM01": 1,
+      "SMUM02": 1,
+      "SMUM03": 1
+    },
+    "post_launch_56_operating_nights_expected_store_nights": 896,
+    "post_launch_56_operating_nights_active_store_nights": 896,
+    "post_launch_56_operating_nights_zero_order_count": 0,
+    "nov_23_2026_raw_rows": 36,
+    "nov_23_2026_status_counts": {
+      "REFUNDED": 36
+    },
+    "unexpected_disabled_store_nights_with_orders": 0,
+    "night_order_check_by_hour_ist_post_launch_raw": {
+      "0": 13315,
+      "1": 9721,
+      "2": 5990,
+      "3": 3501,
+      "4": 281,
+      "5": 180,
+      "6": 2024,
+      "7": 3444,
+      "8": 4698,
+      "9": 6273,
+      "10": 7551,
+      "11": 9100,
+      "12": 9138,
+      "13": 7530,
+      "14": 7778,
+      "15": 7701,
+      "16": 9507,
+      "17": 10856,
+      "18": 12331,
+      "19": 14029,
+      "20": 13732,
+      "21": 12417,
+      "22": 9443,
+      "23": 6355
+    },
+    "night_order_check_by_hour_ist_pre_launch_raw": {
+      "0": 322,
+      "1": 378,
+      "2": 411,
+      "3": 362,
+      "4": 283,
+      "5": 169,
+      "6": 1524,
+      "7": 2985,
+      "8": 4423,
+      "9": 6162,
+      "10": 7545,
+      "11": 8958,
+      "12": 9062,
+      "13": 7574,
+      "14": 7605,
+      "15": 7633,
+      "16": 9298,
+      "17": 10882,
+      "18": 12240,
+      "19": 13737,
+      "20": 13818,
+      "21": 12298,
+      "22": 9446,
+      "23": 6239
+    }
+  },
+  "dq_13_rider_cost_coverage": {
+    "row_count": 24,
+    "missing_hours_0_to_23": [],
+    "extra_invalid_hours": [],
+    "duplicate_hours_count": 0,
+    "missing_cost_values": 0,
+    "negative_or_zero_costs": 0,
+    "order_hours_uncovered_by_cost_table": [],
+    "unique_cost_tiers": {
+      "34.0": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "42.0": [
+        4,
+        5,
+        22,
+        23
+      ],
+      "58.0": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "dq_14_dates_and_outliers": {
+    "orders_ist_min_date": "2026-08-03",
+    "orders_ist_max_date": "2026-11-23",
+    "orders_ist_calendar_days_span": 113,
+    "orders_ist_weeks_span_approx": 16.14,
+    "orders_before_2026_08_03_ist": 0,
+    "orders_on_or_after_2026_11_23_ist": 36,
+    "missing_calendar_dates_ist": [],
+    "pre_launch_days_count": 56,
+    "post_launch_days_count": 57,
+    "customers_signup_min": "2025-06-30",
+    "customers_signup_max": "2026-08-03",
+    "customers_with_first_order_before_signup_date": 0,
+    "order_rows_before_customer_signup_date": 0,
+    "orders_gmv_non_refund_outliers": {
+      "non_null_count": 330121,
+      "missing_count": 0,
+      "unparseable_non_empty": 0,
+      "min": 1.0,
+      "p01": 168.132,
+      "p05": 239.59,
+      "p25": 375.01,
+      "median": 510.1,
+      "mean": 564.956,
+      "std": 272.5082,
+      "p75": 693.35,
+      "p95": 1077.71,
+      "p99": 1471.724,
+      "max": 4088.4,
+      "iqr": 318.34,
+      "iqr_lower_fence": -102.5,
+      "iqr_upper_fence": 1170.86,
+      "iqr_outlier_low_count": 0,
+      "iqr_outlier_high_count": 11141
+    },
+    "orders_delivered_minutes_outliers": {
+      "non_null_count": 321328,
+      "missing_count": 0,
+      "unparseable_non_empty": 0,
+      "min": 4.0,
+      "p01": 4.0,
+      "p05": 4.0,
+      "p25": 7.0,
+      "median": 9.0,
+      "mean": 9.436,
+      "std": 3.4469,
+      "p75": 12.0,
+      "p95": 15.0,
+      "p99": 18.0,
+      "max": 27.0,
+      "iqr": 5.0,
+      "iqr_lower_fence": -0.5,
+      "iqr_upper_fence": 19.5,
+      "iqr_outlier_low_count": 0,
+      "iqr_outlier_high_count": 1072
+    },
+    "orders_delivery_delay_gt_10m_count": 161,
+    "orders_delivery_delay_gt_30m_count": 0,
+    "orders_delivered_faster_than_2m_count": 0,
+    "orders_gmv_gt_5000_count": 0,
+    "orders_gmv_lt_50_non_refund_count": 917,
+    "orders_count_by_week_ist": {
+      "1": 19226,
+      "2": 19127,
+      "3": 19152,
+      "4": 19241,
+      "5": 19163,
+      "6": 19106,
+      "7": 18964,
+      "8": 19375,
+      "9": 23635,
+      "10": 23538,
+      "11": 23638,
+      "12": 23332,
+      "13": 23040,
+      "14": 23446,
+      "15": 23178,
+      "16": 23052,
+      "17": 36
+    },
+    "orders_count_by_month_ist": {
+      "2026-08": 79501,
+      "2026-09": 84138,
+      "2026-10": 103571,
+      "2026-11": 73039
+    },
+    "orders_before_2026_08_03_details": {
+      "count": 0,
+      "by_source_system": {},
+      "by_is_test": {},
+      "min_ist": null,
+      "max_ist": null
+    }
+  },
+  "overlap_analysis": {
+    "total_raw_orders_rows": 340249,
+    "rows_with_at_least_one_defect_flag": 175412,
+    "rows_with_zero_defect_flags": 164837,
+    "defect_count_per_row_distribution": {
+      "0": 164837,
+      "1": 143822,
+      "2": 31023,
+      "3": 425,
+      "4": 132,
+      "5": 10
+    },
+    "pairwise_overlap_matrix": {
+      "exact_dup_extra": {
+        "exact_dup_extra": 1133,
+        "is_test": 6,
+        "utc_timestamp": 180,
+        "non_canonical_city": 78,
+        "refund_row": 42,
+        "cancelled_status": 38
+      },
+      "is_test": {
+        "exact_dup_extra": 6,
+        "is_test": 917,
+        "utc_timestamp": 254,
+        "non_canonical_city": 275,
+        "refund_row": 0,
+        "cancelled_status": 31
+      },
+      "utc_timestamp": {
+        "exact_dup_extra": 180,
+        "is_test": 254,
+        "utc_timestamp": 102224,
+        "non_canonical_city": 30520,
+        "refund_row": 2996,
+        "cancelled_status": 2644
+      },
+      "non_canonical_city": {
+        "exact_dup_extra": 78,
+        "is_test": 275,
+        "utc_timestamp": 30520,
+        "non_canonical_city": 102359,
+        "refund_row": 3111,
+        "cancelled_status": 2687
+      },
+      "refund_row": {
+        "exact_dup_extra": 42,
+        "is_test": 0,
+        "utc_timestamp": 2996,
+        "non_canonical_city": 3111,
+        "refund_row": 10128,
+        "cancelled_status": 0
+      },
+      "cancelled_status": {
+        "exact_dup_extra": 38,
+        "is_test": 31,
+        "utc_timestamp": 2644,
+        "non_canonical_city": 2687,
+        "refund_row": 0,
+        "cancelled_status": 8793
+      }
+    },
+    "defect_flag_combinations": {
+      "NONE": 164837,
+      "non_canonical_city": 71578,
+      "utc_timestamp": 71361,
+      "utc_timestamp+non_canonical_city": 30429,
+      "exact_dup_extra": 883,
+      "is_test+missing_fk_any": 363,
+      "exact_dup_extra+utc_timestamp": 167,
+      "is_test+non_canonical_city+missing_fk_any": 159,
+      "is_test+utc_timestamp+missing_fk_any": 150,
+      "is_test+discount_gt_gmv_non_refund+missing_fk_any": 98,
+      "is_test+utc_timestamp+non_canonical_city+missing_fk_any": 68,
+      "exact_dup_extra+non_canonical_city": 64,
+      "is_test+non_canonical_city+discount_gt_gmv_non_refund+missing_fk_any": 37,
+      "is_test+utc_timestamp+discount_gt_gmv_non_refund+missing_fk_any": 26,
+      "exact_dup_extra+utc_timestamp+non_canonical_city": 13,
+      "is_test+utc_timestamp+non_canonical_city+discount_gt_gmv_non_refund+missing_fk_any": 10,
+      "exact_dup_extra+is_test+missing_fk_any": 5,
+      "exact_dup_extra+is_test+non_canonical_city+missing_fk_any": 1
+    },
+    "disjoint_row_accounting_preview": {
+      "total_raw_rows": 340249,
+      "exact_duplicate_extra_rows": 1133,
+      "semantic_duplicate_extra_rows_city_or_tz": 2569,
+      "total_duplicate_order_id_extra_rows": 3702,
+      "test_rows_after_order_id_dedup": 900,
+      "refund_rows_after_dedup_and_test": 10005,
+      "cancelled_rows_after_dedup_test_refund": 8661,
+      "other_remaining_delivered_rows_not_final_kpi": 316981,
+      "check_sum_equals_total": true
+    },
+    "note_no_cleaning_applied": "Diagnostic disjoint row accounting only; no cleaned dataset written in Phase 1.",
+    "unique_nontest_delivered_with_utc_timestamp": 95320,
+    "unique_nontest_delivered_with_non_canonical_city": 95247,
+    "unique_nontest_delivered_with_both_utc_and_non_canonical_city": 28485
+  }
+}

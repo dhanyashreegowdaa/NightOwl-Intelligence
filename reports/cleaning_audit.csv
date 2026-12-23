@@ -1,0 +1,8 @@
+step_order,stage,category,row_delta,running_total,disposition,notes
+0,raw_input,orders.csv raw rows,340249,340249,Loaded read-only as raw strings,Includes 102224 UTC ('Z') timestamps from legacy_pos
+1,step_1_exact_dedup,Exact duplicate rows removed (all 15 cols),-1133,339116,Moved to orders_excluded_audit,"Includes 42 duplicate refund (-R) rows (-14,804.14 INR)"
+2,step_2_semantic_dedup,Semantic duplicate order_ids removed (city/tz variants),-2569,336547,Moved to orders_excluded_audit,"0 conflicting fields remain after city+IST norm; includes 81 duplicate refund (-R) rows (-25,431.55 INR); pairs={'app+legacy_pos': 1547, 'app+app': 892, 'legacy_pos+legacy_pos': 130}"
+3,step_3_test_exclusion,Verified test orders excluded (is_test = True),-900,335647,Moved to orders_excluded_audit,"All use customer_id=['C_TEST_QA'], gmv=1.0"
+4,step_4_cancelled_exclusion,Cancelled orders excluded from delivered metrics,-8661,326986,Moved to orders_excluded_audit,Retained separately for cancellation rate / funnel auditing
+5,step_5_refund_separation,Legitimate refund (-R) records preserved in separate ledger,-10005,316981,Saved to refund_transactions & reconciled into orders_reconciled,"0 orphan refunds; total refund amount = INR 3,374,553.45"
+6,final_delivered,Final valid delivered orders,316981,316981,Saved to orders_delivered_clean & orders_reconciled (1 row/order),"Observation window: [2026-08-03T00:00:00+05:30, 2026-11-23T00:00:00+05:30); pre-launch=143255, post-launch=173726"

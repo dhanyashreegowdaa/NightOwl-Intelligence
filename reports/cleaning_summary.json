@@ -1,0 +1,140 @@
+{
+  "pipeline_status": "SUCCESS",
+  "raw_files_unchanged": true,
+  "raw_sha256_manifest": {
+    "orders.csv": "edc4f4fe34450a0651fdc2e34a60a2aca5d440c7de36e5461391f58b191b643a",
+    "customers.csv": "27f8a912c85715843d158ba13d9fd1bff4f69c5de262e88b216a5da3da02323a",
+    "stores.csv": "1cb786716e2d85a68eefa7f1b2af90df827f821b33f6dbe6423703759534adfc",
+    "riders.csv": "08f1467ad0ae74ebe0b993a83b5646badde1343a4dbf73bbf1af531f36f2bfa9",
+    "experiment_assignment.csv": "93f293de82d980d78f0d2a9793a25604db3c3939819ba5575467c3433e50a721",
+    "cost_rider_by_hour.csv": "4f8ba6517b8b0ee5b9c973fd2251528237cc6de68f49ccd79a35f2b010ec9340",
+    "cost_sheet.json": "fc6edd8559a59e517c8d1db386a632f9e3e6b2519b9c3c671a541ebe90a920e7",
+    "questions.md": "182127572eda790da460d73f006decd3d777f2bfa7633bf92853fa56c13bb916",
+    "README.md": "a26302af0458a483b89f3dcfd8d970adb097de0d5f43f3168236ec2bae2c2107"
+  },
+  "cost_sheet": {
+    "gross_margin_on_goods": 0.22,
+    "packaging_cost_per_order": 7.0,
+    "night_store_cost_per_store_per_night_inr": 2300.0,
+    "notes": "Net revenue = 22% of (GMV - discount) + delivery fee. Night store cost applies to night-enabled stores for every night (00:00-04:00 IST) since launch, spread over that store-night's orders."
+  },
+  "observation_window": {
+    "start_ist": "2026-08-03T00:00:00+05:30",
+    "launch_ist": "2026-09-28T00:00:00+05:30",
+    "end_exclusive_ist": "2026-11-23T00:00:00+05:30",
+    "delivered_min_ist": "2026-08-03T06:00:31+05:30",
+    "delivered_max_ist": "2026-11-22T23:59:33+05:30",
+    "expected_pre_launch_days": 56,
+    "expected_post_launch_nights": 56
+  },
+  "deduplication": {
+    "raw_rows": 340249,
+    "exact_duplicates_removed": 1133,
+    "rows_after_exact_dedup": 339116,
+    "semantic_duplicates_removed": 2569,
+    "semantic_duplicate_source_pairs": {
+      "app+legacy_pos": 1547,
+      "app+app": 892,
+      "legacy_pos+legacy_pos": 130
+    },
+    "conflicting_order_ids_after_norm": 0,
+    "unique_orders_remaining": 336547,
+    "raw_utc_timestamp_rows": 102224
+  },
+  "exclusions": {
+    "exact_duplicate_rows": 1133,
+    "semantic_duplicate_rows": 2569,
+    "test_orders_unique_rows": 900,
+    "cancelled_orders_unique_rows": 8661,
+    "total_excluded_audit_rows": 13263
+  },
+  "refund_reconciliation": {
+    "raw_refund_rows": 10128,
+    "raw_refund_gmv_signed_inr": -3414789.14,
+    "exact_dup_refund_rows_removed": 42,
+    "exact_dup_refund_gmv_removed_inr": -14804.14,
+    "semantic_dup_refund_rows_removed": 81,
+    "semantic_dup_refund_gmv_removed_inr": -25431.55,
+    "total_dup_refund_inflation_prevented_inr": 40235.69,
+    "unique_refund_transactions": 10005,
+    "reconciled_parent_orders_with_refund": 10005,
+    "multi_refund_parent_orders": 0,
+    "orphan_refunds": 0,
+    "refunds_exceeding_parent_gmv": 0,
+    "full_refunds": 66,
+    "partial_refunds": 9939,
+    "total_refund_amount_inr": 3374553.45,
+    "total_refund_gmv_signed_inr": -3374553.45,
+    "total_gross_gmv_inr": 179631206.2,
+    "total_net_gmv_inr": 176256652.75,
+    "crossed_day_night_boundary_count": 4303,
+    "crossed_launch_boundary_count": 33,
+    "spilled_past_obs_window_count": 36,
+    "parent_has_discount_count": 1790,
+    "refund_lag_hours_min": 6.0,
+    "refund_lag_hours_median": 6.0,
+    "refund_lag_hours_max": 6.0,
+    "post_launch_refund_amount_by_parent_inr": 1882781.03,
+    "post_launch_night_refund_count_by_parent": 1357,
+    "post_launch_day_refund_count_by_parent": 4320,
+    "pre_launch_refund_count_by_parent": 4328
+  },
+  "delivered_orders": {
+    "final_valid_delivered_orders": 316981,
+    "unique_order_ids": 316981,
+    "pre_launch_rows": 143255,
+    "post_launch_rows": 173726,
+    "utc_converted_rows": 94603,
+    "city_standardized_rows": 94796,
+    "total_discount_inr": 3707360.81,
+    "total_delivery_fee_inr": 4654295.0,
+    "total_official_net_revenue_pre_refund_inr": 43357540.99,
+    "check_reconciled_to_raw_rows": true
+  },
+  "store_night_calendar": {
+    "night_enabled_stores": 16,
+    "operating_nights": 56,
+    "total_store_nights": 896,
+    "active_store_nights": 896,
+    "zero_order_store_nights": 0,
+    "total_fixed_night_store_cost_inr": 2060800.0
+  },
+  "experiment_assignments": {
+    "total_assigned_users": 42000,
+    "unique_assigned_users": 42000,
+    "group_counts": {
+      "free_delivery": 21098,
+      "control": 20902
+    },
+    "zero_delivered_order_users_by_group": {
+      "control": 876,
+      "free_delivery": 790
+    },
+    "total_zero_delivered_order_users": 1666
+  },
+  "table_row_counts_duckdb": {
+    "orders_delivered_clean": 316981,
+    "refund_transactions": 10005,
+    "orders_reconciled": 316981,
+    "customers_clean": 42000,
+    "stores_clean": 28,
+    "riders_clean": 240,
+    "experiment_assignments_clean": 42000,
+    "cost_rider_by_hour_clean": 24,
+    "night_store_calendar": 896,
+    "orders_excluded_audit": 13263
+  },
+  "parquet_files": {
+    "orders_delivered_clean": "data\\processed\\orders_delivered_clean.parquet",
+    "refund_transactions": "data\\processed\\refund_transactions.parquet",
+    "orders_reconciled": "data\\processed\\orders_reconciled.parquet",
+    "customers_clean": "data\\processed\\customers_clean.parquet",
+    "stores_clean": "data\\processed\\stores_clean.parquet",
+    "riders_clean": "data\\processed\\riders_clean.parquet",
+    "experiment_assignments_clean": "data\\processed\\experiment_assignments_clean.parquet",
+    "cost_rider_by_hour_clean": "data\\processed\\cost_rider_by_hour_clean.parquet",
+    "night_store_calendar": "data\\processed\\night_store_calendar.parquet",
+    "orders_excluded_audit": "data\\processed\\orders_excluded_audit.parquet"
+  },
+  "duckdb_path": "data\\processed\\nightowl.duckdb"
+}
