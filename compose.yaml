@@ -1,5 +1,5 @@
 # Local containerized preview (mount validated processed DB read-only at runtime)
-# Docker availability is checked separately; NOT deployed publicly.
+# NEVER embed data/raw/ or commit DuckDB binaries to public repositories.
 services:
   api:
     build: .
@@ -7,6 +7,9 @@ services:
       - "127.0.0.1:8000:8000"
     env_file:
       - .env.example
+    environment:
+      - HOME=/tmp
+      - RESEARCH_PROVIDER=local
     volumes:
       - ./data/processed:/app/data/processed:ro
     read_only: true

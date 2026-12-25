@@ -1,4 +1,5 @@
-# NightOwl Intelligence — Safe Stop Script (stops only repo uvicorn/vite listeners on 8000/5173)
+# NightOwl Intelligence - Safe Stop Script (stops only repo uvicorn/vite listeners on 8000/5173)
+# Compatible with Windows PowerShell 5.1 and PowerShell 7+
 $ErrorActionPreference = "Continue"
 
 foreach ($port in @(8000, 5173)) {

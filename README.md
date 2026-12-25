@@ -61,18 +61,49 @@ Python `3.14.0`, DuckDB `2.0.1`, Pandas, NumPy, SciPy, Scikit-learn, Statsmodels
 
 Streamlit fallback: `.\.venv\Scripts\python.exe -m streamlit run app.py`.
 
+## Docker Quick Start (Single-Origin React SPA + FastAPI)
+
+Uses minimal [requirements-api.txt](requirements-api.txt) (excludes Streamlit/requests/charset-normalizer, Plotly, Statsmodels, Jinja2, and Pytest) and mounts the validated DuckDB warehouse **read-only** at runtime without embedding raw datasets or `.env` secrets.
+
+```powershell
+# Build single-origin production image (node:22-slim -> python:3.14-slim)
+docker compose build
+
+# Start container (serves React UI + FastAPI on http://127.0.0.1:8000)
+docker compose up -d
+
+# Check container health & logs
+docker compose ps
+docker compose logs -f
+
+# Stop container
+docker compose down
+```
+
+## External Data Requirements (Not Included in Git or Docker Image)
+
+To reproduce the application from a fresh clone (see [PORTABLE_SETUP.md](PORTABLE_SETUP.md)):
+
+1. **`data/raw/` (9 original competition files — excluded pending redistribution verification):**
+   `orders.csv`, `customers.csv`, `stores.csv`, `riders.csv`, `experiment_assignment.csv`, `cost_rider_by_hour.csv`, `cost_sheet.json`, `questions.md`, `README.md`.
+2. **`data/processed/nightowl.duckdb` (~96 MB validated analytical warehouse — excluded from Git & Docker):**
+   Mount read-only at `./data/processed:/app/data/processed:ro` for Docker, or rebuild locally from `data/raw/` using the Phase 2–4 ETL scripts (`src/clean_data.py`, `src/unit_economics.py`, `src/experiment_analysis.py`).
+3. **Runtime behavior without `data/raw/`:** The Docker container and FastAPI server run all analytical views, forecasting, optimizer, simulator (public formula constants fallback), and offline Research Terminal using `nightowl.duckdb` alone.
+
 ## Verification Status
 
-- **Backend Pytest:** `149 passed, 0 failed, 0 skipped`
-- **Frontend Vitest / TS / Build:** `14 passed, 0 failed` / `0` TS errors / `vite build` PASS
-- **Research Intelligence:** `82/82` deterministic · `39/42` frozen Holdout v2 (preserved) · `3/3` V2 regression · `18/18` Phase 9.3 live suite · `7/10` fresh un-tuned V3 · Live external LLM **`NOT TESTED`**
+- **Backend Pytest:** `149 passed, 0 failed, 0 skipped` (`1` benign `StarletteDeprecationWarning`)
+- **Frontend Vitest / TS / Build:** `14 passed, 0 failed` / `0` TS errors / `vite build` PASS (entry `94.44 kB`, ECharts `641.31 kB`, `14` lazy routes)
+- **Live Browser & Mobile Emulation (CDP):** `9/9` viewports `overflowX=false` (incl. `390x844` & `360x800`), `0` console/network errors
+- **Docker Container (`nightowl-intelligence-api:latest`):** **`PASS` — `Up (healthy)`**, `pip check` clean, read-only rootfs & DuckDB mount verified, `12/12` SPA & `10/10` API routes HTTP `200` (`reports/docker_release_validation.md`)
+- **Research Intelligence:** `82/82` deterministic · `3/3` V3 regression · `39/42` frozen Holdout v2 · `57/60` self-authored V4 (`60/60` verified) · Live external LLM **`NOT TESTED`**
 - **Decision Intelligence:** `32/32` (`10/10` adversarial)
-- **Release Status:** **`CONDITIONALLY READY`** (`0` P0, `1` P1 external competition portal gate — rubric/deadline/license absent from repo).
+- **Release Status:** **`CONDITIONALLY READY`** (`0` P0, `1` P1 external competition portal gate — authenticated rubric/license check & live public URL pending; deadline **Dec 26, 2026, 11:59 PM IST**).
 
 ## Security, Privacy & Known Limitations
 
-- `data/raw/` and `data/processed/` are excluded from Git (redistribution rights unverified).
+- `data/raw/` and `data/processed/` are excluded from Git and Docker layers (redistribution rights unverified).
 - No real credentials committed; `.env` strictly ignored; raw `customer_id` excluded from research outputs and exports.
 - Contribution margin excludes corporate overhead, marketing, technology, and taxes (**not** net profit).
 - Local SLSQP optima (`FEASIBLE_LOCAL`) ≠ global optima; deterministic stress counts (`2/10`) ≠ probabilities; static dataset snapshot ends `2026-11-22 IST`.
-- See [PORTABLE_SETUP.md](PORTABLE_SETUP.md), [DEVELOPMENT_HANDOVER.md](DEVELOPMENT_HANDOVER.md), [DEPLOYMENT.md](DEPLOYMENT.md), [reports/phase_9_master_final_report.md](reports/phase_9_master_final_report.md), and `submission/`.
+- See [PORTABLE_SETUP.md](PORTABLE_SETUP.md), [DEVELOPMENT_HANDOVER.md](DEVELOPMENT_HANDOVER.md), [DEPLOYMENT.md](DEPLOYMENT.md), [reports/docker_release_validation.md](reports/docker_release_validation.md), [reports/phase_10_master_final_report.md](reports/phase_10_master_final_report.md), and `submission/`.

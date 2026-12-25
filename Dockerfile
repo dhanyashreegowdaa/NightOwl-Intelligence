@@ -1,4 +1,4 @@
-# NightOwl Intelligence — Single-Origin Production Container (React SPA + FastAPI)
+# NightOwl Intelligence - Single-Origin Production Container (React SPA + FastAPI)
 # NEVER embed data/raw/ or .env secrets inside publicly distributed images.
 # Mount validated processed warehouse read-only at runtime: -v ./data/processed:/app/data/processed:ro
 
@@ -13,11 +13,13 @@ FROM python:3.14-slim
 WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
+    HOME=/tmp \
     RESEARCH_PROVIDER=local \
     PORT=8000
 
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+COPY requirements-api.txt .
+RUN --mount=type=cache,target=/root/.cache/pip \
+    pip install --retries 10 --timeout 60 -r requirements-api.txt
 
 COPY api ./api
 COPY src ./src

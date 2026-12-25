@@ -1,0 +1,21 @@
+# NightOwl Intelligence - Production FastAPI Runtime Dependencies (Python 3.14, Linux/Windows)
+# Excludes local-only Streamlit fallback (which pulls requests -> charset-normalizer), Plotly,
+# Statsmodels (offline ETL only), Jinja2, and Pytest.
+# For full local dev, ETL rebuilds, tests, and Streamlit fallback use requirements.txt.
+
+# Core data engineering & analytics
+duckdb==2.0.1
+numpy==2.5.5
+pandas==3.1.2
+pyarrow==26.0.1
+tzdata==2026.6
+
+# Statistics & machine learning used by runtime services (forecasting, optimizer, driver attribution)
+scikit-learn==1.10.0
+scipy==1.18.1
+
+# API serving layer & optional external research provider client
+fastapi==0.168.4
+uvicorn==0.58.0
+pydantic==2.14.4
+httpx==0.29.0
