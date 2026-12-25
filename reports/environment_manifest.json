@@ -1,0 +1,24 @@
+{
+  "captured_at": "2026-12-25",
+  "os": "Windows 11",
+  "shell": "PowerShell 5.1",
+  "python_version": "3.14.0",
+  "node_version": "v22.19.0",
+  "npm_version": "10.9.3",
+  "git_branch": "feat/phase-6c-institutional-ux",
+  "checkpoint_commit": "dac6ffe",
+  "python_core_manifest": "requirements.txt",
+  "additional_venv_runtime_pins": {
+    "fastapi": "0.168.4",
+    "uvicorn": "0.58.0",
+    "pydantic": "2.14.4",
+    "httpx": "0.29.0",
+    "jinja2": "3.1.6"
+  },
+  "frontend_lockfile": "frontend/package-lock.json",
+  "database_engine": "duckdb==2.0.1",
+  "local_database_path": "data/processed/nightowl.duckdb",
+  "raw_dataset_dir": "data/raw",
+  "external_llm_provider_required": false,
+  "default_research_mode": "local"
+}

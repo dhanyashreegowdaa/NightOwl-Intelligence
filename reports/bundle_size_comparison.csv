@@ -1,0 +1,5 @@
+artifact,before_raw_bytes,after_raw_bytes,change_pct,before_gzip_kb,after_gzip_kb,status
+index_entry_chunk,344360,94435,-72.58,78.08,25.34,IMPROVED
+echarts_vendor_chunk,1036340,641310,-38.12,343.40,213.57,IMPROVED
+secondary_route_chunks,0,14_lazy_chunks_3.5_to_44.1kb,SPLIT,N/A,N/A,IMPROVED
+vite_build_seconds,14.15,9.73,-31.24,N/A,N/A,IMPROVED

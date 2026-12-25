@@ -1,0 +1,50 @@
+method,path,summary,operation_id
+GET,/,Root,root__get
+GET,/api/v1/business-answers,Business Answers,business_answers_api_v1_business_answers_get
+GET,/api/v1/business-answers/export.csv,Business Answers Csv,business_answers_csv_api_v1_business_answers_export_csv_get
+GET,/api/v1/cfo-memo,Cfo Memo,cfo_memo_api_v1_cfo_memo_get
+GET,/api/v1/cfo-memo/export.md,Cfo Memo Md,cfo_memo_md_api_v1_cfo_memo_export_md_get
+GET,/api/v1/cfo-memo/export.pdf,Cfo Memo Pdf,cfo_memo_pdf_api_v1_cfo_memo_export_pdf_get
+GET,/api/v1/data-quality,Data Quality,data_quality_api_v1_data_quality_get
+GET,/api/v1/decisions/action-plan,Decisions Action Plan,decisions_action_plan_api_v1_decisions_action_plan_get
+POST,/api/v1/decisions/analyze,Decisions Analyze,decisions_analyze_api_v1_decisions_analyze_post
+GET,/api/v1/decisions/baseline,Decisions Baseline,decisions_baseline_api_v1_decisions_baseline_get
+GET,/api/v1/decisions/capabilities,Decisions Capabilities,decisions_capabilities_api_v1_decisions_capabilities_get
+POST,/api/v1/decisions/compare,Decisions Compare,decisions_compare_api_v1_decisions_compare_post
+POST,/api/v1/decisions/counterfactual,Decisions Counterfactual,decisions_counterfactual_api_v1_decisions_counterfactual_post
+POST,/api/v1/decisions/drivers,Decisions Drivers,decisions_drivers_api_v1_decisions_drivers_post
+POST,/api/v1/decisions/export,Decisions Export,decisions_export_api_v1_decisions_export_post
+GET,/api/v1/decisions/markets,Decisions Markets,decisions_markets_api_v1_decisions_markets_get
+POST,/api/v1/decisions/portfolio,Decisions Portfolio,decisions_portfolio_api_v1_decisions_portfolio_post
+POST,/api/v1/decisions/risk,Decisions Risk,decisions_risk_api_v1_decisions_risk_post
+POST,/api/v1/decisions/weight-sensitivity,Decisions Weight Sensitivity,decisions_weight_sensitivity_api_v1_decisions_weight_sensitivity_post
+GET,/api/v1/experiment,Experiment,experiment_api_v1_experiment_get
+GET,/api/v1/filters,Filters,filters_api_v1_filters_get
+GET,/api/v1/financials,Financials,financials_api_v1_financials_get
+GET,/api/v1/forecast/backtesting,Forecast Backtesting,forecast_backtesting_api_v1_forecast_backtesting_get
+GET,/api/v1/forecast/backtesting/export.csv,Forecast Backtesting Export Csv,forecast_backtesting_export_csv_api_v1_forecast_backtesting_export_csv_get
+GET,/api/v1/forecast/demand,Forecast Demand,forecast_demand_api_v1_forecast_demand_get
+GET,/api/v1/forecast/export.csv,Forecast Export Csv,forecast_export_csv_api_v1_forecast_export_csv_get
+GET,/api/v1/forecast/financial-outlook,Forecast Financial Outlook,forecast_financial_outlook_api_v1_forecast_financial_outlook_get
+GET,/api/v1/forecast/models,Forecast Models,forecast_models_api_v1_forecast_models_get
+GET,/api/v1/forecast/overview,Forecast Overview,forecast_overview_api_v1_forecast_overview_get
+GET,/api/v1/health,Health,health_api_v1_health_get
+GET,/api/v1/markets,Markets,markets_api_v1_markets_get
+GET,/api/v1/metrics,Metrics,metrics_api_v1_metrics_get
+GET,/api/v1/operations,Operations,operations_api_v1_operations_get
+GET,/api/v1/optimizer/baseline,Optimizer Baseline,optimizer_baseline_api_v1_optimizer_baseline_get
+POST,/api/v1/optimizer/compare,Optimizer Compare,optimizer_compare_api_v1_optimizer_compare_post
+POST,/api/v1/optimizer/export,Optimizer Export,optimizer_export_api_v1_optimizer_export_post
+POST,/api/v1/optimizer/portfolio,Optimizer Portfolio,optimizer_portfolio_api_v1_optimizer_portfolio_post
+POST,/api/v1/optimizer/solve,Optimizer Solve,optimizer_solve_api_v1_optimizer_solve_post
+POST,/api/v1/optimizer/stress-test,Optimizer Stress Test,optimizer_stress_test_api_v1_optimizer_stress_test_post
+GET,/api/v1/overview,Overview,overview_api_v1_overview_get
+GET,/api/v1/research/capabilities,Research Capabilities,research_capabilities_api_v1_research_capabilities_get
+GET,/api/v1/research/evidence/{evidence_id},Research Get Evidence,research_get_evidence_api_v1_research_evidence__evidence_id__get
+POST,/api/v1/research/export,Research Export Brief,research_export_brief_api_v1_research_export_post
+POST,/api/v1/research/follow-up,Research Follow Up,research_follow_up_api_v1_research_follow_up_post
+GET,/api/v1/research/health,Research Health,research_health_api_v1_research_health_get
+POST,/api/v1/research/query,Research Query,research_query_api_v1_research_query_post
+GET,/api/v1/research/starter-questions,Research Starter Questions,research_starter_questions_api_v1_research_starter_questions_get
+GET,/api/v1/simulator/baseline,Simulator Baseline,simulator_baseline_api_v1_simulator_baseline_get
+POST,/api/v1/simulator/run,Simulator Run,simulator_run_api_v1_simulator_run_post

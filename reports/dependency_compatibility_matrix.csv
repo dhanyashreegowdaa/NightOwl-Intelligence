@@ -1,0 +1,21 @@
+package,pinned_version,role,verified_in_venv,manifest
+duckdb,2.0.1,Analytical warehouse,YES,requirements.txt
+numpy,2.5.5,Numerical computing,YES,requirements.txt
+pandas,3.1.2,Dataframes & ETL,YES,requirements.txt
+pyarrow,26.0.1,Parquet I/O,YES,requirements.txt
+tzdata,2026.6,Windows IANA IST timezone DB,YES,requirements.txt
+scikit-learn,1.10.0,Forecasting (gbr_pooled),YES,requirements.txt
+scipy,1.18.1,SLSQP optimization & hypothesis tests,YES,requirements.txt
+statsmodels,0.15.0,HC3 & statistical checks,YES,requirements.txt
+fastapi,0.168.4,REST API framework,YES,requirements.txt
+uvicorn,0.58.0,ASGI server,YES,requirements.txt
+pydantic,2.14.4,Request/response schema validation,YES,requirements.txt
+httpx,0.29.0,Optional LLM HTTP client & TestClient,YES,requirements.txt
+jinja2,3.1.6,Template runtime,YES,requirements.txt
+plotly,7.2.0,Streamlit fallback charts,YES,requirements.txt
+streamlit,1.69.0,Fallback dashboard,YES,requirements.txt
+pytest,9.2.0,Testing framework,YES,requirements.txt
+react,18.3.1,UI library,YES (node_modules),frontend/package-lock.json
+echarts,5.6.0,Institutional charts,YES (node_modules),frontend/package-lock.json
+vite,6.4.6 (range ^6.2.0),Frontend bundler,YES (node_modules),frontend/package-lock.json
+vitest,3.2.7 (range ^3.0.7),Frontend tests,YES (node_modules),frontend/package-lock.json

@@ -1,0 +1,11 @@
+blocker_id,severity,category,description,resolution_evidence,status
+BLK-01,P1,Compliance,"Authenticated portal rubric weights, upload limits, repo visibility, dataset license, and live project link unverified/undeployed","Public deadline (Dec 26 2026 23:59 IST) & submission structure verified; authenticated portal check and public deployment pending",OPEN_RELEASE_GATE
+BLK-02,P2,Responsive UI,"True <500px mobile viewport emulation untested","Verified via Node 22 CDP Emulation.setDeviceMetricsOverride across 9/9 viewports incl. 430x932, 390x844, 360x800 (overflowX=false, 0 console/net errors)",RESOLVED
+BLK-03,P2,Responsive UI,"1024x768 header Command Palette clip","Fixed in AppShell.tsx & re-verified in Phase 10.3 (1024x768 overflowX=false)",RESOLVED
+BLK-04,P2,Reproducibility,"Missing API runtime deps in requirements.txt","Pinned fastapi/uvicorn/pydantic/httpx/jinja2 in requirements.txt; pip check clean",RESOLVED_MANIFEST
+BLK-05,P2,AI/Security,"Live LLM eval, online pip-audit/npm-audit, clean-venv install, and Docker build untested offline","Offline sandbox & docker CLI unavailable; local secret scan (382 files, 0 hits) & pip check PASS",OPEN_NOT_TESTED
+BLK-06,P2,Research Routing,"Fresh V3 phrasing gaps (V3-02, V3-03, V3-05)","Fixed in src/research/intent_router.py (with EVL-031 precision guard); V3 reg 3/3 PASS; V4 57/60 (95.0%, 60/60 claims verified, self-authored disclosure)",ADDRESSED
+BLK-10,P2,Research Provenance,"RI-12 claim observation period mismatch","Fixed in src/research/orchestrator.py (18/18 PASS)",RESOLVED
+BLK-07,P3,Warnings,"Benign StarletteDeprecationWarning, React Router v6 future notices, jsdom getContext warning in Vitest","No functional or runtime browser impact",OPEN
+BLK-08,P3,Performance,"ECharts vendor chunk 1,036 kB raw (343 kB gzip)","React.lazy on 14 routes + echarts/core: entry 344.36 -> 94.44 kB (-72.6%), ECharts 1,036.34 -> 641.31 kB (-38.1%)",IMPROVED
+BLK-09,P3,Portability,"Historical frontend_transformation_report.md archive mentions local Windows path (no secret)","Archive left intact; submission/ has 0 local path leaks",OPEN

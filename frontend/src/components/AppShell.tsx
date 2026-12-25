@@ -210,15 +210,15 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="min-h-screen w-full max-w-full overflow-x-hidden flex flex-col bg-[#F4F3EF] text-[#101C2B]">
       {/* Primary Midnight Navy Institutional Header */}
       <header className="sticky top-0 z-40 bg-[#101C2B] text-white border-b border-[#C7AD80]/55">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+        <div className="mx-auto max-w-[1440px] px-3 sm:px-6 lg:px-5 xl:px-8 h-14 flex items-center justify-between gap-2 xl:gap-4 min-w-0">
           {/* Brand Identity */}
-          <NavLink to="/" className="flex items-center gap-3 shrink-0 group">
+          <NavLink to="/" className="flex items-center gap-2.5 shrink-0 group">
             <BrandMark className="h-7 w-7" inverted />
             <div className="leading-none">
-              <div className="text-[12.5px] font-semibold tracking-[0.14em] uppercase text-white group-hover:text-[#DFD0B4] transition-colors">
+              <div className="text-[11.5px] xl:text-[12.5px] font-semibold tracking-[0.12em] uppercase text-white group-hover:text-[#DFD0B4] transition-colors whitespace-nowrap">
                 NightOwl Intelligence
               </div>
-              <div className="hidden sm:block text-[10px] tracking-[0.06em] text-[#B6C4D4] mt-0.5">
+              <div className="hidden xl:block text-[10px] tracking-[0.06em] text-[#B6C4D4] mt-0.5">
                 Executive Decision Intelligence Platform
               </div>
             </div>
@@ -228,7 +228,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <nav
             ref={navRef}
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center h-full gap-1"
+            className="hidden lg:flex items-center h-full gap-0.5 xl:gap-1 min-w-0"
           >
             {NAV_GROUPS.map((group) => {
               const active = isGroupActive(group);
@@ -249,7 +249,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                       else setOpenMenu(group.id);
                     }}
                     className={cn(
-                      "h-full px-3 inline-flex items-center gap-1 text-[12.5px] font-medium whitespace-nowrap border-b-2 transition-colors",
+                      "h-full px-2 xl:px-3 inline-flex items-center gap-1 text-[11.5px] xl:text-[12.5px] font-medium whitespace-nowrap border-b-2 transition-colors",
                       active
                         ? "border-[#C7AD80] text-white"
                         : "border-transparent text-[#CBD5E1] hover:text-white hover:border-white/25"
@@ -323,9 +323,9 @@ export function AppShell({ children }: { children: ReactNode }) {
       </header>
 
       {/* Contextual Analytical Scope Sub-bar */}
-      <div className="border-b border-[#DDD9CE] bg-[#FFFFFF]">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2.5 text-[12px]">
-          <div className="flex items-center gap-2 min-w-0">
+      <div className="border-b border-[#DDD9CE] bg-[#FFFFFF] overflow-x-hidden">
+        <div className="mx-auto max-w-[1440px] px-3 sm:px-6 lg:px-5 xl:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-[12px] min-w-0">
+          <div className="flex items-center gap-2 min-w-0 max-w-full">
             <span className="eyebrow text-[#687789] hidden sm:inline">{meta.section}</span>
             <span className="text-[#C7AD80] hidden sm:inline">/</span>
             <h1 className="text-[13.5px] font-semibold text-[#101C2B] truncate">{meta.title}</h1>
@@ -337,8 +337,8 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
 
           {meta.showScopeControls ? (
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 w-full sm:w-auto max-w-full min-w-0">
-              <div className="flex flex-wrap items-center gap-1 min-w-0">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 w-full sm:w-auto max-w-full min-w-0">
+              <div className="flex flex-wrap items-center gap-1 min-w-0 max-w-full">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[#5C6B7C] shrink-0 mr-0.5">Scope</span>
                 <input
                   type="date"
@@ -347,7 +347,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   min={minDate}
                   max={filters.endDate}
                   onChange={(e) => setStartDate(e.target.value)}
-                  className="w-[112px] sm:w-auto border border-[#DDD9CE] bg-[#F4F3EF] px-1.5 py-0.5 text-[11px] tabular-nums text-[#101C2B] focus:border-[#101C2B] focus:outline-none"
+                  className="w-[106px] sm:w-auto min-w-0 border border-[#DDD9CE] bg-[#F4F3EF] px-1 py-0.5 text-[10.5px] sm:text-[11px] tabular-nums text-[#101C2B] focus:border-[#101C2B] focus:outline-none"
                 />
                 <span className="text-[#687789]">–</span>
                 <input
@@ -357,17 +357,17 @@ export function AppShell({ children }: { children: ReactNode }) {
                   min={filters.startDate}
                   max={maxDate}
                   onChange={(e) => setEndDate(e.target.value)}
-                  className="w-[112px] sm:w-auto border border-[#DDD9CE] bg-[#F4F3EF] px-1.5 py-0.5 text-[11px] tabular-nums text-[#101C2B] focus:border-[#101C2B] focus:outline-none"
+                  className="w-[106px] sm:w-auto min-w-0 border border-[#DDD9CE] bg-[#F4F3EF] px-1 py-0.5 text-[10.5px] sm:text-[11px] tabular-nums text-[#101C2B] focus:border-[#101C2B] focus:outline-none"
                 />
               </div>
 
-              <div className="flex items-center gap-1.5 min-w-0">
-                <span className="text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#5C6B7C] shrink-0">Market</span>
+              <div className="flex items-center gap-1 min-w-0 max-w-full">
+                <span className="text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#5C6B7C] shrink-0">Market</span>
                 <select
                   aria-label="Filter by city"
                   value={filters.cities.length === 1 ? filters.cities[0] : ""}
                   onChange={(e) => setCities(e.target.value ? [e.target.value] : [])}
-                  className="max-w-[130px] border border-[#DDD9CE] bg-[#F4F3EF] px-1.5 py-0.5 text-[11px] text-[#101C2B] focus:border-[#101C2B] focus:outline-none"
+                  className="max-w-[116px] sm:max-w-[130px] min-w-0 border border-[#DDD9CE] bg-[#F4F3EF] px-1.5 py-0.5 text-[10.5px] sm:text-[11px] text-[#101C2B] focus:border-[#101C2B] focus:outline-none"
                 >
                   <option value="">All 4 Markets</option>
                   {cityOptions.map((c) => (
@@ -376,13 +376,13 @@ export function AppShell({ children }: { children: ReactNode }) {
                 </select>
               </div>
 
-              <div className="flex items-center gap-1.5 min-w-0 max-w-full">
-                <span className="text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#5C6B7C] shrink-0">Basis</span>
+              <div className="flex items-center gap-1 min-w-0 max-w-full">
+                <span className="text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#5C6B7C] shrink-0">Basis</span>
                 <select
                   aria-label="Refund scenario"
                   value={filters.scenario}
                   onChange={(e) => setScenario(e.target.value as RefundScenario)}
-                  className="max-w-[190px] border border-[#DDD9CE] bg-[#F4F3EF] px-1.5 py-0.5 text-[11px] text-[#101C2B] focus:border-[#101C2B] focus:outline-none"
+                  className="max-w-[175px] sm:max-w-[190px] min-w-0 border border-[#DDD9CE] bg-[#F4F3EF] px-1.5 py-0.5 text-[10.5px] sm:text-[11px] text-[#101C2B] focus:border-[#101C2B] focus:outline-none"
                 >
                   <option value="A">Scenario A · Official (0%)</option>
                   <option value="B">Scenario B · Sensitivity (22%)</option>

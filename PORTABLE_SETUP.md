@@ -39,13 +39,12 @@ Default mode is `RESEARCH_PROVIDER=local` (zero API cost, deterministic verified
 
 ## 4. Python Virtual Environment & Dependencies
 
-Create `.venv` and install pinned dependencies from `requirements.txt`, **plus** the FastAPI runtime dependencies verified in the source environment (which are not yet listed in `requirements.txt`):
+Create `.venv` and install all pinned backend dependencies (core analytics, ML, FastAPI server, HTTP client, Streamlit fallback, and Pytest) directly from `requirements.txt`:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pip install fastapi==0.168.4 uvicorn==0.58.0 pydantic==2.14.4 httpx==0.29.0 jinja2==3.1.6
 ```
 
 Verify key packages:

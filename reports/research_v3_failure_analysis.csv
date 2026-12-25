@@ -1,0 +1,4 @@
+case_id,question,original_v3_status,failure_root_cause,fix_applied,post_fix_status
+V3-02,What is the night performance of BLR vs HYD?,FAIL,City alias pairs missed by city_comparison regex,Widened city_comparison alias detection for BLR/HYD/GGN/BOM pairs,PASS
+V3-03,Show me the 16 dark stores profitability breakdown.,FAIL,store_comparison regex missed '16 dark stores',Widened regex to match '16 (dark )?stores',PASS
+V3-05,Keep order volume flat and optimize night break even.,FAIL,_extract_constraints missed 'keep ... flat',Added constancy-qualified keep pattern (preserving EVL-031 'keep all demand'),PASS

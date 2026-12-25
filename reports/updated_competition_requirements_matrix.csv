@@ -1,0 +1,10 @@
+requirement_id,category,requirement,status,notes
+COMP-01,Core Analysis,M1-M5 data cleaning/unit economics/experiment/Q1-Q12,PASS,Reconciled to full precision (0 drift)
+COMP-02,Official Questions,Q1-Q12 answered with executable SQL,PASS,sql/business_questions/q01-q12 & submission/official_business_answers.*
+COMP-03,CFO Recommendation,Defensible decision memo with explicit caveats,PASS,submission/cfo_memo.pdf
+COMP-04,AI Transparency,Disclose AI usage & deterministic arithmetic,PASS,submission/ai_usage_disclosure.md
+COMP-05,Forecasting & Optimization,Phase 8A/8B models & constrained optimizer,PASS,gbr_pooled val 0.11% rel (0.0169 pp) / holdout 2.38% rel gain
+COMP-06,Decision Intelligence,Phase 8D Shapley/risk/reversal/scorecard,PASS,32/32 eval incl. 10/10 adversarial
+COMP-07,Submission Deadline,Submit before Dec 26 2026 11:59 PM IST,OPEN_RELEASE_GATE,External manual action required
+COMP-08,Live Project Link,Publicly reachable deployed app link,OPEN_RELEASE_GATE,Docker/deployment configs ready; awaiting deploy authorization
+COMP-09,Authenticated Portal Rules,Exact rubric weights/upload limits/data license,NOT_TESTED,BLK-01 manual portal check

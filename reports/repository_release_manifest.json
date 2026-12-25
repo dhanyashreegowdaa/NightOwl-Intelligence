@@ -1,0 +1,11 @@
+{
+  "release_tag_proposed": "v1.0.0-rc.1",
+  "release_tag_created": false,
+  "branch": "feat/phase-6c-institutional-ux",
+  "base_commit": "dac6ffe2a045809f08cb1ad34eea997bca374466",
+  "pushed_to_remote": false,
+  "raw_data_excluded": true,
+  "duckdb_binary_excluded": true,
+  "secrets_found": 0,
+  "files_scanned": 382
+}

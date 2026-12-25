@@ -1,0 +1,10 @@
+artifact,location,in_git,size_mb,how_to_restore,required_for
+Raw competition datasets (9 files),data/raw/,NO,37.54,Secure private transfer (see PORTABLE_SETUP.md),Rebuild warehouse & Q11
+DuckDB analytical warehouse,data/processed/nightowl.duckdb,NO,162.15 (dir),Copy data/processed/ OR rebuild via src.* pipelines,FastAPI & Streamlit runtime
+Parquet analytical tables (27 files),data/processed/*.parquet,NO,included above,Rebuilt by Phase 2-8A pipelines,Auditing & DuckDB exports
+Source code & SQL queries,src/; api/; sql/; frontend/src/,YES,4.39 (total tracked),git clone + checkout feat/phase-6c-institutional-ux,Core application
+Python dependency manifest,requirements.txt,YES,<0.01,Tracked in Git (+ extra pins in PORTABLE_SETUP.md),Python .venv setup
+Frontend lockfile,frontend/package-lock.json,YES,0.13,Tracked in Git (npm ci),Frontend setup
+Sanitized env template,.env.example,YES,<0.01,Copy to .env locally,Optional LLM config
+CFO Memorandum PDF,reports/cfo_memo.pdf,YES,0.29,Tracked in Git (rebuilt by src/cfo_memo.py),Executive submission
+Validated reports & evaluations,reports/*.md; *.csv; *.json,YES,included above,Tracked in Git,Audit & submission

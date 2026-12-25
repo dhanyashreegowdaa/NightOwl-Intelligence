@@ -1,0 +1,16 @@
+method,endpoint,status_code,cold_ms,warm_median_ms,warm_max_ms,runs_total,errors
+GET,/api/v1/health,200,115.71,9.87,29.68,5,0
+GET,/api/v1/overview,200,228.43,193.08,276.19,5,0
+GET,/api/v1/financials,200,127.51,133.67,152.96,5,0
+GET,/api/v1/markets,200,118.59,113.31,124.05,5,0
+GET,/api/v1/operations,200,145.46,132.16,159.26,5,0
+GET,/api/v1/experiment,200,24.03,13.21,38.61,5,0
+GET,/api/v1/business-answers,200,59.67,62.18,92.73,5,0
+GET,/api/v1/cfo-memo,200,12.50,10.05,27.34,5,0
+GET,/api/v1/forecast/overview,200,82.35,48.20,66.48,5,0
+GET,/api/v1/forecast/demand?horizon=7,200,43.75,43.19,44.90,5,0
+GET,/api/v1/optimizer/baseline,200,60.24,9.88,29.20,5,0
+POST,/api/v1/optimizer/solve,200,177.79,222.51,306.69,5,0
+POST,/api/v1/research/query,200,290.09,362.93,401.35,5,0
+GET,/api/v1/decisions/capabilities,200,70.44,9.80,36.20,5,0
+POST,/api/v1/decisions/analyze,200,663.86,530.64,712.39,5,0

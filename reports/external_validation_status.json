@@ -1,0 +1,15 @@
+{
+  "live_external_llm": "NOT_TESTED",
+  "online_pip_audit": "NOT_TESTED",
+  "online_npm_audit": "NOT_TESTED",
+  "clean_venv_online_install": "NOT_TESTED",
+  "docker_build_and_run": "NOT_TESTED",
+  "authenticated_competition_portal": "NOT_TESTED",
+  "public_cloud_deployment": "NOT_TESTED",
+  "local_offline_alternatives_passing": {
+    "deterministic_research_mode": true,
+    "pip_check": true,
+    "secret_scan_382_files": true,
+    "cdp_mobile_390px_emulation": true
+  }
+}

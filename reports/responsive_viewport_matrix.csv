@@ -1,0 +1,10 @@
+viewport,mobile_emulation,inner_width,scroll_width,body_height,overflow_x,status
+1920x1080,false,1920,1913,1566,false,PASS
+1440x900,false,1440,1433,1566,false,PASS
+1366x768,false,1366,1359,1566,false,PASS
+1280x800,false,1280,1273,1598,false,PASS
+1024x768,false,1024,1017,2502,false,PASS
+768x1024,false,768,761,2841,false,PASS
+430x932,true,430,430,3496,false,PASS
+390x844,true,390,390,3744,false,PASS
+360x800,true,360,360,3848,false,PASS

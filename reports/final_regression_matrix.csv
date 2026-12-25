@@ -1,0 +1,12 @@
+area,baseline_verified,phase9_result,status
+Raw dataset integrity (9 SHA-256),9/9 unchanged,9/9 unchanged,PASS
+Data cleaning & dedup,316981 delivered (3702 dup removed),316981 delivered (3702 dup removed),PASS
+Financial baseline (Scen A/B/C),-631513.43 / -714893.05 / -1010511.71,-631513.43 / -714893.05 / -1010511.71,PASS
+Experiment ITT (42000 users),+14.85% ord / -12.48 var CM/user,+14.855% ord / -12.4774 var CM/user,PASS
+Official 12 business questions,12/12 SQL verified,12/12 SQL verified,PASS
+CFO memo v1.1 portability & PDF,0 local URIs / 3-page PDF,0 local URIs / 6/6 tests PASS,PASS
+Forecasting (Phase 8A),gbr_pooled 7d holdout WAPE 14.53%,tests/test_forecasting.py PASS,PASS
+Optimization (Phase 8B),SLSQP + Pareto + stress + portfolio,tests/test_optimization.py PASS,PASS
+Research (Phase 8C),82/82 + 22/22 + 39/42 Holdout v2,All research pytest suites PASS,PASS
+Decision Intelligence (Phase 8D),32/32 eval (10/10 adv),11/11 pytest + 1/1 vitest PASS,PASS
+Streamlit fallback,8 pages render cleanly,tests/test_dashboard.py 8/8 PASS,PASS

@@ -312,8 +312,6 @@ export function DecisionIntelligencePage() {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-[#C7AD80]">
-              <span>Phase 8D</span>
-              <span>·</span>
               <span>Explainable Decision Intelligence</span>
               <span>·</span>
               <span>Cutoff {data?.data_cutoff ?? "2026-11-22 IST"}</span>
@@ -323,7 +321,7 @@ export function DecisionIntelligencePage() {
             </h1>
             <p className="max-w-3xl text-xs text-slate-300">
               Combines validated historical unit economics, exact Shapley accounting attribution, ITT experiment evidence,
-              Phase 8A demand forecasts, Phase 8B constrained optimization, MCDA scoring, and minimax regret.
+              demand forecasts, constrained optimization, MCDA scoring, and minimax regret.
               Human executive approval is always required.
             </p>
           </div>

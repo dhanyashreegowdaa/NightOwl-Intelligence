@@ -1,0 +1,40 @@
+metric,reference_value,verified_value,tolerance,delta,status
+Raw orders rows,340249,340249,0,0,PASS
+Exact duplicate rows removed,1133,1133,0,0,PASS
+Semantic duplicate rows removed,2569,2569,0,0,PASS
+Total duplicate rows removed,3702,3702,0,0,PASS
+Test orders excluded,900,900,0,0,PASS
+Cancelled orders excluded,8661,8661,0,0,PASS
+Refund rows reconciled,10005,10005,0,0,PASS
+Cleaned delivered orders (16wk),316981,316981,0,0,PASS
+Post-launch delivered orders,173726,173726,0,0,PASS
+Post-launch night orders,29343,29343,0,0,PASS
+Post-launch day orders,144383,144383,0,0,PASS
+Night order share (%),16.89,16.8904,0.01,0.0004,PASS
+Eligible store-nights,896,896,0,0,PASS
+Actual night density (orders/sn),32.75,32.7489,0.01,0.0011,PASS
+Night AOV (INR),475.08,475.0760,0.01,0.0040,PASS
+Day AOV (INR),575.30,575.3008,0.01,0.0008,PASS
+Night var CM / order (INR),48.71,48.7096,0.01,0.0004,PASS
+Night var CM total (INR),1429286.57,1429286.5704,0.05,0.0004,PASS
+Total night fixed costs (INR),2060800.00,2060800.00,0.01,0.00,PASS
+Night CM after fixed Scen A (INR),-631513.43,-631513.4296,0.05,0.0004,PASS
+Night CM after fixed Scen B (INR),-714893.05,-714893.0512,0.05,0.0012,PASS
+Night CM after fixed Scen C (INR),-1010511.71,-1010511.7096,0.05,0.0004,PASS
+Night CM / order after fixed A (INR),-21.52,-21.5218,0.01,0.0018,PASS
+Day CM / order after fixed A (INR),97.17,97.1743,0.01,0.0043,PASS
+Continuous break-even density,47.22,47.2186,0.01,0.0014,PASS
+Integer break-even target,48,48,0,0,PASS
+Experiment assigned users,42000,42000,0,0,PASS
+Experiment control / treatment,20902 / 21098,20902 / 21098,0,0,PASS
+Experiment order lift (%),14.85,14.8550,0.01,0.0050,PASS
+Experiment conversion diff (pp),0.35,0.3531,0.01,0.0031,PASS
+Experiment var CM diff (INR/user),-12.48,-12.4774,0.01,0.0026,PASS
+Night repeat rate (%),85.72,85.72,0.01,0.00,PASS
+Night SLA on-time (%),80.31,80.31,0.01,0.00,PASS
+Day SLA on-time (%),66.58,66.58,0.01,0.00,PASS
+Night refund rate (%),2.72,2.72,0.01,0.00,PASS
+Forecast gbr_pooled val 7d WAPE (%),14.73,14.7251,0.01,0.0049,PASS
+Forecast hist_mean val 7d WAPE (%),14.74,14.7420,0.01,0.0020,PASS
+Forecast gbr_pooled holdout 7d WAPE (%),14.53,14.5344,0.01,0.0044,PASS
+Forecast hist_mean holdout 7d WAPE (%),14.89,14.8886,0.01,0.0014,PASS

@@ -1,0 +1,5 @@
+issue_id,page,severity,description,fix_applied,status
+UI-01,AppShell.tsx,P2,1024x768 header clipped right-edge Command Palette button,Tightened lg breakpoint padding/font/subtitle,RESOLVED
+UI-02,OverviewPage.tsx & MarketIntelligencePage.tsx,P2,Hyderabad and Gurugram scatter labels positioned closely,Set Hyderabad bottom and Gurugram top,RESOLVED
+UI-03,ForecastingPage / StrategyOptimizerPage / ResearchIntelligencePage / DecisionIntelligencePage,P3,Internal Phase 8A-8D milestone labels shown in UI,Replaced with clean product labels,RESOLVED
+UI-04,OverviewPage.tsx,P2,True <500px mobile viewport untested (desktop Chrome crops at ~500px),CSS hardened; DevTools/Playwright emulation still needed,OPEN_NOT_TESTED

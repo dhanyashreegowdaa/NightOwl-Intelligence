@@ -1,0 +1,27 @@
+{
+  "cases": [
+    {
+      "id": "V3-02",
+      "intent": "city_comparison",
+      "status": "COMPLETED",
+      "verified": true,
+      "passed": true
+    },
+    {
+      "id": "V3-03",
+      "intent": "store_comparison",
+      "status": "COMPLETED",
+      "verified": true,
+      "passed": true
+    },
+    {
+      "id": "V3-05",
+      "intent": "optimizer_locked_volume",
+      "status": "COMPLETED",
+      "verified": true,
+      "passed": true
+    }
+  ],
+  "passed": 3,
+  "total": 3
+}

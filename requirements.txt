@@ -1,4 +1,5 @@
-# NightOwl Intelligence — pinned dependencies verified in local .venv (Python 3.14.0)
+# NightOwl Intelligence — verified pinned dependencies (Python 3.14.0, Windows 11)
+
 # Core data engineering & analytics
 duckdb==2.0.1
 numpy==2.5.5
@@ -6,14 +7,21 @@ pandas==3.1.2
 pyarrow==26.0.1
 tzdata==2026.6
 
-# Statistics & experimentation
+# Statistics & machine learning
 scikit-learn==1.10.0
 scipy==1.18.1
 statsmodels==0.15.0
 
-# Visualization & dashboard (for later phases)
+# API serving layer (FastAPI backend & external HTTP provider client)
+fastapi==0.168.4
+uvicorn==0.58.0
+pydantic==2.14.4
+httpx==0.29.0
+jinja2==3.1.6
+
+# Visualization & preserved Streamlit fallback dashboard
 plotly==7.2.0
 streamlit==1.69.0
 
-# Testing
+# Testing & QA
 pytest==9.2.0

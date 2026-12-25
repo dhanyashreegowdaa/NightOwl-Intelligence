@@ -1,91 +1,78 @@
 # NightOwl Intelligence
 
-**Executive Decision Intelligence Platform** — *Clarity in complexity. Precision in decisions.*  
-**Competition:** AccioJob India AI Open — Round 2 (`Data Analyst (Gen AI) — Build`)  
-**Business Problem:** *Zippto Night Owl — Are late-night orders making or losing money?*
+Executive financial, operational, experimentation, forecasting, optimization, and explainable decision-intelligence platform evaluating **Zippto Night Owl** late-night delivery (`00:00–04:00 IST`) for **AccioJob India AI Open — Round 2**.
 
----
+## Executive Verdict
 
-## Project Status
+**Demand established. Financial viability remains unproven.** Across 56 post-launch operating nights (`28 Sep – 22 Nov 2026 IST`, 16 night-enabled stores, 896 store-nights), night orders contribute **`+₹48.71`/order** before fixed costs (`86.40%` positive), yet generate **`−₹6,31,513.43`** (**`−₹21.52`/order**) after `₹20,60,800` fixed dark-store costs. Recommended action: **Selective Continue & Restructure — Discontinue Unconditional Free Delivery** pending controlled pricing/MOV piloting and fixed-cost avoidability audits (human management approval required).
 
-- **Phases 1–5 (Complete):** Raw data audit, reproducible cleaning + DuckDB warehouse (`19/19 PASS`), unit economics (`15/15 PASS`), 42k ITT A/B experiment (`14/14 PASS`), and all 12 official competition business questions (`14/14 PASS`).
-- **Phase 6 (Complete — Preserved Fallback):** Midnight-themed **Streamlit + Plotly + DuckDB** dashboard (`app.py` + `pages/`).
-- **Phase 6B (Complete):** React + TypeScript + FastAPI architecture (`feat/phase-6b-react-frontend`).
-- **Phase 6C (Complete — Current Branch `feat/phase-6c-institutional-ux`):** **Institutional-Grade Product Experience Transformation** — horizontal Midnight Navy & Ivory navigation, Executive Command Centre masthead, live Strategic Decision Queue, expandable financial statement, Regional Financial Viability Matrix, Experiment Research Dossier, click-to-load 2D sensitivity surface, interactive Data Lineage, Metric Evidence Catalog, and live **Executive Presentation Mode**.
-- **Phase 7.1 (Complete):** **CFO Strategic Decision Memorandum `v1.1`** — reproducible generator (`src/cfo_memo.py`), executive 3-page A4 vector PDF (`reports/cfo_memo.pdf`), Markdown memo (`reports/cfo_memo.md`), technical appendix (`reports/cfo_memo_appendix.md`), correction audit (`reports/cfo_correction_report.md`), verified unadjusted & Bonferroni 3-arm sample-size tables, portable repository-relative links, 5 CSV registers, validation (`reports/cfo_memo_validation.md`), and compact `/cfo-memo` workspace integration.
-- **Phase 8A (Complete):** **Predictive Demand Intelligence** — leakage-free store-night panel (`896` rows = `16 × 56`, `29,343` orders), 7 models compared via strict chronological validation/holdout backtesting (`src/forecasting/`), empirical residual prediction intervals, direct reuse of `src.dashboard.simulator.compute_scenario` for Scenarios A/B/C, DuckDB + Parquet forecast tables, 7 FastAPI `/api/v1/forecast/*` endpoints, CSV exports, and `/forecasting` institutional React workspace.
-- **Phase 8B (Complete):** **Strategic Profitability Optimizer** — constrained multi-start nonlinear solver (`SLSQP`) with discrete integer store-night handling (`src/optimization/`), 6 strategy archetypes, genuine 3-objective Pareto frontier (`54/327` non-dominated), 10-shock stress testing, conditional store-portfolio evaluator, Phase 4 experiment & Phase 8A forecast integration, 6 FastAPI `/api/v1/optimizer/*` endpoints, CSV/JSON exports, and `/strategy` **Strategy & Capital Allocation** workspace.
-- **Phase 8C (Quality Gate Complete; Live LLM `NOT TESTED`):** **Evidence-Grounded AI Financial Research Intelligence** — typed 21-tool registry (`src/research/`), LLM `ResearchPlan` validator, **pre- & post-synthesis semantic claim-binding verification**, prompt-injection & read-only SQL guards (arbitrary NL2SQL disabled), type-aware CSV formula neutralization, resolvable `EV-*` evidence provenance, validated ECharts specs, configurable external LLM provider (live call **`NOT TESTED`**, no API key configured) + deterministic **Local analytical mode** fallback, **82/82 deterministic eval**, **frozen 42-case Holdout v2 (`39/42 = 92.86%`; business `27/30 = 90.0%`)**, **22/22 original holdout regression**, MD/CSV/JSON exports + browser Print-to-PDF, and `/research` terminal. **`138/138` Pytest PASS**, **`13/13` Vitest PASS**, **`tsc --noEmit` 0 errors**.
-- **Next (Not Started — Awaiting Review):** Phase 8D, deployment, final submission packaging, or GitHub push.
+## Verified Headline Metrics (Scenario A Official Basis)
 
-> Raw datasets (`data/raw/`) and processed outputs (`data/processed/`) are excluded from Git tracking via `.gitignore`. All 9 raw files remain unmodified.
+| Metric | Verified Value |
+| --- | --- |
+| Raw order rows → Cleaned delivered (16 weeks) | `340,249` → **`316,981`** (`3,702` exact+semantic duplicates, `900` test, `8,661` cancelled, `10,005` refunds reconciled) |
+| Post-launch orders (`28 Sep – 22 Nov 2026 IST`) | `173,726` (**`29,343` night** `16.89%` / `144,383` day) |
+| Night vs. Day AOV (gross GMV) | `₹475.08` vs. `₹575.30` |
+| Night Contribution (Scen A / B / C) | **`−₹6,31,513.43`** / `−₹7,14,893.05` / `−₹10,10,511.71` *(not net profit)* |
+| Break-even density | **`47.22`** cont. (`+44.2%`) / **`48`** target vs. `32.75` actual |
+| Regional extremes | Gurugram: worst total (`−₹2,65,379.95`) · Hyderabad: worst per-order (`−₹52.14`/order) · Bengaluru: closest (`−₹1.77`/order) |
+| Free-delivery ITT experiment (`n = 42,000`) | Orders **`+14.85%`** (`p=1.66e-10`) · Conv `+0.35 pp` (Holm `p=0.5503`, NS) · Var CM **`−₹12.48`/user** · Fee foregone **`₹168.29`/incremental order** |
 
----
+## System Architecture
 
-## Launch Commands (Windows PowerShell)
-
-### One-command launcher
-```powershell
-.\start_app.ps1
+```mermaid
+flowchart LR
+    Raw["data/raw/ (9 immutable files, SHA-256 verified)"] --> ETL["src/clean_data.py & unit_economics.py & experiment_analysis.py"]
+    ETL --> DB["DuckDB nightowl.duckdb (29 tables) + 27 Parquet"]
+    DB --> Eng["Shared Python Engines (simulator, forecasting, optimization, research, decision_intelligence)"]
+    Eng --> API["FastAPI (api/main.py, 49 OpenAPI routes, read-only DuckDB)"]
+    API --> UI["React 18 + TS + ECharts SPA (15 routes)"]
+    DB --> ST["Streamlit Fallback (app.py + pages/1-7)"]
 ```
 
-### Manual two-terminal launch
-Terminal 1 — FastAPI read-only backend (`http://127.0.0.1:8000`):
-```powershell
-.\.venv\Scripts\python.exe -m uvicorn api.main:app --host 127.0.0.1 --port 8000 --reload
-```
-Terminal 2 — React + Vite frontend (`http://localhost:5173`):
-```powershell
-Set-Location frontend
-npm install   # first time only
-npm run dev
-```
+## Capabilities
 
-- **Platform UI:** `http://localhost:5173`
-- **FastAPI OpenAPI Docs:** `http://127.0.0.1:8000/docs`
-- **Streamlit Fallback:** `.\.venv\Scripts\streamlit.exe run app.py` (`http://localhost:8501`)
+- **Command Centre:** Executive Overview, Strategic Priorities, Guided Presentation Mode
+- **Business Intelligence:** Expandable Financial Viability Statement, Regional Viability Matrix (`Hyderabad`/`Gurugram` separated), Consumer & Operations (repeat vs retention, SLA vs speed)
+- **Decision Lab:** 42k ITT Experiment Lab, Scenario Studio, Predictive Demand Intelligence (`gbr_pooled`, 7d holdout WAPE `14.53%`), Constrained Profitability Optimizer (SLSQP, Pareto `54/327`, 10-shock stress), Explainable Decision Intelligence (exact 64-coalition Shapley accounting bridge, MCDA, minimax regret, 90-day roadmap)
+- **Research & Governance:** 29-tool Evidence-Grounded Research Terminal (`Local Analytical Mode` offline default; zero arbitrary NL2SQL; live external LLM **`NOT TESTED`**), CFO Memo `v1.1` 3-page A4 PDF, Official Q1–Q12 SQL Dossier, Data Integrity & Lineage
 
----
+## Technology Stack
 
-## Navigation Architecture
+Python `3.14.0`, DuckDB `2.0.1`, Pandas, NumPy, SciPy, Scikit-learn, Statsmodels, FastAPI, Uvicorn, Pydantic, httpx, Streamlit, Plotly, React `18`, TypeScript, Vite `6`, Tailwind CSS, ECharts `5`, Vitest, Pytest.
 
-- **Command Centre:** Executive Overview (`/`) · Strategic Priorities (`/priorities`)
-- **Business Intelligence:** Financial Viability Analysis (`/financials`) · Regional Performance Intelligence (`/markets`) · Consumer & Operational Analytics (`/operations`)
-- **Decision Lab:** Experimental Evidence & Policy Evaluation (`/experiment`) · Strategic Scenario Modelling (`/simulator`) · Predictive Demand Intelligence (`/forecasting`) · Strategy & Capital Allocation (`/strategy`)
-- **Research:** Research Intelligence (`/research`) · CFO Memorandum (`/cfo-memo`) · Analytical Research Dossier (`/business-answers`) · Official Business Questions (`/business-answers?view=ledger`) · Metric Evidence (`/research/metrics`)
-- **Governance:** Data Integrity, Interactive Data Lineage, Methodology, Validation & Limitations (`/data-methodology?tab=...`)
-- **Cross-App Controls:** `Present` (6-slide live **Executive Presentation Mode**), **`Ctrl+K` / `⌘K`** Command Palette, and contextual **Evidence Traceability** drawers.
-
----
-
-## Verification Commands (Windows PowerShell)
+## Quick Start (Windows PowerShell)
 
 ```powershell
-# Run Phase 8A predictive demand pipeline (DuckDB + Parquet + reports)
-.\.venv\Scripts\python.exe -m src.forecasting.pipeline
+# 1. Setup virtual env, Python dependencies (requirements.txt), npm ci, and .env
+.\scripts\setup.ps1
 
-# Run Phase 8B strategic profitability optimizer pipeline
-.\.venv\Scripts\python.exe -m src.optimization.pipeline
+# 2. Restore data/raw/ (9 files) & data/processed/nightowl.duckdb per PORTABLE_SETUP.md
 
-# Run Phase 8C 82-case research evaluation suite
-.\.venv\Scripts\python.exe -m src.research.evaluation
+# 3. Start FastAPI (http://127.0.0.1:8000) + React UI (http://localhost:5173)
+.\scripts\start.ps1
 
-# Full backend + API + forecasting + optimizer + research + Streamlit fallback tests (110/110 PASS)
-.\.venv\Scripts\python.exe -m pytest -v
+# 4. Run full validation suite (Pytest, TypeScript, Vitest, Vite build)
+.\scripts\validate.ps1
 
-# Frontend strict typecheck, Vitest (7/7 PASS), and production build
-Set-Location frontend
-npm run typecheck
-npm test
-npm run build
+# 5. Stop NightOwl servers safely
+.\scripts\stop.ps1
 ```
 
-## Phase 8D — Explainable Decision Intelligence
+Streamlit fallback: `.\.venv\Scripts\python.exe -m streamlit run app.py`.
 
-Run the reproducible Phase 8D pipeline generating all 15 `reports/decision_*` artifacts:
+## Verification Status
 
-```powershell
-.\.venv\Scripts\python.exe -m src.decision_intelligence.pipeline
-```
+- **Backend Pytest:** `149 passed, 0 failed, 0 skipped`
+- **Frontend Vitest / TS / Build:** `14 passed, 0 failed` / `0` TS errors / `vite build` PASS
+- **Research Intelligence:** `82/82` deterministic · `39/42` frozen Holdout v2 (preserved) · `3/3` V2 regression · `18/18` Phase 9.3 live suite · `7/10` fresh un-tuned V3 · Live external LLM **`NOT TESTED`**
+- **Decision Intelligence:** `32/32` (`10/10` adversarial)
+- **Release Status:** **`CONDITIONALLY READY`** (`0` P0, `1` P1 external competition portal gate — rubric/deadline/license absent from repo).
 
-Access the interactive 6-tab workspace at `/decision-intelligence` (under **Decision Lab**), backed by `/api/v1/decisions/*` and integrated into `/research` (29 approved analytical tools). All recommendations require human management approval; live external LLM verification remains `NOT TESTED` without `RESEARCH_API_KEY`.
+## Security, Privacy & Known Limitations
+
+- `data/raw/` and `data/processed/` are excluded from Git (redistribution rights unverified).
+- No real credentials committed; `.env` strictly ignored; raw `customer_id` excluded from research outputs and exports.
+- Contribution margin excludes corporate overhead, marketing, technology, and taxes (**not** net profit).
+- Local SLSQP optima (`FEASIBLE_LOCAL`) ≠ global optima; deterministic stress counts (`2/10`) ≠ probabilities; static dataset snapshot ends `2026-11-22 IST`.
+- See [PORTABLE_SETUP.md](PORTABLE_SETUP.md), [DEVELOPMENT_HANDOVER.md](DEVELOPMENT_HANDOVER.md), [DEPLOYMENT.md](DEPLOYMENT.md), [reports/phase_9_master_final_report.md](reports/phase_9_master_final_report.md), and `submission/`.

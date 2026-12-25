@@ -1,0 +1,11 @@
+blocker_id,severity,category,description,impact,recommended_action,status
+BLK-01,P1,Compliance,"Official competition rubric PDF, deadline, upload format, and data license absent from repository",External mandatory submission rules unverified,Verify manually on competition portal before submitting,OPEN_RELEASE_GATE
+BLK-02,P2,Responsive UI,"True <500px mobile viewport emulation untested (desktop Chrome headless crops at ~500px)",Cannot confirm zero overflow at 390px without device emulation,Test in Chrome DevTools emulation or Playwright,OPEN_NOT_TESTED
+BLK-03,P2,Responsive UI,"1024x768 header Command Palette clip",Fixed via AppShell compaction & verified in overview_1024x768_after.png,None,RESOLVED
+BLK-04,P2,Reproducibility,"Missing API runtime deps in requirements.txt",Added pinned fastapi/uvicorn/pydantic/httpx/jinja2 to requirements.txt,Run clean venv install when online,RESOLVED_MANIFEST
+BLK-05,P2,AI/Security,"Live LLM eval, online pip-audit/npm-audit, and clean-venv install untested offline",External runtime/advisory status unverified,Run on networked machine with key if needed,OPEN_NOT_TESTED
+BLK-06,P2,Research Routing,"Fresh un-tuned V3 10-question check scored 7/10 (V3-02, V3-03, V3-05)",Narrow phrasing gaps; security 100% & frozen V2 preserved,Optional future router refinement,OPEN_KNOWN_GAP
+BLK-10,P2,Research Provenance,"RI-12 claim observation period mismatch (2026-09-28 vs 2026-08-03)",Fixed in src/research/orchestrator.py; 18/18 PASS,None,RESOLVED
+BLK-07,P3,Warnings,"Benign StarletteDeprecationWarning & React Router v6 notices",No functional impact,Optional future upgrade,OPEN
+BLK-08,P3,Performance,"ECharts vendor chunk 1,036 kB raw (343 kB gzip)",First-load bundle advisory,Optional code splitting,OPEN
+BLK-09,P3,Portability,"Historical frontend_transformation_report.md archive mentions local Windows path (no secret)",Archive doc only; submission/ has 0 leaks,Leave archive intact,OPEN

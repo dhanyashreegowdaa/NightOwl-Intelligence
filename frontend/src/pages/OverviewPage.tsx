@@ -236,7 +236,7 @@ export function OverviewPage() {
           data: cities.map((c) => {
             const labelPos: Record<string, "left" | "right" | "top" | "bottom"> = {
               Hyderabad: "bottom",
-              Gurugram: "right",
+              Gurugram: "top",
               Mumbai: "bottom",
               Bengaluru: "bottom",
             };
@@ -294,14 +294,14 @@ export function OverviewPage() {
   const expVarRow = expQ.data?.hypothesis_tests.find((r) => r.metric === "post_night_cm_before_store_a");
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 w-full min-w-0 max-w-full overflow-x-hidden">
       {/* Midnight Navy Executive Assessment Masthead */}
-      <section className="bg-[#101C2B] text-white border border-[#101C2B] border-t-2 border-t-[#C7AD80] overflow-hidden">
-        <div className="grid grid-cols-1 lg:grid-cols-12">
+      <section className="bg-[#101C2B] text-white border border-[#101C2B] border-t-2 border-t-[#C7AD80] overflow-hidden w-full max-w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 min-w-0">
           {/* Left Narrative */}
-          <div className="lg:col-span-7 min-w-0 p-5 sm:p-8 flex flex-col justify-between gap-6 border-b lg:border-b-0 lg:border-r border-white/12">
-            <div>
-              <div className="flex flex-wrap items-center gap-2.5 mb-3">
+          <div className="lg:col-span-7 min-w-0 p-4 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6 border-b lg:border-b-0 lg:border-r border-white/12">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2 mb-3">
                 <span className="eyebrow text-[#C7AD80]">
                   Executive Assessment · Scenario {filters.scenario}
                 </span>
@@ -310,7 +310,7 @@ export function OverviewPage() {
                   {filters.startDate} → {filters.endDate}
                 </span>
               </div>
-              <h2 className="text-[26px] sm:text-[32px] font-semibold tracking-[-0.02em] leading-[1.16] text-white max-w-xl">
+              <h2 className="text-[22px] sm:text-[32px] font-semibold tracking-[-0.02em] leading-[1.18] text-white max-w-xl break-words">
                 {nightProfitable
                   ? "Night demand established. Contribution margin is positive."
                   : "Demand established. Financial viability remains unproven."}

@@ -1,0 +1,14 @@
+{
+  "executed_at": "2026-12-25",
+  "backend_pytest": {"passed": 149, "failed": 0, "skipped": 0, "warnings": 1, "duration_s": 75.63, "exit_code": 0},
+  "frontend_vitest": {"passed": 14, "failed": 0, "skipped": 0, "test_files": 4, "duration_s": 15.30, "exit_code": 0},
+  "frontend_typecheck": {"status": "PASS", "errors": 0, "exit_code": 0},
+  "frontend_build": {"status": "PASS", "duration_s": 14.71, "exit_code": 0},
+  "decision_evaluation": {"passed": 32, "total": 32, "adversarial_passed": 10, "adversarial_total": 10},
+  "research_deterministic_eval": {"passed": 82, "total": 82},
+  "research_holdout_v1_frozen": {"passed": 13, "total": 22},
+  "research_holdout_v1_regression": {"passed": 22, "total": 22},
+  "research_holdout_v2_frozen": {"passed": 39, "total": 42, "business": "27/30", "unsupported": "6/6", "security": "6/6"},
+  "live_external_llm": "NOT_TESTED",
+  "browser_visual_captures": {"captured": 8, "pass_desktop": true, "p2_viewport_notes": ["1024x768 header Cmd+K clip", "390x844 mobile horizontal overflow on /"]}
+}

@@ -1,0 +1,15 @@
+{
+  "package_dir": "submission/",
+  "artifact_count": 10,
+  "raw_data_included": false,
+  "local_path_leaks": 0,
+  "checksum_reference": "reports/final_submission_verification.md",
+  "deadline_ist": "2026-12-26T23:59:00+05:30",
+  "public_required_items": [
+    "live_project_link",
+    "repository_or_document_link",
+    "three_line_summary",
+    "15_to_20_min_ai_proctored_walkthrough"
+  ],
+  "submitted_externally": false
+}

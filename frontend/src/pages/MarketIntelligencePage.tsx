@@ -124,7 +124,7 @@ export function MarketIntelligencePage() {
             const isSelected = filters.cities.length === 0 || filters.cities.includes(c.city);
             const labelPos: Record<string, "left" | "right" | "top" | "bottom"> = {
               Hyderabad: "bottom",
-              Gurugram: "right",
+              Gurugram: "top",
               Mumbai: "bottom",
               Bengaluru: "bottom",
             };

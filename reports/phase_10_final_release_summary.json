@@ -1,0 +1,56 @@
+{
+  "project": "NightOwl Intelligence",
+  "phase": "10.0-10.9",
+  "release_date": "2026-12-25",
+  "branch": "feat/phase-6c-institutional-ux",
+  "base_commit": "dac6ffe2a045809f08cb1ad34eea997bca374466",
+  "final_release_status": "CONDITIONALLY READY",
+  "competition_deadline_ist": "2026-12-26T23:59:00+05:30",
+  "tests": {
+    "backend_pytest": "149/149 PASS (1 benign StarletteDeprecationWarning, 85.00s)",
+    "research_eval_82": "82/82 PASS",
+    "research_v3_regression": "3/3 PASS (post-fix)",
+    "research_holdout_v2_frozen": "39/42 preserved",
+    "research_holdout_v4": "57/60 (95.0%, 60/60 claims verified, self-authored disclosure)",
+    "frontend_tsc": "0 errors",
+    "frontend_vitest": "14/14 PASS (11.64s)",
+    "frontend_build": "PASS (9.73s)",
+    "cdp_browser_viewports": "9/9 PASS (incl. true 390x844 & 360x800, 0 console/net errors)"
+  },
+  "bundle_optimization": {
+    "entry_chunk_bytes_before": 344360,
+    "entry_chunk_bytes_after": 94435,
+    "entry_reduction_pct": -72.58,
+    "echarts_chunk_bytes_before": 1036340,
+    "echarts_chunk_bytes_after": 641310,
+    "echarts_reduction_pct": -38.12,
+    "lazy_route_chunks": 14
+  },
+  "security": {
+    "files_scanned": 382,
+    "secret_hits": 0,
+    "restricted_data_hits": 0,
+    "pip_check": "PASS",
+    "online_pip_audit": "NOT_TESTED",
+    "online_npm_audit": "NOT_TESTED",
+    "clean_venv_online_install": "NOT_TESTED",
+    "docker_build": "NOT_TESTED",
+    "live_external_llm": "NOT_TESTED"
+  },
+  "blockers": {
+    "P0": 0,
+    "P1_open_release_gate": ["BLK-01"],
+    "P2_resolved": ["BLK-02", "BLK-03", "BLK-04", "BLK-10"],
+    "P2_addressed": ["BLK-06"],
+    "P2_open_not_tested": ["BLK-05"],
+    "P3_improved": ["BLK-08"],
+    "P3_open": ["BLK-07", "BLK-09"]
+  },
+  "external_actions_taken": {
+    "git_commit": false,
+    "git_tag": false,
+    "git_push": false,
+    "public_deploy": false,
+    "competition_submitted": false
+  }
+}

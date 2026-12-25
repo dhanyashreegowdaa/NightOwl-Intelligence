@@ -419,7 +419,7 @@ export function ResearchIntelligencePage() {
         <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="eyebrow text-[#C7AD80]">Phase 8C · Research Intelligence</span>
+              <span className="eyebrow text-[#C7AD80]">Research Intelligence</span>
               <Badge tone={provMode === "AI-assisted research" ? "positive" : "champagne"}>{provMode}</Badge>
             </div>
             <h2 className="text-[18px] sm:text-[20px] font-semibold tracking-tight text-white mt-1">

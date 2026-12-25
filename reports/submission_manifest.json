@@ -1,0 +1,20 @@
+{
+  "project": "NightOwl Intelligence",
+  "branch": "feat/phase-6c-institutional-ux",
+  "status": "CONDITIONALLY_READY",
+  "generated_at": "2026-12-25",
+  "files": [
+    "ai_usage_disclosure.md",
+    "architecture.md",
+    "cfo_memo.pdf",
+    "demo_script.md",
+    "official_business_answers.csv",
+    "official_business_answers.md",
+    "README.md",
+    "executive_summary.md",
+    "methodology.md",
+    "submission_manifest.json"
+  ],
+  "raw_datasets_included": false,
+  "reason_raw_excluded": "Redistribution rights unverified in data/raw/README.md"
+}

@@ -1,0 +1,79 @@
+{
+  "base_url": "http://localhost:4173",
+  "matrix": [
+    {
+      "viewport": "1920x1080",
+      "mobile": false,
+      "innerW": 1920,
+      "scrollW": 1913,
+      "bodyH": 1566,
+      "overflowX": false
+    },
+    {
+      "viewport": "1440x900",
+      "mobile": false,
+      "innerW": 1440,
+      "scrollW": 1433,
+      "bodyH": 1566,
+      "overflowX": false
+    },
+    {
+      "viewport": "1366x768",
+      "mobile": false,
+      "innerW": 1366,
+      "scrollW": 1359,
+      "bodyH": 1566,
+      "overflowX": false
+    },
+    {
+      "viewport": "1280x800",
+      "mobile": false,
+      "innerW": 1280,
+      "scrollW": 1273,
+      "bodyH": 1598,
+      "overflowX": false
+    },
+    {
+      "viewport": "1024x768",
+      "mobile": false,
+      "innerW": 1024,
+      "scrollW": 1017,
+      "bodyH": 2502,
+      "overflowX": false
+    },
+    {
+      "viewport": "768x1024",
+      "mobile": false,
+      "innerW": 768,
+      "scrollW": 761,
+      "bodyH": 2841,
+      "overflowX": false
+    },
+    {
+      "viewport": "430x932",
+      "mobile": true,
+      "innerW": 430,
+      "scrollW": 430,
+      "bodyH": 3496,
+      "overflowX": false
+    },
+    {
+      "viewport": "390x844",
+      "mobile": true,
+      "innerW": 390,
+      "scrollW": 390,
+      "bodyH": 3744,
+      "overflowX": false
+    },
+    {
+      "viewport": "360x800",
+      "mobile": true,
+      "innerW": 360,
+      "scrollW": 360,
+      "bodyH": 3848,
+      "overflowX": false
+    }
+  ],
+  "console_errors": [],
+  "failed_net": []
+}

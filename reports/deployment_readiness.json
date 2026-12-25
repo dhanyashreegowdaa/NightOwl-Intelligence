@@ -1,0 +1,8 @@
+{
+  "local_demo": "READY",
+  "public_cloud": "NOT_APPROVED_PENDING_AUTH_AND_DATA_LICENSE",
+  "scripts": ["scripts/setup.ps1", "scripts/start.ps1", "scripts/stop.ps1", "scripts/validate.ps1"],
+  "production_build_status": "PASS",
+  "external_llm_required": false,
+  "duckdb_read_only": true
+}

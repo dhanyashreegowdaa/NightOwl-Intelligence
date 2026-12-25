@@ -1,0 +1,21 @@
+{
+  "audit_date": "2026-12-25",
+  "branch": "feat/phase-6c-institutional-ux",
+  "head_commit": "dac6ffe",
+  "python_version": "3.14.0",
+  "node_version": "v22.19.0",
+  "npm_version": "10.9.3",
+  "raw_files_present": 9,
+  "duckdb_tables": 29,
+  "openapi_routes": 49,
+  "react_routes": 15,
+  "streamlit_pages": 8,
+  "research_tools": 29,
+  "gaps_found_in_9_0": [
+    "Internal Phase 8A-8D milestone labels in 4 UI pages",
+    "Hyderabad/Gurugram bubble label positions on Overview & Markets",
+    "RI-12 claim observation period mismatch in orchestrator.py",
+    "Missing scripts/{setup,start,stop,validate}.ps1",
+    "Missing consolidated master README architecture diagram & 30+ Q&A bank"
+  ]
+}

@@ -1,0 +1,11 @@
+artifact,path,exists,verified,notes
+Executive Summary,submission/executive_summary.md,YES,YES,Matches Phase 9B independent recalculation
+Official Answers CSV,submission/official_business_answers.csv,YES,YES,All 12 questions + SQL + caveats
+Official Answers MD,submission/official_business_answers.md,YES,YES,Human-readable answer table
+CFO Memorandum PDF,submission/cfo_memo.pdf,YES,YES,v1.1 3-page A4 vector PDF (portable links)
+Methodology,submission/methodology.md,YES,YES,Phases 2-8D methods & caveats
+Architecture,submission/architecture.md,YES,YES,Single source of truth & serving layers
+AI Usage Disclosure,submission/ai_usage_disclosure.md,YES,YES,Honest AI log (live LLM NOT TESTED)
+Demo Script,submission/demo_script.md,YES,YES,60s / 3m / 5m / technical walkthrough
+Submission Manifest,submission/submission_manifest.json,YES,YES,Metadata & raw-data exclusion note
+Submission README,submission/README.md,YES,YES,Package index

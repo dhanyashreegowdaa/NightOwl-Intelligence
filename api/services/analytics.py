@@ -92,7 +92,15 @@ def _load_csv_records(filename: str) -> list[dict[str, Any]]:
 
 @lru_cache(maxsize=1)
 def _load_cost_sheet() -> dict[str, Any]:
-    return json.loads((RAW_DIR / "cost_sheet.json").read_text(encoding="utf-8"))
+    path = RAW_DIR / "cost_sheet.json"
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    # Fallback to documented non-sensitive formula constants when data/raw/ is excluded (e.g. container deploy)
+    return {
+        "gross_margin_on_goods": 0.22,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_store_per_night_inr": 2300.0,
+    }
 
 
 def get_health() -> dict[str, Any]:

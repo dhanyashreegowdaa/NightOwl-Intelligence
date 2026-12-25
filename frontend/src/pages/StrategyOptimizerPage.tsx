@@ -73,7 +73,7 @@ interface SavedScenario {
 
 const BASELINE_MODE_LABEL: Record<OptimizerBaselineMode, string> = {
   historical: "Historical Baseline (56 nights)",
-  forecast_central: "Forecast Central (Phase 8A)",
+  forecast_central: "Forecast Central Baseline",
   forecast_downside: "Forecast Downside (80% Lo)",
   forecast_upside: "Forecast Upside (80% Hi)",
 };
@@ -434,7 +434,7 @@ export function StrategyOptimizerPage() {
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-4">
           <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-2 mb-2">
-              <span className="eyebrow text-[#C7AD80]">Phase 8B · Strategic Profitability Optimizer</span>
+              <span className="eyebrow text-[#C7AD80]">Strategic Profitability Optimizer</span>
               {sol && <StatusBadge status={sol.status} />}
             </div>
             <h2 className="text-[20px] sm:text-[23px] font-semibold tracking-tight leading-snug text-white">
@@ -1095,7 +1095,7 @@ export function StrategyOptimizerPage() {
                 <p className="text-[#5C6B7C] leading-relaxed">{sol?.optimality_note}</p>
                 {baseData.forecast_meta.historical_origin_notice && (
                   <p className="text-[#73521A] bg-[#F8F2E6] border border-[#E4D2B0] p-2 text-[11.5px]">
-                    <strong>Phase 8A Forecast Note:</strong> {baseData.forecast_meta.historical_origin_notice}
+                    <strong>Demand Forecast Note:</strong> {baseData.forecast_meta.historical_origin_notice}
                   </p>
                 )}
               </div>

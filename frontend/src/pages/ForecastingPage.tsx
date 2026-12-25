@@ -532,7 +532,7 @@ export function ForecastingPage() {
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-4">
           <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-2 mb-2">
-              <span className="eyebrow text-[#C7AD80]">Phase 8A · Predictive Demand Intelligence</span>
+              <span className="eyebrow text-[#C7AD80]">Predictive Demand Intelligence</span>
               <Badge tone="champagne">Historical-Origin Forecast · Not Live Feed</Badge>
             </div>
             <h2 className="text-[20px] sm:text-[23px] font-semibold tracking-tight leading-snug text-white">
@@ -1098,7 +1098,7 @@ export function ForecastingPage() {
           <div className="p-5 space-y-6">
             <SectionHeader
               eyebrow="Governance, Lineage & Limitations"
-              title="Phase 8A Reproducibility & Statistical Disclosure"
+              title="Forecasting Reproducibility & Statistical Disclosure"
               subtitle="Complete audit trail tying predictive outputs back to validated DuckDB warehouse tables."
             />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

@@ -1,0 +1,14 @@
+{
+  "project": "NightOwl Intelligence",
+  "phase": "9.1",
+  "audit_date": "2026-12-25",
+  "branch": "feat/phase-6c-institutional-ux",
+  "final_release_status": "CONDITIONALLY READY",
+  "blockers": {"P0": 0, "P1_external_gate": 1, "P2_open": 3, "P2_resolved": 2, "P3": 3},
+  "dependencies": {"requirements_txt_complete": true, "clean_venv_install": "NOT_TESTED", "online_vuln_audit": "NOT_TESTED"},
+  "responsive": {"1024x768": "FIXED_AND_VERIFIED", "1366_1440_1920": "PASS", "true_390px_emulation": "NOT_TESTED"},
+  "financial_precision": {"orders": 29343, "store_nights": 896, "var_cm_a": 1429286.5704, "fixed": 2060800.0, "after_a": -631513.4296, "var_po_a": 48.7096265, "be_cont": 47.21859241, "after_b": -714893.0512, "after_c": -1010511.7096},
+  "forecast_claim_clarified": {"val_7d_wape_hist_mean_pct": 14.742, "val_7d_wape_gbr_pct": 14.7251, "diff_pp": 0.0169, "relative_improvement_pct": 0.11, "holdout_7d_relative_improvement_pct": 2.38},
+  "research": {"holdout_v2_frozen": "39/42 (preserved)", "v2_failed_cases_regression": "3/3 PASS", "fresh_v3_untuned": "7/10", "live_external_llm": "NOT_TESTED"},
+  "submission_path_leaks": []
+}

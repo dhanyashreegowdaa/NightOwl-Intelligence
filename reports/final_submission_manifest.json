@@ -1,0 +1,35 @@
+{
+  "project": "NightOwl Intelligence",
+  "competition": "AccioJob India AI Open — Round 2 (Zippto Night Owl)",
+  "branch": "feat/phase-6c-institutional-ux",
+  "base_commit": "dac6ffe",
+  "release_status": "CONDITIONALLY READY",
+  "authoritative_final_report": "reports/phase_9_master_final_report.md",
+  "submission_dir": "submission/",
+  "submission_files": [
+    "submission/README.md",
+    "submission/executive_summary.md",
+    "submission/official_business_answers.csv",
+    "submission/official_business_answers.md",
+    "submission/cfo_memo.pdf",
+    "submission/methodology.md",
+    "submission/architecture.md",
+    "submission/ai_usage_disclosure.md",
+    "submission/demo_script.md",
+    "submission/submission_manifest.json"
+  ],
+  "raw_datasets_included": false,
+  "checksum_reference": "reports/final_submission_verification.md",
+  "verified_tests": {
+    "backend_pytest": "149 passed, 0 failed, 0 skipped",
+    "frontend_vitest": "14 passed, 0 failed, 0 skipped",
+    "typescript": "PASS (0 errors)",
+    "vite_build": "PASS (13.87s)",
+    "research_18_suite": "18/18 PASS",
+    "research_v2_frozen": "39/42 (preserved)",
+    "research_v2_regression": "3/3 PASS",
+    "research_v3_untuned": "7/10",
+    "decision_eval": "32/32 (10/10 adversarial)",
+    "live_external_llm": "NOT TESTED"
+  }
+}

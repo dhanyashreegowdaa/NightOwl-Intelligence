@@ -375,7 +375,7 @@ def run_research_query(
                 unit="questions",
                 observation_period="2026-08-03 to 2026-11-22 IST",
             )
-            add_claim("Official Questions Answered", "Q1_TO_Q12_COUNT", len(rows), f"{len(rows)} / 12", "questions", e1, "VERIFIED_HISTORICAL")
+            add_claim("Official Questions Answered", "Q1_TO_Q12_COUNT", len(rows), f"{len(rows)} / 12", "questions", e1, "VERIFIED_HISTORICAL", claim_period="2026-08-03 to 2026-11-22 IST")
             direct_answer = f"Retrieved all {len(rows)} validated official competition answers (Q1–Q12) from DuckDB."
             default_assessment = "All 12 official AccioJob Round 2 business questions reconcile directly against independently executable SQL queries."
             tables.append({"title": "Official 12 Business Questions (Q1–Q12)", "rows": [{"ID": r["question_id"], "Question": r["official_question"], "Answer": r["final_answer"], "Unit": r.get("unit", "")} for r in rows]})

@@ -171,7 +171,8 @@ def _extract_constraints(ql: str) -> dict[str, Any]:
     constraints: dict[str, Any] = {}
     if re.search(
         r"\b(without|no)\s+(?:\w+\s+){0,2}(volume|demand|order|orders|growth)\b"
-        r"|\b(lock|freeze|hold)\s+(?:\w+\s+){0,2}(volume|demand|order|orders)\b"
+        r"|\b(lock|freeze|hold)\s+(?:\w+\s+){0,2}(volume|demand|order|orders)\s*(?:flat|constant|unchanged|locked|steady|same|fixed)?\b"
+        r"|\bkeep\s+(?:\w+\s+){0,2}(volume|demand|order|orders)\s+(?:flat|constant|unchanged|locked|steady|same|fixed)\b"
         r"|\b(volume|demand|order|orders)\s+(?:stays?|remains?|held|kept|is)\s+(flat|constant|unchanged|locked)\b"
         r"|\b(flat|constant|unchanged|locked)\s+(?:order\s+)?(volume|demand|orders?)\b",
         ql,
@@ -454,6 +455,19 @@ def route_question(
             constraints=constraints,
         )
 
+    # 10b. Explicit store-level comparison (takes precedence over generic break-even density when comparing stores)
+    if eff_store or re.search(r"\b(store level|which (dark )?store|worst (dark )?store|best (dark )?store|closest to break even|individual (dark )?store|rest of the stores|16 (dark )?stores|compare.*stores?)\b", ql):
+        return RoutePlan(
+            intent="store_comparison",
+            scope=scope,
+            tools=[
+                ("get_store_profitability", base_scope_args),
+                ("get_city_profitability", base_scope_args),
+            ],
+            premise_flags=premise_flags,
+            constraints=constraints,
+        )
+
     # 11. Break-even analysis
     if re.search(r"\b(break even|orders per store night|density|47\.22|48 orders|required basket)\b", ql):
         return RoutePlan(
@@ -523,8 +537,8 @@ def route_question(
             constraints=constraints,
         )
 
-    # 16. City comparison (handles explicit city mentions, aliases, and "vs"/"compare" between cities)
-    if eff_city or re.search(r"\b(city|cities|market|worst city|best city|bengaluru|bangalore|mumbai|gurugram|gurgaon|hyderabad|regional|performs? worst|loses? the most)\b", ql):
+    # 16. City comparison (handles explicit city mentions, aliases, city pairs like BLR vs HYD, rankings)
+    if eff_city or re.search(r"\b(city|cities|markets?|worst city|best city|bengaluru|bangalore|bengalore|blr|mumbai|bombay|bom|gurugram|gurgaon|ggn|hyderabad|hyd|hyderbad|regional|performs? worst|loses? the most|rank.*(markets?|cities))\b", ql):
         return RoutePlan(
             intent="city_comparison",
             scope=scope,

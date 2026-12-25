@@ -41,7 +41,7 @@
 ## 3. Known Issues, Warnings & Honest Limitations
 
 1. **Live external LLM verification is `NOT TESTED`:** `RESEARCH_API_KEY` is empty in local `.env` (no external provider call was executed). All deterministic local research features work offline.
-2. **FastAPI dependencies missing from `requirements.txt`:** `requirements.txt` preserves original Phase 1 pins; `PORTABLE_SETUP.md` documents the exact `pip install` command for `fastapi==0.168.4`, `uvicorn==0.58.0`, `pydantic==2.14.4`, `httpx==0.29.0`, and `jinja2==3.1.6`.
+2. **FastAPI dependencies added to `requirements.txt` (Phase 9.1):** `fastapi==0.168.4`, `uvicorn==0.58.0`, `pydantic==2.14.4`, `httpx==0.29.0`, and `jinja2==3.1.6` are now pinned in `requirements.txt` (clean-venv online install still `NOT TESTED` offline).
 3. **Benign warnings:**
    - `StarletteDeprecationWarning` (`httpx` vs `httpx2`) during `pytest`
    - React Router v6 future-flag notices in Vitest stderr

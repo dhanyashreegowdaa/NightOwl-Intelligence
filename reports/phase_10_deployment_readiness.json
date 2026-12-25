@@ -1,0 +1,9 @@
+{
+  "status": "CONDITIONALLY_READY_LOCAL_ONLY",
+  "local_fastapi_health": "PASS (200 ok, duckdb_read_only=true, raw_files_verified=true)",
+  "local_vite_preview_proxy": "PASS (9/9 viewports, 0 console/network errors)",
+  "docker_artifacts_present": ["Dockerfile", ".dockerignore", "compose.yaml"],
+  "docker_build_verified": "NOT_TESTED (docker CLI unavailable)",
+  "public_live_url_deployed": false,
+  "competition_note": "Public AccioJob rules require a live project link before Dec 26, 2026 11:59 PM IST."
+}

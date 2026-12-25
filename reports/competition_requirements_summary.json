@@ -1,0 +1,22 @@
+{
+  "audit_date": "2026-12-25",
+  "official_sources_present": [
+    "data/raw/README.md",
+    "data/raw/questions.md",
+    "data/raw/cost_sheet.json",
+    "data/raw/cost_rider_by_hour.csv"
+  ],
+  "official_sources_absent": [
+    "Official evaluation rubric PDF / scoring weights",
+    "Official submission portal instructions & deadline",
+    "Official dataset redistribution license"
+  ],
+  "total_requirements_mapped": 21,
+  "mandatory_known_verified": 17,
+  "mandatory_known_total": 17,
+  "official_business_questions_verified": 12,
+  "official_business_questions_total": 12,
+  "optional_platform_features_verified": 1,
+  "external_unverified_items": 3,
+  "compliance_verdict": "KNOWN_MANDATORY_VERIFIED_EXTERNAL_RULES_UNVERIFIED"
+}

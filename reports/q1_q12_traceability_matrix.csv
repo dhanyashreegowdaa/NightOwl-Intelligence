@@ -1,0 +1,13 @@
+qid,official_question,data_source,sql_file,api_endpoint,ui_route,final_answer,status
+Q1,Total delivered orders (all 16 weeks),orders_delivered_clean,sql/business_questions/q01_total_delivered_orders.sql,/api/v1/business-answers,/business-answers?q=Q1,"316,981 delivered orders",VERIFIED
+Q2,Net GMV by city since launch ranked,orders_reconciled,sql/business_questions/q02_net_gmv_by_city.sql,/api/v1/business-answers,/business-answers?q=Q2,"#1 Bengaluru INR 32,123,771.74; total INR 95,121,024.41",VERIFIED
+Q3,Night order share since launch (%),orders_delivered_clean,sql/business_questions/q03_night_order_share.sql,/api/v1/business-answers,/business-answers?q=Q3,"16.89% (29,343 / 173,726)",VERIFIED
+Q4,Average order value (GMV) night vs day,orders_delivered_clean,sql/business_questions/q04_average_order_value.sql,/api/v1/business-answers,/business-answers?q=Q4,"Night INR 475.08 | Day INR 575.30",VERIFIED
+Q5,On-time % night vs day since launch,orders_delivered_clean,sql/business_questions/q05_on_time_delivery.sql,/api/v1/business-answers,/business-answers?q=Q5,"Night 80.31% (15m SLA) | Day 66.58% (10m SLA)",VERIFIED
+Q6,Contribution margin per order night vs day,order_unit_economics; night_store_calendar,sql/business_questions/q06_contribution_margin.sql,/api/v1/business-answers,/business-answers?q=Q6,"Night -INR 21.52 | Day +INR 97.17 (Scen A)",VERIFIED
+Q7,Worst city by CM per night order,city_profitability,sql/business_questions/q07_worst_city.sql,/api/v1/business-answers,/business-answers?q=Q7,"Hyderabad (-INR 52.14 / night order)",VERIFIED
+Q8,Night repeat rate (>=2 / >=1),orders_delivered_clean,sql/business_questions/q08_night_repeat_rate.sql,/api/v1/business-answers,/business-answers?q=Q8,"85.72% (7,687 / 8,968)",VERIFIED
+Q9,Refund rate night vs day since launch,orders_reconciled,sql/business_questions/q09_refund_rate.sql,/api/v1/business-answers,/business-answers?q=Q9,"Night 2.72% | Day 1.81%",VERIFIED
+Q10,Duplicate order rows removed,orders_excluded_audit,sql/business_questions/q10_duplicates_removed.sql,/api/v1/business-answers,/business-answers?q=Q10,"3,702 (1,133 exact + 2,569 semantic)",VERIFIED
+Q11,Raw rows stamped in UTC,data/raw/orders.csv,sql/business_questions/q11_raw_utc_rows.sql,/api/v1/business-answers,/business-answers?q=Q11,"102,224 raw rows (100% legacy_pos)",VERIFIED
+Q12,Experiment night orders/user & % lift,experiment_user_metrics,sql/business_questions/q12_experiment_lift.sql,/api/v1/business-answers,/experiment,"0.7467 vs 0.6501 (+14.85%, 42,000 ITT)",VERIFIED
