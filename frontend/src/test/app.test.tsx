@@ -118,6 +118,20 @@ const mockAnswers = {
 beforeEach(() => {
   window.history.pushState({}, "", "/");
   globalThis.fetch = vi.fn().mockImplementation((url: string) => {
+    if (url.includes("/health"))
+      return Promise.resolve({
+        ok: true,
+        json: () =>
+          Promise.resolve({
+            status: "ok",
+            duckdb_exists: true,
+            duckdb_read_only: true,
+            analysis_period_start: "2026-08-03",
+            analysis_period_end: "2026-11-22",
+            raw_files_verified: true,
+            data_mode: "historical_snapshot",
+          }),
+      });
     if (url.includes("/overview")) return Promise.resolve({ ok: true, json: () => Promise.resolve(mockOverview) });
     if (url.includes("/markets")) return Promise.resolve({ ok: true, json: () => Promise.resolve(mockMarkets) });
     if (url.includes("/financials")) return Promise.resolve({ ok: true, json: () => Promise.resolve(mockFinancials) });

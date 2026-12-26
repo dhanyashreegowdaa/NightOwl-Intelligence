@@ -13,6 +13,7 @@ from typing import Any
 
 import pandas as pd
 
+from api.services import aggregate_store
 from api.services.analytics import DUCKDB_PATH, REPORTS_DIR, VALID_CITIES, _connect_ro, sanitize_json
 
 
@@ -33,6 +34,10 @@ def _require_tables() -> None:
 def get_forecast_overview() -> dict[str, Any]:
     _require_tables()
     raw = json.loads(SUMMARY_PATH.read_text(encoding="utf-8"))
+    if aggregate_store.active_data_mode() == "aggregate_snapshot":
+        raw.update(aggregate_store.get_forecast_overview_meta())
+        raw["data_mode"] = "aggregate_snapshot"
+        return sanitize_json(raw)
     con = _connect_ro()
     try:
         cities = [
@@ -62,6 +67,8 @@ def get_forecast_demand(
     if horizon not in VALID_HORIZONS:
         raise ValueError(f"horizon must be one of {VALID_HORIZONS}")
     _require_tables()
+    if aggregate_store.active_data_mode() == "aggregate_snapshot":
+        return aggregate_store.get_forecast_demand(horizon=horizon, city=city, store_id=store_id, valid_cities=VALID_CITIES)
 
     con = _connect_ro()
     try:
@@ -241,18 +248,21 @@ def get_forecast_demand(
 def get_forecast_models() -> dict[str, Any]:
     _require_tables()
     summary = json.loads(SUMMARY_PATH.read_text(encoding="utf-8"))
-    con = _connect_ro()
-    try:
-        rows = con.execute(
-            """
-            SELECT model_name, split, horizon_days, eval_windows, n,
-                   mae, rmse, wape_pct, bias, wape_improvement_vs_mean_pct
-            FROM forecast_model_comparison
-            ORDER BY split, horizon_days, wape_pct ASC
-            """
-        ).df().to_dict(orient="records")
-    finally:
-        con.close()
+    if aggregate_store.active_data_mode() == "aggregate_snapshot":
+        rows = aggregate_store.get_forecast_models_rows()
+    else:
+        con = _connect_ro()
+        try:
+            rows = con.execute(
+                """
+                SELECT model_name, split, horizon_days, eval_windows, n,
+                       mae, rmse, wape_pct, bias, wape_improvement_vs_mean_pct
+                FROM forecast_model_comparison
+                ORDER BY split, horizon_days, wape_pct ASC
+                """
+            ).df().to_dict(orient="records")
+        finally:
+            con.close()
 
     meta = summary.get("model_metadata", {})
     for r in rows:
@@ -289,6 +299,8 @@ def get_forecast_backtesting(
 
     summary = json.loads(SUMMARY_PATH.read_text(encoding="utf-8"))
     chosen_model = model or summary.get("selected_model", "gbr_pooled")
+    if aggregate_store.active_data_mode() == "aggregate_snapshot":
+        return aggregate_store.get_forecast_backtesting(chosen_model=chosen_model, split=split, horizon=horizon, city=city)
 
     con = _connect_ro()
     try:
@@ -410,6 +422,8 @@ def get_forecast_financial_outlook(
     if city and city not in VALID_CITIES:
         raise KeyError(f"Unknown city: {city}")
     _require_tables()
+    if aggregate_store.active_data_mode() == "aggregate_snapshot":
+        return aggregate_store.get_forecast_financial_outlook(horizon=horizon, scenario=scenario, city=city)
 
     con = _connect_ro()
     try:
@@ -479,6 +493,8 @@ def get_forecast_export_rows(horizon: int = 7) -> list[dict[str, Any]]:
     if horizon not in VALID_HORIZONS:
         raise ValueError(f"horizon must be one of {VALID_HORIZONS}")
     _require_tables()
+    if aggregate_store.active_data_mode() == "aggregate_snapshot":
+        return aggregate_store.get_forecast_export_rows(horizon=horizon)
     con = _connect_ro()
     try:
         df = con.execute(
@@ -498,6 +514,8 @@ def get_forecast_export_rows(horizon: int = 7) -> list[dict[str, Any]]:
 
 def get_backtest_export_rows() -> list[dict[str, Any]]:
     _require_tables()
+    if aggregate_store.active_data_mode() == "aggregate_snapshot":
+        return sanitize_json(aggregate_store.get_forecast_models_rows())
     con = _connect_ro()
     try:
         df = con.execute(

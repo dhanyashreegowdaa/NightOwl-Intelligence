@@ -321,32 +321,37 @@ def _agg_df_to_inputs(df: pd.DataFrame, refund_scenario: str = "A") -> dict[str,
 
 def load_baseline_context(duckdb_path: Path = DUCKDB_PATH) -> dict[str, Any]:
     """Load exact unrounded historical baselines, Phase 8A forecasts, and Phase 4 experiment summary."""
-    con = duckdb.connect(str(duckdb_path), read_only=True)
-    try:
-        panel = con.execute("""
-            SELECT store_id, city, CAST(night_date AS DATE) AS night_date,
-                   delivered_orders, gross_gmv, discounts, delivery_fees,
-                   refund_amount, rider_costs, packaging_costs, fixed_store_cost,
-                   contribution_before_store_a, contribution_after_store_a,
-                   contribution_after_store_b, contribution_after_store_c
-            FROM store_night_profitability
-            ORDER BY city, store_id, night_date
-        """).df()
+    from api.services import aggregate_store
 
-        # Check forecast tables exist
-        tbls = {r[0] for r in con.execute("SHOW TABLES").fetchall()}
-        fc_fin = None
-        if "forecast_financial_outlook" in tbls:
-            fc_fin = con.execute("""
-                SELECT level, entity_id, city, horizon_days, refund_scenario,
-                       operating_store_nights, forecast_density_per_sn,
-                       forecast_lo80_density, forecast_hi80_density,
-                       forecast_orders_total, cm_after_fixed_inr, risk_classification
-                FROM forecast_financial_outlook
-                WHERE refund_scenario = 'A'
+    if aggregate_store.active_data_mode() == "aggregate_snapshot":
+        panel, fc_fin = aggregate_store.get_optimizer_frames()
+    else:
+        con = duckdb.connect(str(duckdb_path), read_only=True)
+        try:
+            panel = con.execute("""
+                SELECT store_id, city, CAST(night_date AS DATE) AS night_date,
+                       delivered_orders, gross_gmv, discounts, delivery_fees,
+                       refund_amount, rider_costs, packaging_costs, fixed_store_cost,
+                       contribution_before_store_a, contribution_after_store_a,
+                       contribution_after_store_b, contribution_after_store_c
+                FROM store_night_profitability
+                ORDER BY city, store_id, night_date
             """).df()
-    finally:
-        con.close()
+
+            # Check forecast tables exist
+            tbls = {r[0] for r in con.execute("SHOW TABLES").fetchall()}
+            fc_fin = None
+            if "forecast_financial_outlook" in tbls:
+                fc_fin = con.execute("""
+                    SELECT level, entity_id, city, horizon_days, refund_scenario,
+                           operating_store_nights, forecast_density_per_sn,
+                           forecast_lo80_density, forecast_hi80_density,
+                           forecast_orders_total, cm_after_fixed_inr, risk_classification
+                    FROM forecast_financial_outlook
+                    WHERE refund_scenario = 'A'
+                """).df()
+        finally:
+            con.close()
 
     overall = _agg_df_to_inputs(panel)
     cities: dict[str, dict[str, Any]] = {}

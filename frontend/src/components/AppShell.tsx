@@ -185,6 +185,13 @@ export function AppShell({ children }: { children: ReactNode }) {
     staleTime: 60 * 60 * 1000,
   });
 
+  const healthQuery = useQuery({
+    queryKey: ["health"],
+    queryFn: api.health,
+    staleTime: 5 * 60 * 1000,
+    retry: 1,
+  });
+
   useEffect(() => {
     setOpenMenu(null);
     setMobileOpen(false);
@@ -441,10 +448,21 @@ export function AppShell({ children }: { children: ReactNode }) {
             </div>
           ) : (
             <div className="text-[11px] text-[#5C6B7C] tabular-nums">
-              Historical Snapshot · 03 Aug – 22 Nov 2026 IST · Read-Only Warehouse
+              {healthQuery.data?.data_mode === "aggregate_snapshot"
+                ? "Aggregate Snapshot Mode · 03 Aug – 22 Nov 2026 IST · No Raw/Customer Rows"
+                : "Historical Snapshot · 03 Aug – 22 Nov 2026 IST · Read-Only Warehouse"}
             </div>
           )}
         </div>
+        {healthQuery.data?.data_mode === "aggregate_snapshot" && (
+          <div className="border-t border-[#E8D9B5] bg-[#FDF9EE] px-4 py-1.5 text-[10.5px] text-[#6B4E16] lg:px-7">
+            <div className="mx-auto max-w-[1440px]">
+              <strong>Aggregate-snapshot mode active:</strong>{" "}
+              Serving privacy-safe pre-aggregated metrics only (every cell &ge; 10; no raw CSVs, customer IDs, order rows, or <code>nightowl.duckdb</code> hosted).
+              Arbitrary custom-window repeat rates and single-arm store-night heatmaps are marked unavailable (—) rather than approximated.
+            </div>
+          </div>
+        )}
         {meta.showScopeControls && filters.experimentGroup !== "all" && (
           <div className="border-t border-[#E8D9B5] bg-[#FDF9EE] px-4 py-1.5 text-[10.5px] text-[#6B4E16] lg:px-7">
             <div className="mx-auto max-w-[1440px]">

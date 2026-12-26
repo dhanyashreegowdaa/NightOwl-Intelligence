@@ -48,6 +48,9 @@ class HealthResponse(BaseModel):
     analysis_period_end: str
     raw_files_verified: bool
     data_mode: str = "historical_snapshot"
+    aggregate_snapshot_exists: bool = False
+    duckdb_active: bool = False
+    disclosures: list[str] = Field(default_factory=list)
 
 
 class ApiMeta(BaseModel):

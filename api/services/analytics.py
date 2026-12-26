@@ -103,22 +103,48 @@ def _load_cost_sheet() -> dict[str, Any]:
     }
 
 
+from api.services import aggregate_store
+
+
+def _use_aggregate() -> bool:
+    return aggregate_store.active_data_mode() == "aggregate_snapshot"
+
+
 def get_health() -> dict[str, Any]:
     exists = DUCKDB_PATH.exists()
+    snap_exists = aggregate_store.resolve_snapshot_path() is not None
+    mode = aggregate_store.active_data_mode()
     cleaning = _load_json("cleaning_summary.json") if (REPORTS_DIR / "cleaning_summary.json").exists() else {}
     obs = cleaning.get("observation_window", {})
+    if mode == "duckdb":
+        status = "ok"
+        data_mode = "historical_snapshot"
+        disclosures: list[str] = []
+    elif mode == "aggregate_snapshot":
+        status = "ok"
+        data_mode = "aggregate_snapshot"
+        disclosures = list(aggregate_store.AGGREGATE_DISCLOSURES)
+    else:
+        status = "degraded"
+        data_mode = "unavailable"
+        disclosures = ["Neither nightowl.duckdb nor aggregate_snapshot.json is available. Data pages will return errors until an authorized data source is mounted."]
     return sanitize_json({
-        "status": "ok" if exists else "degraded",
+        "status": status,
         "duckdb_exists": exists,
         "duckdb_read_only": True,
         "analysis_period_start": str(obs.get("start_ist", "2026-08-03"))[:10],
         "analysis_period_end": "2026-11-22",
         "raw_files_verified": bool(cleaning.get("raw_files_unchanged", False)),
-        "data_mode": "historical_snapshot",
+        "data_mode": data_mode,
+        "aggregate_snapshot_exists": snap_exists,
+        "duckdb_active": mode == "duckdb",
+        "disclosures": disclosures,
     })
 
 
 def get_filters() -> dict[str, Any]:
+    if _use_aggregate():
+        return aggregate_store.get_filters()
     with _connect_ro() as con:
         min_dt, max_dt = con.execute(
             "SELECT MIN(order_date), MAX(order_date) FROM orders_delivered_clean"
@@ -341,6 +367,8 @@ def get_overview(
     scenario: str,
     experiment_group: str = "all",
 ) -> dict[str, Any]:
+    if _use_aggregate():
+        return aggregate_store.get_overview(start_date, end_date, cities, scenario, experiment_group)
     is_single_arm = experiment_group in ("control", "free_delivery")
     with _connect_ro() as con:
         all_sum = _summarize_slice_sql(con, start_date, end_date, cities, None, "all", scenario, experiment_group)
@@ -486,6 +514,8 @@ def get_financials(
     scenario: str,
     experiment_group: str = "all",
 ) -> dict[str, Any]:
+    if _use_aggregate():
+        return aggregate_store.get_financials(start_date, end_date, cities, stores, band, scenario, experiment_group)
     is_single_arm = experiment_group in ("control", "free_delivery")
     with _connect_ro() as con:
         selected = _summarize_slice_sql(con, start_date, end_date, cities, stores, band, scenario, experiment_group)
@@ -554,6 +584,8 @@ def get_markets(
     scenario: str,
     experiment_group: str = "all",
 ) -> dict[str, Any]:
+    if _use_aggregate():
+        return aggregate_store.get_markets(start_date, end_date, cities, stores, scenario, experiment_group)
     is_single_arm = experiment_group in ("control", "free_delivery")
     if is_single_arm:
         rf = REFUND_FACTORS[scenario]
@@ -722,6 +754,8 @@ def get_operations(
     stores: list[str] | None,
     experiment_group: str = "all",
 ) -> dict[str, Any]:
+    if _use_aggregate():
+        return aggregate_store.get_operations(start_date, end_date, cities, stores, experiment_group)
     is_single_arm = experiment_group in ("control", "free_delivery")
     w_ord, p_ord = _build_where_orders(start_date, end_date, cities, stores, "all", experiment_group)
     with _connect_ro() as con:
@@ -812,6 +846,8 @@ def get_experiment() -> dict[str, Any]:
 
 def get_simulator_baseline() -> dict[str, Any]:
     cost_sheet = _load_cost_sheet()
+    if _use_aggregate():
+        return aggregate_store.get_simulator_baseline(cost_sheet)
     with _connect_ro() as con:
         night_row = con.execute(
             """
@@ -875,6 +911,8 @@ def run_simulation(req: SimulatorRequest) -> dict[str, Any]:
 
 
 def get_business_answers() -> dict[str, Any]:
+    if _use_aggregate():
+        return aggregate_store.get_business_answers()
     with _connect_ro() as con:
         df = con.execute(
             "SELECT * FROM business_questions_answers ORDER BY CAST(SUBSTR(question_id, 2) AS INTEGER)"

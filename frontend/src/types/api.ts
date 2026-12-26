@@ -28,6 +28,9 @@ export interface HealthResponse {
   analysis_period_end: string;
   raw_files_verified: boolean;
   data_mode: string;
+  aggregate_snapshot_exists?: boolean;
+  duckdb_active?: boolean;
+  disclosures?: string[];
 }
 
 export interface StoreOption {
