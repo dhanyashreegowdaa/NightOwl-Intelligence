@@ -26,13 +26,13 @@ export function MarketIntelligencePage() {
   const [selectedStore, setSelectedStore] = useState<StoreRow | null>(null);
 
   const q = useQuery({
-    queryKey: ["markets", filters.startDate, filters.endDate, filters.cities.join(","), filters.stores.join(","), filters.scenario],
+    queryKey: ["markets", filters.startDate, filters.endDate, filters.cities.join(","), filters.stores.join(","), filters.scenario, filters.experimentGroup],
     queryFn: () => api.markets(filters),
   });
 
   /* Separate full-market fetch so the Viability Matrix always shows all 4 cities with active highlight */
   const allCitiesQ = useQuery({
-    queryKey: ["markets-all", filters.startDate, filters.endDate, filters.scenario],
+    queryKey: ["markets-all", filters.startDate, filters.endDate, filters.scenario, filters.experimentGroup],
     queryFn: () => api.markets({ ...filters, cities: [], stores: [] }),
   });
 

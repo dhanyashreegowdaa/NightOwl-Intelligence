@@ -19,7 +19,7 @@ import { PresentationMode } from "./PresentationMode";
 import { useApp } from "../context/AppContext";
 import { api } from "../services/api";
 import { cn } from "../services/format";
-import type { RefundScenario } from "../types/api";
+import type { ExperimentGroup, RefundScenario } from "../types/api";
 
 interface SubLink {
   to: string;
@@ -168,8 +168,10 @@ export function AppShell({ children }: { children: ReactNode }) {
     filters,
     setStartDate,
     setEndDate,
+    setWeek,
     setCities,
     setScenario,
+    setExperimentGroup,
     resetFilters,
     hasActiveFilters,
     setCommandPaletteOpen,
@@ -377,6 +379,43 @@ export function AppShell({ children }: { children: ReactNode }) {
               </div>
 
               <div className="flex items-center gap-1 min-w-0 max-w-full">
+                <span className="text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#5C6B7C] shrink-0">Week</span>
+                <select
+                  aria-label="Filter by week"
+                  value={filters.weekNumber !== null ? String(filters.weekNumber) : ""}
+                  onChange={(e) => {
+                    const v = e.target.value;
+                    if (!v) {
+                      setWeek(null);
+                      return;
+                    }
+                    const found = (filterOpts.data?.weeks ?? []).find((w) => String(w.week_number) === v) ?? null;
+                    setWeek(found);
+                  }}
+                  className="max-w-[138px] sm:max-w-[155px] min-w-0 border border-[#DDD9CE] bg-[#F4F3EF] px-1.5 py-0.5 text-[10.5px] sm:text-[11px] text-[#101C2B] focus:border-[#101C2B] focus:outline-none"
+                >
+                  <option value="">All Post (Wk 9–16)</option>
+                  {(filterOpts.data?.weeks ?? []).map((w) => (
+                    <option key={w.week_number} value={String(w.week_number)}>{w.label}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="flex items-center gap-1 min-w-0 max-w-full">
+                <span className="text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#5C6B7C] shrink-0">Arm</span>
+                <select
+                  aria-label="Filter by experiment group"
+                  value={filters.experimentGroup}
+                  onChange={(e) => setExperimentGroup(e.target.value as ExperimentGroup)}
+                  className="max-w-[132px] sm:max-w-[148px] min-w-0 border border-[#DDD9CE] bg-[#F4F3EF] px-1.5 py-0.5 text-[10.5px] sm:text-[11px] text-[#101C2B] focus:border-[#101C2B] focus:outline-none"
+                >
+                  <option value="all">All Arms</option>
+                  <option value="control">Control (₹25 fee)</option>
+                  <option value="free_delivery">Free Delivery (₹0)</option>
+                </select>
+              </div>
+
+              <div className="flex items-center gap-1 min-w-0 max-w-full">
                 <span className="text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#5C6B7C] shrink-0">Basis</span>
                 <select
                   aria-label="Refund scenario"
@@ -406,6 +445,15 @@ export function AppShell({ children }: { children: ReactNode }) {
             </div>
           )}
         </div>
+        {meta.showScopeControls && filters.experimentGroup !== "all" && (
+          <div className="border-t border-[#E8D9B5] bg-[#FDF9EE] px-4 py-1.5 text-[10.5px] text-[#6B4E16] lg:px-7">
+            <div className="mx-auto max-w-[1440px]">
+              <strong>Single-arm view ({filters.experimentGroup === "control" ? "Control" : "Free Delivery"}):</strong>{" "}
+              Store-nights are shared across both arms. Fixed night store costs use order-level pro-rata allocation (sums to ₹20,60,800 across both arms).
+              Store-night density, break-even density, and profitable-night % are marked unavailable (—) because they are not attributable to a single randomized arm.
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Mobile Navigation Drawer */}

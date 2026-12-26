@@ -48,6 +48,7 @@ export function FinancialPerformancePage() {
       filters.stores.join(","),
       band,
       filters.scenario,
+      filters.experimentGroup,
     ],
     queryFn: () => api.financials(filters, band),
   });

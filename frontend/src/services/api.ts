@@ -62,6 +62,7 @@ export const api = {
         end_date: f.endDate,
         cities: f.cities.length ? f.cities.join(",") : undefined,
         scenario: f.scenario,
+        experiment_group: f.experimentGroup !== "all" ? f.experimentGroup : undefined,
       })}`
     ),
   financials: (f: GlobalFilters, band: DayNightBand) =>
@@ -73,6 +74,7 @@ export const api = {
         stores: f.stores.length ? f.stores.join(",") : undefined,
         band,
         scenario: f.scenario,
+        experiment_group: f.experimentGroup !== "all" ? f.experimentGroup : undefined,
       })}`
     ),
   markets: (f: GlobalFilters) =>
@@ -83,6 +85,7 @@ export const api = {
         cities: f.cities.length ? f.cities.join(",") : undefined,
         stores: f.stores.length ? f.stores.join(",") : undefined,
         scenario: f.scenario,
+        experiment_group: f.experimentGroup !== "all" ? f.experimentGroup : undefined,
       })}`
     ),
   operations: (f: GlobalFilters) =>
@@ -92,6 +95,7 @@ export const api = {
         end_date: f.endDate,
         cities: f.cities.length ? f.cities.join(",") : undefined,
         stores: f.stores.length ? f.stores.join(",") : undefined,
+        experiment_group: f.experimentGroup !== "all" ? f.experimentGroup : undefined,
       })}`
     ),
   experiment: () => fetchJson<ExperimentResponse>(`${BASE}/experiment`),

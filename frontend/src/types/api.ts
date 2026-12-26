@@ -1,12 +1,23 @@
 export type RefundScenario = "A" | "B" | "C";
 export type DayNightBand = "all" | "night" | "day";
+export type ExperimentGroup = "all" | "control" | "free_delivery";
+
+export interface WeekOption {
+  week_number: number;
+  launch_period: string;
+  start_date: string;
+  end_date: string;
+  label: string;
+}
 
 export interface GlobalFilters {
   startDate: string;
   endDate: string;
+  weekNumber: number | null;
   cities: string[];
   stores: string[];
   scenario: RefundScenario;
+  experimentGroup: ExperimentGroup;
 }
 
 export interface HealthResponse {
@@ -31,6 +42,8 @@ export interface FilterOptionsResponse {
   post_launch_start: string;
   cities: string[];
   stores: StoreOption[];
+  weeks?: WeekOption[];
+  experiment_groups?: { id: ExperimentGroup; label: string }[];
   refund_scenarios: { id: RefundScenario; label: string }[];
 }
 
@@ -186,9 +199,9 @@ export interface MarketsResponse {
     fixed_cost: number;
     cm_after: number;
     profitable_nights: number;
-    orders_per_store_night: number;
+    orders_per_store_night: number | null;
     cm_per_order: number | null;
-    profitable_nights_pct: number;
+    profitable_nights_pct: number | null;
     break_even_orders_continuous: number | null;
     break_even_orders_per_store_night: number | null;
   }[];
@@ -205,9 +218,9 @@ export interface MarketsResponse {
     fixed_cost: number;
     cm_after: number;
     profitable_nights: number;
-    orders_per_store_night: number;
+    orders_per_store_night: number | null;
     cm_per_order: number | null;
-    profitable_nights_pct: number;
+    profitable_nights_pct: number | null;
     break_even_orders_continuous: number | null;
     break_even_orders_per_store_night: number | null;
     break_even_avg_basket_value_inr: number | null;

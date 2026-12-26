@@ -133,6 +133,14 @@ beforeEach(() => {
             post_launch_start: "2026-09-28",
             cities: ["Bengaluru", "Mumbai", "Gurugram", "Hyderabad"],
             stores: [],
+            weeks: [
+              { week_number: 9, launch_period: "post_launch", start_date: "2026-09-28", end_date: "2026-10-04", label: "Wk 9 (28 Sep–04 Oct) · Post" },
+            ],
+            experiment_groups: [
+              { id: "all", label: "All Arms" },
+              { id: "control", label: "Control (INR 25 night fee)" },
+              { id: "free_delivery", label: "Free Delivery (INR 0 night fee)" },
+            ],
             refund_scenarios: [{ id: "A", label: "Official" }],
           }),
       });
@@ -205,5 +213,18 @@ describe("NightOwl Intelligence Phase 6C institutional UX", () => {
     fireEvent.click(screen.getByText("Next"));
     await waitFor(() => expect(screen.getByText("Fixed-cost absorption drives the night contribution deficit.")).toBeInTheDocument());
     fireEvent.click(screen.getByLabelText("Exit presentation mode"));
+  });
+
+  it("applies Week and Experiment Group global filters to backend queries with pro-rata disclosure", async () => {
+    render(<App />);
+    await waitFor(() => expect(screen.getByText("−₹6.32 L")).toBeInTheDocument());
+    fireEvent.change(await screen.findByLabelText("Filter by week"), { target: { value: "9" } });
+    fireEvent.change(screen.getByLabelText("Filter by experiment group"), { target: { value: "control" } });
+    await waitFor(() =>
+      expect(screen.getByText(/Single-arm view \(Control\):/)).toBeInTheDocument()
+    );
+    const urls = (globalThis.fetch as ReturnType<typeof vi.fn>).mock.calls.map((c) => String(c[0]));
+    expect(urls.some((u) => u.includes("/overview?") && u.includes("start_date=2026-09-28") && u.includes("end_date=2026-10-04") && u.includes("experiment_group=control"))).toBe(true);
+    expect(urls.some((u) => u.includes("/markets?") && u.includes("experiment_group=control"))).toBe(true);
   });
 });

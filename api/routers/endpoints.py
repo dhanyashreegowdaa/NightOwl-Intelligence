@@ -12,7 +12,7 @@ from typing import Literal
 from fastapi import APIRouter, Body, HTTPException, Query
 from fastapi.responses import FileResponse, StreamingResponse
 
-from api.schemas.models import DayNightBand, HealthResponse, RefundScenario, SimulatorRequest
+from api.schemas.models import DayNightBand, ExperimentGroup, HealthResponse, RefundScenario, SimulatorRequest
 from api.services import analytics, decision_service, forecasting_service, optimizer_service
 from src.decision_intelligence.schemas import DecisionExportRequest, DecisionRequest
 from src.research import evidence as research_evidence
@@ -55,10 +55,11 @@ def overview(
     end_date: date = Query(DEFAULT_END),
     cities: str | None = Query(None, description="Comma-separated canonical cities"),
     scenario: RefundScenario = Query("A"),
+    experiment_group: ExperimentGroup = Query("all"),
 ) -> dict:
     if start_date > end_date:
         raise HTTPException(status_code=400, detail="start_date must be <= end_date")
-    return analytics.get_overview(start_date, end_date, _split_csv_param(cities), scenario)
+    return analytics.get_overview(start_date, end_date, _split_csv_param(cities), scenario, experiment_group)
 
 
 @router.get("/financials")
@@ -69,10 +70,11 @@ def financials(
     stores: str | None = Query(None),
     band: DayNightBand = Query("all"),
     scenario: RefundScenario = Query("A"),
+    experiment_group: ExperimentGroup = Query("all"),
 ) -> dict:
     if start_date > end_date:
         raise HTTPException(status_code=400, detail="start_date must be <= end_date")
-    return analytics.get_financials(start_date, end_date, _split_csv_param(cities), _split_csv_param(stores), band, scenario)
+    return analytics.get_financials(start_date, end_date, _split_csv_param(cities), _split_csv_param(stores), band, scenario, experiment_group)
 
 
 @router.get("/markets")
@@ -82,10 +84,11 @@ def markets(
     cities: str | None = Query(None),
     stores: str | None = Query(None),
     scenario: RefundScenario = Query("A"),
+    experiment_group: ExperimentGroup = Query("all"),
 ) -> dict:
     if start_date > end_date:
         raise HTTPException(status_code=400, detail="start_date must be <= end_date")
-    return analytics.get_markets(start_date, end_date, _split_csv_param(cities), _split_csv_param(stores), scenario)
+    return analytics.get_markets(start_date, end_date, _split_csv_param(cities), _split_csv_param(stores), scenario, experiment_group)
 
 
 @router.get("/operations")
@@ -94,10 +97,11 @@ def operations(
     end_date: date = Query(DEFAULT_END),
     cities: str | None = Query(None),
     stores: str | None = Query(None),
+    experiment_group: ExperimentGroup = Query("all"),
 ) -> dict:
     if start_date > end_date:
         raise HTTPException(status_code=400, detail="start_date must be <= end_date")
-    return analytics.get_operations(start_date, end_date, _split_csv_param(cities), _split_csv_param(stores))
+    return analytics.get_operations(start_date, end_date, _split_csv_param(cities), _split_csv_param(stores), experiment_group)
 
 
 @router.get("/experiment")

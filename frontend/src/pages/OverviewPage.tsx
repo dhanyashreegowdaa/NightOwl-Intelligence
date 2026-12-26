@@ -21,15 +21,15 @@ export function OverviewPage() {
   const navigate = useNavigate();
 
   const q = useQuery({
-    queryKey: ["overview", filters.startDate, filters.endDate, filters.cities.join(","), filters.scenario],
+    queryKey: ["overview", filters.startDate, filters.endDate, filters.cities.join(","), filters.scenario, filters.experimentGroup],
     queryFn: () => api.overview(filters),
   });
   const mktQ = useQuery({
-    queryKey: ["markets", filters.startDate, filters.endDate, filters.cities.join(","), "", filters.scenario],
+    queryKey: ["markets", filters.startDate, filters.endDate, filters.cities.join(","), "", filters.scenario, filters.experimentGroup],
     queryFn: () => api.markets(filters),
   });
   const finQ = useQuery({
-    queryKey: ["financials", filters.startDate, filters.endDate, filters.cities.join(","), "", "night", filters.scenario],
+    queryKey: ["financials", filters.startDate, filters.endDate, filters.cities.join(","), "", "night", filters.scenario, filters.experimentGroup],
     queryFn: () => api.financials(filters, "night"),
   });
   const expQ = useQuery({

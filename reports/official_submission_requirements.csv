@@ -1,12 +1,11 @@
 requirement_id,requirement,source,status,evidence
-REQ-PUB-01,Submission deadline Dec 26 2026 11:59 PM IST,Public rules page,VERIFIED_DATE,Action required before deadline
-REQ-PUB-02,Solo participation & fresh repo post-Dec 21 2026,Public rules page,USER_CONFIRM,Git history preserved at dac6ffe
-REQ-PUB-03,Live project link required for evaluation,Public rules page,OPEN_RELEASE_GATE,Docker/deployment configs ready; not publicly deployed
-REQ-PUB-04,Repository/document link,Public rules page,READY_LOCAL,GitHub publication commands documented; not pushed
-REQ-PUB-05,3-line executive summary,Public rules page,READY,reports/final_elevator_pitch.md
-REQ-PUB-06,AI transparency & usage log,Public rules page,READY,submission/ai_usage_disclosure.md
-REQ-PUB-07,Deterministic code for arithmetic/rules,Public rules page,PASS,FastAPI/DuckDB single source of truth
-REQ-PUB-08,15-20 min AI-proctored walkthrough prep,Public rules page,READY,reports/final_demo_script.md & judge simulation
-REQ-PRT-01,Exact Data Analyst scoring weights,Authenticated portal,NOT_TESTED,BLK-01 manual portal check
-REQ-PRT-02,Maximum upload size & repo visibility rules,Authenticated portal,NOT_TESTED,BLK-01 manual portal check
-REQ-PRT-03,Dataset redistribution / public commit permission,Authenticated portal,NOT_TESTED,Raw data strictly excluded from git & submission/
+REQ-01,Submission deadline December 27 2026 11:59 PM IST,Confirmed user brief,VERIFIED_DATE,Action required before deadline
+REQ-02,Public dashboard accessible without login until January 31 2027,Confirmed user brief,OPEN_RELEASE_GATE,Local Docker live; public deployment pending approval & AccioJob ruling
+REQ-03,Scoring: 100 core + up to 30 bonus (cap 100); individual bonus weights unconfirmed; 50% project / 50% AI walkthrough,Confirmed user brief,RECORDED,Documented honestly across compliance reports & PDF
+REQ-04,Solo participation; AI tools permitted with transparent disclosure,Confirmed user brief,READY,submission/ai_usage_disclosure.md & Final PDF p.12
+REQ-05,Public GitHub repository created after Dec 21 2026,GitHub API live check,VERIFIED,https://github.com/dhanyashreegowdaa/NightOwl-Intelligence (created 2026-12-25T16:36:28Z)
+REQ-06,Public PDF report URL (incl. 1-page CFO memo),Confirmed user brief,LOCAL_READY,submission/NightOwl_Intelligence_Final_Report.pdf (12 pages; push pending approval)
+REQ-07,Three-line project description <= 600 chars,Confirmed user brief,READY,reports/final_submission_readiness.md (560 chars)
+REQ-08,20-minute AI walkthrough preparation,Confirmed user brief,READY,reports/ai_walkthrough_preparation.md
+REQ-09,Custom React+FastAPI eligibility & derived DuckDB hosting permission,AccioJob support ticket,PENDING_REPLY,Streamlit & aggregate-JSON fallbacks documented
+REQ-10,Security checks (regex scan; online pip-audit/npm audit/pentest),Local scan / offline limits,PARTIAL,0 regex hits in 440 paths & Docker layers; online audits & pentest NOT TESTED

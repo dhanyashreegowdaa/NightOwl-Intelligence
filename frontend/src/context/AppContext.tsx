@@ -9,14 +9,16 @@ import {
 } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "../services/api";
-import type { GlobalFilters, MetricEvidence, RefundScenario } from "../types/api";
+import type { ExperimentGroup, GlobalFilters, MetricEvidence, RefundScenario, WeekOption } from "../types/api";
 
 export const DEFAULT_FILTERS: GlobalFilters = {
   startDate: "2026-09-28",
   endDate: "2026-11-22",
+  weekNumber: null,
   cities: [],
   stores: [],
   scenario: "A",
+  experimentGroup: "all",
 };
 
 export interface ToastItem {
@@ -29,10 +31,12 @@ interface AppContextValue {
   filters: GlobalFilters;
   setStartDate: (d: string) => void;
   setEndDate: (d: string) => void;
+  setWeek: (week: WeekOption | null) => void;
   setCities: (cities: string[]) => void;
   toggleCity: (city: string) => void;
   setStores: (stores: string[]) => void;
   setScenario: (scenario: RefundScenario) => void;
+  setExperimentGroup: (group: ExperimentGroup) => void;
   resetFilters: () => void;
   hasActiveFilters: boolean;
 
@@ -89,6 +93,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const setStartDate = useCallback((startDate: string) => {
     setFilters((prev) => ({
       ...prev,
+      weekNumber: null,
       startDate,
       endDate: startDate > prev.endDate ? startDate : prev.endDate,
     }));
@@ -97,9 +102,18 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const setEndDate = useCallback((endDate: string) => {
     setFilters((prev) => ({
       ...prev,
+      weekNumber: null,
       endDate,
       startDate: endDate < prev.startDate ? endDate : prev.startDate,
     }));
+  }, []);
+
+  const setWeek = useCallback((week: WeekOption | null) => {
+    setFilters((prev) =>
+      week
+        ? { ...prev, weekNumber: week.week_number, startDate: week.start_date, endDate: week.end_date }
+        : { ...prev, weekNumber: null, startDate: DEFAULT_FILTERS.startDate, endDate: DEFAULT_FILTERS.endDate }
+    );
   }, []);
 
   const setCities = useCallback((cities: string[]) => {
@@ -122,6 +136,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setFilters((prev) => ({ ...prev, scenario }));
   }, []);
 
+  const setExperimentGroup = useCallback((experimentGroup: ExperimentGroup) => {
+    setFilters((prev) => ({ ...prev, experimentGroup }));
+  }, []);
+
   const resetFilters = useCallback(() => {
     setFilters(DEFAULT_FILTERS);
     showToast("Analytical scope restored to post-launch baseline", "info");
@@ -130,9 +148,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const hasActiveFilters =
     filters.startDate !== DEFAULT_FILTERS.startDate ||
     filters.endDate !== DEFAULT_FILTERS.endDate ||
+    filters.weekNumber !== null ||
     filters.cities.length > 0 ||
     filters.stores.length > 0 ||
-    filters.scenario !== DEFAULT_FILTERS.scenario;
+    filters.scenario !== DEFAULT_FILTERS.scenario ||
+    filters.experimentGroup !== DEFAULT_FILTERS.experimentGroup;
 
   const openEvidence = useCallback((metricId: string) => {
     setEvidenceMetricId(metricId);
@@ -162,10 +182,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
       filters,
       setStartDate,
       setEndDate,
+      setWeek,
       setCities,
       toggleCity,
       setStores,
       setScenario,
+      setExperimentGroup,
       resetFilters,
       hasActiveFilters,
       evidenceMetricId,
@@ -186,10 +208,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
       filters,
       setStartDate,
       setEndDate,
+      setWeek,
       setCities,
       toggleCity,
       setStores,
       setScenario,
+      setExperimentGroup,
       resetFilters,
       hasActiveFilters,
       evidenceMetricId,

@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field
 
 RefundScenario = Literal["A", "B", "C"]
 DayNightBand = Literal["all", "night", "day"]
+ExperimentGroup = Literal["all", "control", "free_delivery"]
 
 
 class SimulatorRequest(BaseModel):

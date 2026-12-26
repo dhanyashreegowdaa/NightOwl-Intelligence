@@ -1,9 +1,25 @@
 {
   "project": "NightOwl Intelligence",
+  "release_version": "v1.0.0-rc.2",
+  "git_commit_base": "fafda50",
+  "working_tree_note": "Includes uncommitted targeted corrections (Week/Experiment Group global filters, 28d forecast extension, compliance docs, regenerated final PDF).",
   "branch": "feat/phase-6c-institutional-ux",
+  "github_repo_url": "https://github.com/dhanyashreegowdaa/NightOwl-Intelligence",
+  "public_deployment_url": null,
+  "public_deployment_status": "NOT_DEPLOYED_PENDING_APPROVAL_AND_ACCIOJOB_RULING",
+  "deadline_ist": "2026-12-27T23:59:00+05:30",
+  "hosting_required_through": "2027-01-31",
   "status": "CONDITIONALLY_READY",
-  "generated_at": "2026-12-25",
+  "generated_at": "2026-12-26",
+  "final_report_pdf": {
+    "path": "submission/NightOwl_Intelligence_Final_Report.pdf",
+    "pages": 11,
+    "cfo_memo_page": 10,
+    "bytes": 633050,
+    "sha256": "74f334a774567aa39f0ba575c467f3fae00f21cc3738efb412b9c657b0f17a8f"
+  },
   "files": [
+    "NightOwl_Intelligence_Final_Report.pdf",
     "ai_usage_disclosure.md",
     "architecture.md",
     "cfo_memo.pdf",
@@ -16,5 +32,6 @@
     "submission_manifest.json"
   ],
   "raw_datasets_included": false,
+  "duckdb_included": false,
   "reason_raw_excluded": "Redistribution rights unverified in data/raw/README.md"
 }

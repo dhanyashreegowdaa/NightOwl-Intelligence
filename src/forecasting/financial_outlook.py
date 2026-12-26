@@ -22,12 +22,13 @@ def build_financial_outlook(
     store_fc_df: pd.DataFrame,
     store_ue_df: pd.DataFrame,
     cost_gm_rate: float = 0.22,
+    horizons: tuple[int, ...] = (7, 14),
 ) -> pd.DataFrame:
     """Compute conditional financial outcomes for each store & city × horizon × refund scenario."""
     rows: list[dict] = []
     ue_map = store_ue_df.set_index("store_id")
 
-    for horizon in (7, 14):
+    for horizon in horizons:
         sub_h = store_fc_df[store_fc_df["horizon_days"] == horizon]
         for store_id, sdf in sub_h.groupby("store_id", sort=True):
             u = ue_map.loc[store_id]

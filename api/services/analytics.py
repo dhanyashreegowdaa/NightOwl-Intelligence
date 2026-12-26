@@ -126,12 +126,42 @@ def get_filters() -> dict[str, Any]:
         stores = con.execute(
             "SELECT store_id, city, night_enabled FROM stores_clean ORDER BY city, store_id"
         ).df()
+        weeks_df = con.execute(
+            """
+            SELECT week_number, launch_period,
+                   MIN(order_date) AS start_date,
+                   MAX(order_date) AS end_date
+            FROM order_unit_economics
+            GROUP BY week_number, launch_period
+            ORDER BY week_number
+            """
+        ).df()
+    weeks = [
+        {
+            "week_number": int(r["week_number"]),
+            "launch_period": str(r["launch_period"]),
+            "start_date": str(r["start_date"])[:10],
+            "end_date": str(r["end_date"])[:10],
+            "label": (
+                f"Wk {int(r['week_number'])} "
+                f"({pd.Timestamp(r['start_date']).strftime('%d %b')}–{pd.Timestamp(r['end_date']).strftime('%d %b')}) "
+                f"· {'Post' if r['launch_period'] == 'post_launch' else 'Pre'}"
+            ),
+        }
+        for _, r in weeks_df.iterrows()
+    ]
     return sanitize_json({
         "min_date": min_dt,
         "max_date": max_dt,
         "post_launch_start": "2026-09-28",
         "cities": sorted(stores["city"].unique().tolist()),
         "stores": stores.to_dict(orient="records"),
+        "weeks": weeks,
+        "experiment_groups": [
+            {"id": "all", "label": "All Arms"},
+            {"id": "control", "label": "Control (INR 25 night fee)"},
+            {"id": "free_delivery", "label": "Free Delivery (INR 0 night fee)"},
+        ],
         "refund_scenarios": [
             {"id": "A", "label": "Scenario A — Official pre-refund formula"},
             {"id": "B", "label": "Scenario B — Margin reversal (−22% refund GMV)"},
@@ -140,12 +170,20 @@ def get_filters() -> dict[str, Any]:
     })
 
 
+_PRO_RATA_NOTE = (
+    "Single-arm filter active: store-nights are shared across both experiment arms. "
+    "Fixed night store costs reflect order-level pro-rata allocated_store_cost (sums exactly to INR 20,60,800 across both arms). "
+    "Store-night density, break-even density, and profitable-night % are marked unavailable because they are not attributable to a single randomized customer arm."
+)
+
+
 def _build_where_orders(
     start_date: date,
     end_date: date,
     cities: list[str] | None,
     stores: list[str] | None,
     band: str = "all",
+    experiment_group: str = "all",
 ) -> tuple[str, list[Any]]:
     clauses = ["order_date >= ?", "order_date <= ?"]
     params: list[Any] = [start_date, end_date]
@@ -160,6 +198,9 @@ def _build_where_orders(
     if band in ("night", "day"):
         clauses.append("day_night_band = ?")
         params.append(band)
+    if experiment_group in ("control", "free_delivery"):
+        clauses.append("experiment_group = ?")
+        params.append(experiment_group)
     return " AND ".join(clauses), params
 
 
@@ -193,9 +234,10 @@ def _summarize_slice_sql(
     stores: list[str] | None,
     band: str,
     scenario: str,
+    experiment_group: str = "all",
 ) -> dict[str, Any]:
     rf = REFUND_FACTORS[scenario]
-    w_ord, p_ord = _build_where_orders(start_date, end_date, cities, stores, band)
+    w_ord, p_ord = _build_where_orders(start_date, end_date, cities, stores, band, experiment_group)
     w_cal, p_cal = _build_where_calendar(start_date, end_date, cities, stores, band)
 
     ord_row = con.execute(
@@ -214,7 +256,8 @@ def _summarize_slice_sql(
             COALESCE(SUM(CASE WHEN delivered_minutes IS NOT NULL AND promised_minutes IS NOT NULL AND delivered_minutes <= promised_minutes THEN 1 ELSE 0 END), 0) AS on_time_orders,
             COALESCE(SUM(CASE WHEN delivered_minutes IS NOT NULL AND promised_minutes IS NOT NULL THEN 1 ELSE 0 END), 0) AS sla_valid_orders,
             AVG(delivered_minutes) AS avg_delivered_minutes,
-            AVG(promised_minutes) AS avg_promised_minutes
+            AVG(promised_minutes) AS avg_promised_minutes,
+            COALESCE(SUM(allocated_store_cost), 0.0) AS pro_rata_store_costs
         FROM order_unit_economics
         WHERE {w_ord}
         """,
@@ -247,10 +290,12 @@ def _summarize_slice_sql(
     sla_valid_orders = int(ord_row[11])
     avg_delivered_minutes = float(ord_row[12]) if ord_row[12] is not None else None
     avg_promised_minutes = float(ord_row[13]) if ord_row[13] is not None else None
+    pro_rata_store_costs = float(ord_row[14])
 
+    is_single_arm = experiment_group in ("control", "free_delivery")
     store_nights = int(cal_row[0])
-    zero_order_nights = int(cal_row[1])
-    fixed_store_costs = float(cal_row[2])
+    zero_order_nights = 0 if is_single_arm else int(cal_row[1])
+    fixed_store_costs = pro_rata_store_costs if is_single_arm else float(cal_row[2])
 
     refund_deduction = rf * refund_amount
     net_revenue = net_revenue_a - refund_deduction
@@ -279,12 +324,13 @@ def _summarize_slice_sql(
         "cm_before_per_order": (cm_before / orders) if orders > 0 else None,
         "cm_after_per_order": (cm_after / orders) if orders > 0 else None,
         "cm_pct_net_rev": (cm_after / net_revenue * 100.0) if net_revenue != 0.0 else None,
-        "orders_per_store_night": (orders / store_nights) if store_nights > 0 else None,
+        "orders_per_store_night": None if is_single_arm else ((orders / store_nights) if store_nights > 0 else None),
         "refund_rate_pct": (refund_amount / gross_gmv * 100.0) if gross_gmv > 0 else None,
         "refund_incidence_pct": (refunded_orders / orders * 100.0) if orders > 0 else None,
         "on_time_pct": (on_time_orders / sla_valid_orders * 100.0) if sla_valid_orders > 0 else None,
         "avg_delivered_minutes": avg_delivered_minutes,
         "avg_promised_minutes": avg_promised_minutes,
+        "fixed_cost_basis": "pro_rata_shared_store_night" if is_single_arm else "full_store_night_calendar",
     }
 
 
@@ -293,20 +339,30 @@ def get_overview(
     end_date: date,
     cities: list[str] | None,
     scenario: str,
+    experiment_group: str = "all",
 ) -> dict[str, Any]:
+    is_single_arm = experiment_group in ("control", "free_delivery")
     with _connect_ro() as con:
-        all_sum = _summarize_slice_sql(con, start_date, end_date, cities, None, "all", scenario)
-        night_sum = _summarize_slice_sql(con, start_date, end_date, cities, None, "night", scenario)
-        day_sum = _summarize_slice_sql(con, start_date, end_date, cities, None, "day", scenario)
+        all_sum = _summarize_slice_sql(con, start_date, end_date, cities, None, "all", scenario, experiment_group)
+        night_sum = _summarize_slice_sql(con, start_date, end_date, cities, None, "night", scenario, experiment_group)
+        day_sum = _summarize_slice_sql(con, start_date, end_date, cities, None, "day", scenario, experiment_group)
 
-        # Full 16-week delivered count for selected cities
-        c_clause, c_params = ("city IN (" + ",".join(["?"] * len(cities)) + ")", list(cities)) if cities else ("1=1", [])
+        # Full 16-week delivered count for selected cities & experiment arm
+        c_clauses: list[str] = []
+        c_params: list[Any] = []
+        if cities:
+            c_clauses.append("city IN (" + ",".join(["?"] * len(cities)) + ")")
+            c_params.extend(cities)
+        if is_single_arm:
+            c_clauses.append("experiment_group = ?")
+            c_params.append(experiment_group)
+        c_clause = " AND ".join(c_clauses) if c_clauses else "1=1"
         delivered_16wk = int(
             con.execute(f"SELECT COUNT(*) FROM order_unit_economics WHERE {c_clause}", c_params).fetchone()[0]
         )
 
         # Night repeat rate inside selected scope
-        w_n, p_n = _build_where_orders(start_date, end_date, cities, None, "night")
+        w_n, p_n = _build_where_orders(start_date, end_date, cities, None, "night", experiment_group)
         rep_row = con.execute(
             f"""
             WITH cc AS (
@@ -319,7 +375,7 @@ def get_overview(
         night_cust_1plus, night_cust_2plus = int(rep_row[0]), int(rep_row[1])
         repeat_rate = (night_cust_2plus / night_cust_1plus * 100.0) if night_cust_1plus > 0 else None
 
-        # Weekly demand trend across all 16 weeks (selected cities)
+        # Weekly demand trend across all 16 weeks (selected cities & arm)
         weekly = con.execute(
             f"""
             SELECT week_number, launch_period, day_night_band, COUNT(*) AS orders,
@@ -335,8 +391,8 @@ def get_overview(
         city_list = cities if cities else list(VALID_CITIES)
         city_comparison = []
         for city in sorted(city_list):
-            cn = _summarize_slice_sql(con, start_date, end_date, [city], None, "night", scenario)
-            ca = _summarize_slice_sql(con, start_date, end_date, [city], None, "all", scenario)
+            cn = _summarize_slice_sql(con, start_date, end_date, [city], None, "night", scenario, experiment_group)
+            ca = _summarize_slice_sql(con, start_date, end_date, [city], None, "all", scenario, experiment_group)
             city_comparison.append({
                 "city": city,
                 "net_gmv_all": ca["net_gmv"],
@@ -348,10 +404,10 @@ def get_overview(
                 "night_cm_before_per_order": cn["cm_before_per_order"],
             })
 
-        # Break-even metrics for night slice
+        # Break-even metrics (only attributable when all experiment arms included)
         be_cont = None
         be_round = None
-        if night_sum["store_nights"] > 0 and night_sum["cm_before_per_order"] is not None and night_sum["cm_before_per_order"] > 0:
+        if (not is_single_arm) and night_sum["store_nights"] > 0 and night_sum["cm_before_per_order"] is not None and night_sum["cm_before_per_order"] > 0:
             fixed_per_sn = night_sum["fixed_store_costs"] / night_sum["store_nights"]
             be_cont = fixed_per_sn / night_sum["cm_before_per_order"]
             be_round = int(math.ceil(be_cont))
@@ -376,6 +432,9 @@ def get_overview(
             "end_date": end_date,
             "cities": city_list,
             "refund_scenario": scenario,
+            "experiment_group": experiment_group,
+            "fixed_cost_basis": "pro_rata_shared_store_night" if is_single_arm else "full_store_night_calendar",
+            "fixed_cost_allocation_note": _PRO_RATA_NOTE if is_single_arm else None,
             "metric_basis": "contribution_margin_not_company_net_profit",
         },
         "kpis": {
@@ -425,15 +484,17 @@ def get_financials(
     stores: list[str] | None,
     band: str,
     scenario: str,
+    experiment_group: str = "all",
 ) -> dict[str, Any]:
+    is_single_arm = experiment_group in ("control", "free_delivery")
     with _connect_ro() as con:
-        selected = _summarize_slice_sql(con, start_date, end_date, cities, stores, band, scenario)
-        night = _summarize_slice_sql(con, start_date, end_date, cities, stores, "night", scenario)
-        day = _summarize_slice_sql(con, start_date, end_date, cities, stores, "day", scenario)
+        selected = _summarize_slice_sql(con, start_date, end_date, cities, stores, band, scenario, experiment_group)
+        night = _summarize_slice_sql(con, start_date, end_date, cities, stores, "night", scenario, experiment_group)
+        day = _summarize_slice_sql(con, start_date, end_date, cities, stores, "day", scenario, experiment_group)
 
         # Hourly breakdown inside selected scope
         rf = REFUND_FACTORS[scenario]
-        w_ord, p_ord = _build_where_orders(start_date, end_date, cities, stores, band)
+        w_ord, p_ord = _build_where_orders(start_date, end_date, cities, stores, band, experiment_group)
         hourly = con.execute(
             f"""
             WITH h AS (SELECT hour, rider_cost_per_order, is_night_hour FROM cost_rider_by_hour_clean),
@@ -472,6 +533,9 @@ def get_financials(
             "start_date": start_date, "end_date": end_date,
             "cities": cities or list(VALID_CITIES), "stores": stores or [],
             "day_night_band": band, "refund_scenario": scenario,
+            "experiment_group": experiment_group,
+            "fixed_cost_basis": "pro_rata_shared_store_night" if is_single_arm else "full_store_night_calendar",
+            "fixed_cost_allocation_note": _PRO_RATA_NOTE if is_single_arm else None,
         },
         "selected": selected,
         "night": night,
@@ -488,7 +552,91 @@ def get_markets(
     cities: list[str] | None,
     stores: list[str] | None,
     scenario: str,
+    experiment_group: str = "all",
 ) -> dict[str, Any]:
+    is_single_arm = experiment_group in ("control", "free_delivery")
+    if is_single_arm:
+        rf = REFUND_FACTORS[scenario]
+        w_n, p_n = _build_where_orders(start_date, end_date, cities, stores, "night", experiment_group)
+        with _connect_ro() as con:
+            snp_df = con.execute(
+                f"""
+                SELECT store_id, city, order_date AS night_date,
+                       COUNT(*) AS delivered_orders,
+                       FALSE AS has_zero_orders,
+                       SUM(gross_gmv) AS gross_gmv,
+                       SUM(gross_gmv - refund_amount) AS net_gmv,
+                       SUM(refund_amount) AS refund_amount,
+                       SUM(net_revenue_scenario_a) AS net_revenue_a,
+                       SUM(variable_cost) AS variable_costs,
+                       SUM(allocated_store_cost) AS fixed_store_cost,
+                       SUM(net_revenue_scenario_a - ? * refund_amount - variable_cost) AS contribution_before_store_a,
+                       SUM(net_revenue_scenario_a - ? * refund_amount - variable_cost - allocated_store_cost) AS cm_after_store,
+                       NULL::BOOLEAN AS is_profitable
+                FROM order_unit_economics
+                WHERE {w_n}
+                GROUP BY store_id, city, order_date
+                ORDER BY order_date, store_id
+                """,
+                [rf, rf] + p_n,
+            ).df()
+        if snp_df.empty:
+            return sanitize_json({
+                "meta": {
+                    "start_date": start_date, "end_date": end_date, "refund_scenario": scenario,
+                    "experiment_group": experiment_group, "fixed_cost_basis": "pro_rata_shared_store_night",
+                    "fixed_cost_allocation_note": _PRO_RATA_NOTE,
+                },
+                "cities": [], "stores": [], "heatmap": [], "store_nights": [],
+            })
+        city_agg = snp_df.groupby("city", as_index=False).agg(
+            store_nights=("night_date", "count"),
+            zero_order_nights=("has_zero_orders", "sum"),
+            orders=("delivered_orders", "sum"),
+            gross_gmv=("gross_gmv", "sum"),
+            net_gmv=("net_gmv", "sum"),
+            refund_amount=("refund_amount", "sum"),
+            cm_before_a=("contribution_before_store_a", "sum"),
+            fixed_cost=("fixed_store_cost", "sum"),
+            cm_after=("cm_after_store", "sum"),
+        )
+        city_agg["profitable_nights"] = 0
+        city_agg["orders_per_store_night"] = None
+        city_agg["cm_per_order"] = np.where(city_agg["orders"] > 0, city_agg["cm_after"] / city_agg["orders"], np.nan)
+        city_agg["profitable_nights_pct"] = None
+        city_agg["break_even_orders_continuous"] = None
+        city_agg["break_even_orders_per_store_night"] = None
+
+        store_agg = snp_df.groupby(["store_id", "city"], as_index=False).agg(
+            store_nights=("night_date", "count"),
+            zero_order_nights=("has_zero_orders", "sum"),
+            orders=("delivered_orders", "sum"),
+            gross_gmv=("gross_gmv", "sum"),
+            net_gmv=("net_gmv", "sum"),
+            refund_amount=("refund_amount", "sum"),
+            cm_before_a=("contribution_before_store_a", "sum"),
+            fixed_cost=("fixed_store_cost", "sum"),
+            cm_after=("cm_after_store", "sum"),
+        )
+        store_agg["profitable_nights"] = 0
+        store_agg["orders_per_store_night"] = None
+        store_agg["cm_per_order"] = np.where(store_agg["orders"] > 0, store_agg["cm_after"] / store_agg["orders"], np.nan)
+        store_agg["profitable_nights_pct"] = None
+        store_agg["break_even_orders_continuous"] = None
+        store_agg["break_even_orders_per_store_night"] = None
+        store_agg["break_even_avg_basket_value_inr"] = None
+        store_agg = store_agg.sort_values("cm_per_order", ascending=False)
+        return sanitize_json({
+            "meta": {
+                "start_date": start_date, "end_date": end_date, "refund_scenario": scenario,
+                "experiment_group": experiment_group, "fixed_cost_basis": "pro_rata_shared_store_night",
+                "fixed_cost_allocation_note": _PRO_RATA_NOTE,
+            },
+            "cities": city_agg.to_dict(orient="records"),
+            "stores": store_agg.to_dict(orient="records"),
+            "store_nights": snp_df.to_dict(orient="records"),
+        })
+
     cm_col = {"A": "contribution_after_store_a", "B": "contribution_after_store_b", "C": "contribution_after_store_c"}[scenario]
     prof_col = {"A": "is_profitable_after_store_a", "B": "is_profitable_after_store_b", "C": "is_profitable_after_store_c"}[scenario]
     clauses = ["night_date >= ?", "night_date <= ?"]
@@ -572,13 +720,15 @@ def get_operations(
     end_date: date,
     cities: list[str] | None,
     stores: list[str] | None,
+    experiment_group: str = "all",
 ) -> dict[str, Any]:
-    w_ord, p_ord = _build_where_orders(start_date, end_date, cities, stores, "all")
+    is_single_arm = experiment_group in ("control", "free_delivery")
+    w_ord, p_ord = _build_where_orders(start_date, end_date, cities, stores, "all", experiment_group)
     with _connect_ro() as con:
-        night_sum = _summarize_slice_sql(con, start_date, end_date, cities, stores, "night", "A")
-        day_sum = _summarize_slice_sql(con, start_date, end_date, cities, stores, "day", "A")
+        night_sum = _summarize_slice_sql(con, start_date, end_date, cities, stores, "night", "A", experiment_group)
+        day_sum = _summarize_slice_sql(con, start_date, end_date, cities, stores, "day", "A", experiment_group)
 
-        w_n, p_n = _build_where_orders(start_date, end_date, cities, stores, "night")
+        w_n, p_n = _build_where_orders(start_date, end_date, cities, stores, "night", experiment_group)
         freq_df = con.execute(
             f"""
             WITH cc AS (SELECT customer_id, COUNT(*) AS cnt FROM order_unit_economics WHERE {w_n} GROUP BY 1)

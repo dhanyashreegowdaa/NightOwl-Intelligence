@@ -11,7 +11,7 @@ export function CustomerOperationsPage() {
   const { filters, openEvidence } = useApp();
 
   const q = useQuery({
-    queryKey: ["operations", filters.startDate, filters.endDate, filters.cities.join(","), filters.stores.join(",")],
+    queryKey: ["operations", filters.startDate, filters.endDate, filters.cities.join(","), filters.stores.join(","), filters.experimentGroup],
     queryFn: () => api.operations(filters),
   });
 

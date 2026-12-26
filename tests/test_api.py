@@ -124,3 +124,43 @@ def test_simulator_baseline_and_unattainable_break_even() -> None:
     res_neg = rneg.json()["result"]
     assert res_neg["break_even_orders_continuous"] is None
     assert res_neg["break_even_status"] == "UNATTAINABLE_NON_POSITIVE_CONTRIBUTION"
+
+
+def test_filters_include_weeks_and_experiment_groups() -> None:
+    fb = client.get("/api/v1/filters").json()
+    assert len(fb["weeks"]) == 16
+    assert fb["weeks"][8]["week_number"] == 9
+    assert fb["weeks"][8]["start_date"] == "2026-09-28"
+    assert fb["weeks"][8]["end_date"] == "2026-10-04"
+    assert [g["id"] for g in fb["experiment_groups"]] == ["all", "control", "free_delivery"]
+
+
+def test_week_and_experiment_group_filters_reconcile() -> None:
+    # Week 9 filter (2026-09-28 to 2026-10-04): night orders = 1,659 ctrl + 2,287 free_delivery = 3,946
+    w9_all = client.get("/api/v1/overview?start_date=2026-09-28&end_date=2026-10-04&scenario=A").json()["kpis"]
+    w9_ctrl = client.get("/api/v1/overview?start_date=2026-09-28&end_date=2026-10-04&scenario=A&experiment_group=control").json()
+    w9_fd = client.get("/api/v1/overview?start_date=2026-09-28&end_date=2026-10-04&scenario=A&experiment_group=free_delivery").json()
+    assert w9_all["night_orders"] == 3946
+    assert w9_ctrl["kpis"]["night_orders"] == 1659
+    assert w9_fd["kpis"]["night_orders"] == 2287
+    assert w9_ctrl["kpis"]["night_orders"] + w9_fd["kpis"]["night_orders"] == w9_all["night_orders"]
+
+    # Full post-launch pro-rata fixed costs sum EXACTLY to full calendar fixed cost (INR 20,60,800)
+    ctrl_fin = client.get("/api/v1/financials?start_date=2026-09-28&end_date=2026-11-22&band=night&scenario=A&experiment_group=control").json()
+    fd_fin = client.get("/api/v1/financials?start_date=2026-09-28&end_date=2026-11-22&band=night&scenario=A&experiment_group=free_delivery").json()
+    assert ctrl_fin["selected"]["fixed_store_costs"] + fd_fin["selected"]["fixed_store_costs"] == pytest.approx(2060800.0, abs=0.05)
+    assert ctrl_fin["selected"]["orders"] + fd_fin["selected"]["orders"] == 29343
+    # Non-attributable single-arm store-night metrics MUST be null (not fabricated!)
+    assert w9_ctrl["kpis"]["orders_per_store_night"] is None
+    assert w9_ctrl["kpis"]["break_even_orders_continuous"] is None
+    assert w9_ctrl["meta"]["fixed_cost_allocation_note"] is not None
+
+    # Markets single-arm check
+    m_ctrl = client.get("/api/v1/markets?start_date=2026-09-28&end_date=2026-11-22&scenario=A&experiment_group=control").json()
+    assert m_ctrl["meta"]["fixed_cost_basis"] == "pro_rata_shared_store_night"
+    assert sum(c["orders"] for c in m_ctrl["cities"]) == 13589
+    assert all(c["orders_per_store_night"] is None for c in m_ctrl["cities"])
+
+    # Operations single-arm check
+    op_fd = client.get("/api/v1/operations?start_date=2026-09-28&end_date=2026-11-22&experiment_group=free_delivery").json()
+    assert op_fd["night_ops"]["orders"] == 15754
